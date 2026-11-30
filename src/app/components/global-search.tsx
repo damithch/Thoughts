@@ -107,7 +107,7 @@ export function GlobalSearch() {
       onClick={() => setIsOpen(false)}
     >
       <div
-        className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-purple-900/20 bg-stone-900/95 p-4 shadow-2xl backdrop-blur-md text-stone-100 dark:bg-stone-900/95 dark:text-stone-100"
+        className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-purple-900/20 bg-stone-900/95 p-4 shadow-2xl backdrop-blur-md text-stone-100"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDownModal}
       >

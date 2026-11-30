@@ -260,7 +260,7 @@ export function LiveRagContext({ formRef }: LiveRagContextProps) {
 
   return (
     <>
-      <div className="rounded-[1.75rem] border border-emerald-900/15 bg-emerald-950/5 p-4 shadow-[0_20px_50px_rgba(48,84,53,0.06)] backdrop-blur transition sm:rounded-[2rem] sm:p-5">
+      <div className="rounded-[1.75rem] border border-emerald-900/15 bg-emerald-950/5 p-4 shadow-[0_20px_50px_rgba(31,95,209,0.06)] backdrop-blur transition sm:rounded-[2rem] sm:p-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="flex h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />

@@ -28,7 +28,7 @@ const toastMessages: Record<string, string> = {
 };
 
 const card =
-  "rounded-[1.75rem] border border-emerald-950/10 bg-white/60 p-5 shadow-[0_20px_60px_rgba(48,84,53,0.08)] backdrop-blur sm:p-6";
+  "rounded-[1.75rem] border border-emerald-950/10 bg-white/60 p-5 shadow-[0_20px_60px_rgba(31,95,209,0.08)] backdrop-blur sm:p-6";
 const eyebrow = "text-xs uppercase tracking-[0.2em] text-emerald-800/70";
 const pill =
   "rounded-full border border-emerald-950/10 px-4 py-3 text-center text-emerald-950 transition-colors hover:bg-white";
@@ -85,7 +85,7 @@ export default async function SessionPage({ searchParams }: SessionPageProps) {
     <main className="thought-network-bg min-h-screen overflow-hidden px-4 py-6 text-stone-900 sm:px-6 sm:py-10">
       {toastMessage ? <Toast message={toastMessage} tone={params?.type} /> : null}
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
-        <header className="rounded-[2rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_26px_80px_rgba(48,84,53,0.12)] backdrop-blur-md sm:rounded-[2.5rem] sm:p-6 md:p-8">
+        <header className="rounded-[2rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.12)] backdrop-blur-md sm:rounded-[2.5rem] sm:p-6 md:p-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
             <div>
               <p className={eyebrow}>Therapy</p>

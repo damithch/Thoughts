@@ -1,8 +1,21 @@
 import type { Metadata, Viewport } from "next";
+import { Manrope, Newsreader } from "next/font/google";
 
 import { ServiceWorkerRegistration } from "@/app/components/service-worker-registration";
 import { GlobalSearch } from "@/app/components/global-search";
 import "./globals.css";
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  variable: "--font-newsreader",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Thoughts",
@@ -23,7 +36,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#123524",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#EEF4FB" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B1A2E" },
+  ],
 };
 
 export default function RootLayout({
@@ -32,7 +48,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className={`${manrope.variable} ${newsreader.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         {children}
         <GlobalSearch />

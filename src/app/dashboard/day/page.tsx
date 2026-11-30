@@ -92,11 +92,11 @@ export default async function DayPage({ searchParams }: DayPageProps) {
   const tasksTotal = tasks.length;
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[linear-gradient(180deg,#eef8ee_0%,#dbeed9_52%,#c9dfc6_100%)] px-4 py-6 text-stone-900 sm:px-6 sm:py-10">
+    <main className="min-h-screen overflow-hidden page-gradient px-4 py-6 text-stone-900 sm:px-6 sm:py-10">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 sm:gap-8">
 
         {/* Header + Navigation */}
-        <header className="rounded-[2rem] border border-emerald-950/10 bg-white/70 p-5 shadow-[0_26px_80px_rgba(48,84,53,0.12)] backdrop-blur sm:rounded-[2.5rem] sm:p-6 md:p-8">
+        <header className="rounded-[2rem] border border-emerald-950/10 bg-white/70 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.12)] backdrop-blur sm:rounded-[2.5rem] sm:p-6 md:p-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-xs uppercase tracking-[0.22em] text-emerald-800/70 sm:text-sm sm:tracking-[0.28em]">
@@ -142,25 +142,25 @@ export default async function DayPage({ searchParams }: DayPageProps) {
 
         {/* Summary Stats */}
         <section className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(48,84,53,0.10)] backdrop-blur">
+          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">Total entries</p>
             <p className="mt-3 font-[family:var(--font-display)] text-4xl leading-none text-stone-900">
               {totalItems}
             </p>
           </div>
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(48,84,53,0.10)] backdrop-blur">
+          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">Average mood</p>
             <p className="mt-3 font-[family:var(--font-display)] text-4xl leading-none text-stone-900">
               {averageMood !== null ? `${averageMood}/10` : "—"}
             </p>
           </div>
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(48,84,53,0.10)] backdrop-blur">
+          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">Tasks completed</p>
             <p className="mt-3 font-[family:var(--font-display)] text-4xl leading-none text-stone-900">
               {tasksTotal > 0 ? `${tasksDone}/${tasksTotal}` : "—"}
             </p>
           </div>
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(48,84,53,0.10)] backdrop-blur">
+          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">Conversations</p>
             <p className="mt-3 font-[family:var(--font-display)] text-4xl leading-none text-stone-900">
               {conversations.length}
@@ -170,7 +170,7 @@ export default async function DayPage({ searchParams }: DayPageProps) {
 
         {/* Day Note / Intention */}
         {dayRecord ? (
-          <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(48,84,53,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6">
+          <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6">
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">Day note</p>
             {dayRecord.intention ? (
               <div className="mt-4">
@@ -196,7 +196,7 @@ export default async function DayPage({ searchParams }: DayPageProps) {
         ) : null}
 
         {/* Thoughts */}
-        <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(48,84,53,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6">
+        <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6">
           <div className="mb-4 flex items-center justify-between">
             <div>
               <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">Thoughts</p>
@@ -210,7 +210,7 @@ export default async function DayPage({ searchParams }: DayPageProps) {
               {thoughts.map((thought) => (
                 <div
                   key={thought.id}
-                  className="rounded-[1.5rem] border border-emerald-950/10 bg-white/78 p-4 shadow-[0_14px_32px_rgba(48,84,53,0.06)]"
+                  className="rounded-[1.5rem] border border-emerald-950/10 bg-white/78 p-4 shadow-[0_14px_32px_rgba(31,95,209,0.06)]"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
@@ -279,7 +279,7 @@ export default async function DayPage({ searchParams }: DayPageProps) {
         </section>
 
         {/* Tasks */}
-        <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(48,84,53,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6">
+        <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6">
           <div className="mb-4">
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">Tasks</p>
             <p className="mt-1 text-sm text-stone-600">
@@ -337,7 +337,7 @@ export default async function DayPage({ searchParams }: DayPageProps) {
         </section>
 
         {/* Check-ins */}
-        <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(48,84,53,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6">
+        <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6">
           <div className="mb-4">
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">Check-ins</p>
             <p className="mt-1 text-sm text-stone-600">{checkIns.length} entries</p>
@@ -349,7 +349,7 @@ export default async function DayPage({ searchParams }: DayPageProps) {
               {checkIns.map((checkIn) => (
                 <div
                   key={checkIn.id}
-                  className="rounded-[1.25rem] border border-emerald-950/10 bg-white/78 p-4 shadow-[0_10px_24px_rgba(48,84,53,0.05)]"
+                  className="rounded-[1.25rem] border border-emerald-950/10 bg-white/78 p-4 shadow-[0_10px_24px_rgba(31,95,209,0.05)]"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] uppercase tracking-[0.16em] text-stone-500">
@@ -508,7 +508,7 @@ export default async function DayPage({ searchParams }: DayPageProps) {
 
         {/* Empty state */}
         {totalItems === 0 && !dayRecord ? (
-          <section className="rounded-[1.75rem] border border-stone-900/8 bg-white/60 p-6 text-center shadow-[0_20px_50px_rgba(48,84,53,0.06)] backdrop-blur sm:rounded-[2rem] sm:p-8">
+          <section className="rounded-[1.75rem] border border-stone-900/8 bg-white/60 p-6 text-center shadow-[0_20px_50px_rgba(31,95,209,0.06)] backdrop-blur sm:rounded-[2rem] sm:p-8">
             <p className="font-[family:var(--font-display)] text-2xl text-stone-400">
               Nothing recorded
             </p>

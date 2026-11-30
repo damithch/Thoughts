@@ -15,7 +15,7 @@ export function SupportCard({ status, back }: { status: RoughPatchStatus; back: 
   return (
     <section
       aria-label="Support"
-      className="rounded-[1.75rem] border border-amber-900/10 bg-[#FFF7EC]/90 p-5 shadow-[0_20px_60px_rgba(120,80,30,0.10)] sm:p-6"
+      className="rounded-[1.75rem] border border-amber-900/10 bg-amber-50/90 p-5 shadow-[0_20px_60px_rgba(120,80,30,0.10)] sm:p-6"
     >
       <p className="text-xs uppercase tracking-[0.2em] text-amber-900/70">Go gently</p>
       <h2 className="mt-2 font-[family:var(--font-display)] text-2xl text-stone-900 sm:text-3xl">{title}</h2>

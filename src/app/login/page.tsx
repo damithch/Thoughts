@@ -26,8 +26,8 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
 
   if (currentUser) {
     return (
-      <main className="min-h-screen overflow-hidden bg-[linear-gradient(180deg,#eef8ee_0%,#dbeed9_52%,#c9dfc6_100%)] px-6 py-10 text-stone-900">
-        <div className="mx-auto max-w-xl rounded-[2.5rem] border border-emerald-950/10 bg-white/70 p-8 shadow-[0_26px_80px_rgba(48,84,53,0.12)] backdrop-blur">
+      <main className="min-h-screen overflow-hidden page-gradient px-6 py-10 text-stone-900">
+        <div className="mx-auto max-w-xl rounded-[2.5rem] border border-emerald-950/10 bg-white/70 p-8 shadow-[0_26px_80px_rgba(31,95,209,0.12)] backdrop-blur">
           <p className="text-sm uppercase tracking-[0.28em] text-emerald-800/70">
             Already signed in
           </p>
@@ -39,7 +39,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           </p>
           <Link
             href="/"
-            className="mt-8 inline-flex rounded-full bg-emerald-950 px-5 py-3 text-sm font-medium uppercase tracking-[0.16em] text-white shadow-[0_14px_28px_rgba(6,78,59,0.22)] transition hover:bg-emerald-800"
+            className="mt-8 inline-flex rounded-full bg-emerald-950 px-5 py-3 text-sm font-medium uppercase tracking-[0.16em] text-white shadow-[0_14px_28px_rgba(31,95,209,0.22)] transition hover:bg-emerald-800"
           >
             Back Home
           </Link>
@@ -53,9 +53,9 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   const toastMessage = toastCode ? loginMessages[toastCode] : undefined;
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[linear-gradient(180deg,#eef8ee_0%,#dbeed9_52%,#c9dfc6_100%)] px-6 py-10 text-stone-900">
+    <main className="min-h-screen overflow-hidden page-gradient px-6 py-10 text-stone-900">
       {toastMessage ? <Toast message={toastMessage} tone={params?.type ?? "error"} /> : null}
-      <div className="mx-auto max-w-xl rounded-[2.5rem] border border-emerald-950/10 bg-white/70 p-8 shadow-[0_26px_80px_rgba(48,84,53,0.12)] backdrop-blur">
+      <div className="mx-auto max-w-xl rounded-[2.5rem] border border-emerald-950/10 bg-white/70 p-8 shadow-[0_26px_80px_rgba(31,95,209,0.12)] backdrop-blur">
         <p className="text-sm uppercase tracking-[0.28em] text-emerald-800/70">
           Login
         </p>
@@ -100,7 +100,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
 
           <button
             type="submit"
-            className="mt-2 rounded-full bg-emerald-950 px-5 py-3 text-sm font-medium uppercase tracking-[0.16em] text-white shadow-[0_14px_28px_rgba(6,78,59,0.22)] transition hover:bg-emerald-800"
+            className="mt-2 rounded-full bg-emerald-950 px-5 py-3 text-sm font-medium uppercase tracking-[0.16em] text-white shadow-[0_14px_28px_rgba(31,95,209,0.22)] transition hover:bg-emerald-800"
           >
             Login
           </button>

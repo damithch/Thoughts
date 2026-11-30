@@ -44,7 +44,7 @@ type Props = {
 type Tab = "log" | "history" | "progress" | "settings";
 
 const card =
-  "rounded-[1.75rem] border border-emerald-950/10 bg-white/75 p-5 shadow-[0_20px_50px_rgba(48,84,53,0.10)] backdrop-blur sm:p-6";
+  "rounded-[1.75rem] border border-emerald-950/10 bg-white/75 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur sm:p-6";
 const eyebrow = "text-xs uppercase tracking-[0.18em] text-emerald-800/70";
 const primaryButton =
   "rounded-full bg-emerald-950 px-5 py-3 text-sm text-emerald-50 transition-colors hover:bg-emerald-800 disabled:opacity-60";
@@ -933,19 +933,19 @@ function TrendChart({ trend }: { trend: AttentionStats["trend"] }) {
         {[0, 50, 100].map((value) => (
           <g key={value}>
             <line x1={pad.left} x2={width - pad.right} y1={y(value)} y2={y(value)} stroke="rgba(2,44,34,0.10)" />
-            <text x={pad.left - 8} y={y(value) + 4} fontSize={11} textAnchor="end" fill="#a8a29e">
+            <text x={pad.left - 8} y={y(value) + 4} fontSize={11} textAnchor="end" fill="var(--color-stone-400)">
               {value}%
             </text>
           </g>
         ))}
-        <polyline points={line("before")} fill="none" stroke="#a8a29e" strokeWidth={2} strokeDasharray="5 5" />
-        <polyline points={line("after")} fill="none" stroke="#047857" strokeWidth={2.5} />
+        <polyline points={line("before")} fill="none" stroke="var(--color-stone-400)" strokeWidth={2} strokeDasharray="5 5" />
+        <polyline points={line("after")} fill="none" stroke="var(--color-emerald-700)" strokeWidth={2.5} />
         {trend.map((point, index) => (
           <g key={index}>
-            <circle cx={x(index)} cy={y(point.before)} r={3.5} fill="#a8a29e">
+            <circle cx={x(index)} cy={y(point.before)} r={3.5} fill="var(--color-stone-400)">
               <title>{`${point.date} · ${point.taskName}: ${point.before}% before`}</title>
             </circle>
-            <circle cx={x(index)} cy={y(point.after)} r={4} fill="#047857">
+            <circle cx={x(index)} cy={y(point.after)} r={4} fill="var(--color-emerald-700)">
               <title>{`${point.date} · ${point.taskName}: ${point.after}% after`}</title>
             </circle>
           </g>

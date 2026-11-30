@@ -69,7 +69,7 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
   ]);
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[linear-gradient(180deg,#f6f2e7_0%,#efe6d1_52%,#e7d8bf_100%)] px-4 py-6 text-stone-900 sm:px-6 sm:py-10">
+    <main className="min-h-screen overflow-hidden page-gradient px-4 py-6 text-stone-900 sm:px-6 sm:py-10">
       {toastMessage ? <Toast message={toastMessage} tone={params?.type} /> : null}
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 sm:gap-8">
         <header className="rounded-[2rem] border border-amber-950/10 bg-white/70 p-5 shadow-[0_26px_80px_rgba(84,64,34,0.12)] backdrop-blur sm:rounded-[2.5rem] sm:p-6 md:p-8">

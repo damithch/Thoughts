@@ -288,7 +288,7 @@ export default async function DashboardPage({
       {toastMessage ? <Toast message={toastMessage} tone={params?.type} /> : null}
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 sm:gap-8">
         <SupportCard status={supportStatus} back="/dashboard" />
-        <header className="rounded-[2rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_26px_80px_rgba(48,84,53,0.12)] backdrop-blur-md sm:rounded-[2.5rem] sm:p-6 md:p-8">
+        <header className="rounded-[2rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.12)] backdrop-blur-md sm:rounded-[2.5rem] sm:p-6 md:p-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-xs uppercase tracking-[0.22em] text-emerald-800/70 sm:text-sm sm:tracking-[0.28em]">
@@ -389,7 +389,7 @@ export default async function DashboardPage({
         ) : null}
 
         <section className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_20px_50px_rgba(48,84,53,0.10)] backdrop-blur">
+          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
               Total cards
             </p>
@@ -397,7 +397,7 @@ export default async function DashboardPage({
               {filteredThoughts.length}
             </p>
           </div>
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_20px_50px_rgba(48,84,53,0.10)] backdrop-blur">
+          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
               Latest activity
             </p>
@@ -405,7 +405,7 @@ export default async function DashboardPage({
               {latestActivity}
             </p>
           </div>
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_20px_50px_rgba(48,84,53,0.10)] backdrop-blur">
+          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
               Average mood
             </p>
@@ -417,11 +417,11 @@ export default async function DashboardPage({
 
         {databaseAvailable ? <ThoughtSphere layout={sphereLayout} /> : null}
 
-        <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-4 shadow-[0_20px_50px_rgba(48,84,53,0.10)] sm:rounded-[2rem] sm:p-5">
+        <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-4 shadow-[0_20px_50px_rgba(31,95,209,0.10)] sm:rounded-[2rem] sm:p-5">
           <RagSearch />
         </section>
 
-        <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-4 shadow-[0_20px_50px_rgba(48,84,53,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-5">
+        <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-4 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-5">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
@@ -461,7 +461,7 @@ export default async function DashboardPage({
           </div>
         </section>
 
-        <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-4 shadow-[0_20px_50px_rgba(48,84,53,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-5">
+        <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-4 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-5">
           <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
             <div>
               <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
@@ -511,7 +511,7 @@ export default async function DashboardPage({
                       aria-label={cell.isLogged ? `${cell.date}: ${cell.total} cards, mood ${cell.averageMood?.toFixed(1) ?? "0.0"}` : cell.date}
                       className={`flex aspect-square min-w-0 flex-col justify-between overflow-hidden rounded-xl border p-1 text-left transition sm:rounded-2xl sm:p-2.5 ${
                         cell.isLogged
-                          ? `border-emerald-900/20 text-emerald-950 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(48,84,53,0.18)] ${moodTierClassName(cell.averageMood)}`
+                          ? `border-emerald-900/20 text-emerald-950 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(31,95,209,0.18)] ${moodTierClassName(cell.averageMood)}`
                           : cell.date < today
                             ? "border-dashed border-stone-900/20 bg-white/35 text-stone-600 hover:bg-white/70"
                             : "border-stone-900/5 bg-white/20 text-stone-500 hover:bg-white/50"
@@ -624,7 +624,7 @@ export default async function DashboardPage({
             <form
               action="/api/reports/daily"
               method="get"
-              className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_26px_80px_rgba(48,84,53,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
+              className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
             >
               <div className="mb-6">
                 <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
@@ -684,7 +684,7 @@ export default async function DashboardPage({
             <form
               action="/api/reports/monthly"
               method="get"
-              className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_26px_80px_rgba(48,84,53,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
+              className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
             >
               <div className="mb-6">
                 <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
@@ -724,7 +724,7 @@ export default async function DashboardPage({
               </div>
             </form>
 
-            <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_26px_80px_rgba(48,84,53,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
+            <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
               <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
                 Summary
               </p>
@@ -738,7 +738,7 @@ export default async function DashboardPage({
               </p>
             </div>
 
-            <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_26px_80px_rgba(48,84,53,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
+            <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
               <p className="text-xs uppercase tracking-[0.18em] text-cyan-900/70">
                 Claude conversation log
               </p>
@@ -831,7 +831,7 @@ export default async function DashboardPage({
               {filteredThoughts.map((thought: DashboardThought) => (
                 <article
                   key={thought.id}
-                  className="flex flex-col rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 sm:aspect-square shadow-[0_20px_50px_rgba(48,84,53,0.10)] backdrop-blur-md transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] sm:p-6"
+                  className="flex flex-col rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 sm:aspect-square shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur-md transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] sm:p-6"
                 >
                   <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.16em] text-stone-500">
                     <span className="truncate">

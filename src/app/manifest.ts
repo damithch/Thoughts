@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "A private journal and daily operating system for capturing thoughts, tasks, and insights.",
     start_url: "/",
     display: "standalone",
-    background_color: "#eef8ee",
-    theme_color: "#123524",
+    background_color: "#EEF4FB",
+    theme_color: "#1F5FD1",
     orientation: "portrait",
     icons: [
       {

@@ -33,10 +33,10 @@ export default async function ConversationsPage({ searchParams }: ConversationsP
   const conversationSummaries = await getConversationSummariesByUser(currentUser.id, 24);
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[linear-gradient(180deg,#eef8ee_0%,#dbeed9_52%,#c9dfc6_100%)] px-4 py-6 text-stone-900 sm:px-6 sm:py-10">
+    <main className="min-h-screen overflow-hidden page-gradient px-4 py-6 text-stone-900 sm:px-6 sm:py-10">
       {toastMessage ? <Toast message={toastMessage} tone={params?.type} /> : null}
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 sm:gap-8">
-        <header className="rounded-[2rem] border border-cyan-950/10 bg-white/70 p-5 shadow-[0_26px_80px_rgba(48,84,53,0.12)] backdrop-blur sm:rounded-[2.5rem] sm:p-6 md:p-8">
+        <header className="rounded-[2rem] border border-cyan-950/10 bg-white/70 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.12)] backdrop-blur sm:rounded-[2.5rem] sm:p-6 md:p-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
             <div>
               <p className="text-xs uppercase tracking-[0.22em] text-cyan-900/70 sm:text-sm sm:tracking-[0.28em]">
@@ -78,7 +78,7 @@ export default async function ConversationsPage({ searchParams }: ConversationsP
         </header>
 
         <section className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-[1.75rem] border border-cyan-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(48,84,53,0.10)] backdrop-blur">
+          <div className="rounded-[1.75rem] border border-cyan-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
             <p className="text-xs uppercase tracking-[0.18em] text-cyan-900/70">
               Total logs
             </p>
@@ -86,7 +86,7 @@ export default async function ConversationsPage({ searchParams }: ConversationsP
               {conversationSummaries.length}
             </p>
           </div>
-          <div className="rounded-[1.75rem] border border-cyan-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(48,84,53,0.10)] backdrop-blur">
+          <div className="rounded-[1.75rem] border border-cyan-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
             <p className="text-xs uppercase tracking-[0.18em] text-cyan-900/70">
               Latest log date
             </p>
@@ -94,7 +94,7 @@ export default async function ConversationsPage({ searchParams }: ConversationsP
               {conversationSummaries[0]?.conversation_date ?? "No entries"}
             </p>
           </div>
-          <div className="rounded-[1.75rem] border border-cyan-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(48,84,53,0.10)] backdrop-blur">
+          <div className="rounded-[1.75rem] border border-cyan-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
             <p className="text-xs uppercase tracking-[0.18em] text-cyan-900/70">
               Purpose
             </p>
@@ -131,7 +131,7 @@ export default async function ConversationsPage({ searchParams }: ConversationsP
               {conversationSummaries.map((summary) => (
                 <article
                   key={summary.id}
-                  className="rounded-[1.75rem] border border-cyan-950/10 bg-white/72 p-5 shadow-[0_26px_70px_rgba(48,84,53,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6"
+                  className="rounded-[1.75rem] border border-cyan-950/10 bg-white/72 p-5 shadow-[0_26px_70px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6"
                 >
                   <div className="flex flex-col gap-2 text-xs uppercase tracking-[0.22em] text-stone-500 sm:flex-row sm:items-center sm:justify-between">
                     <span>Claude Conversation Log</span>

@@ -193,9 +193,9 @@ function CompletionTrendChart({ stats }: { stats: Array<{ date: string; total_ta
       <div className="w-full overflow-x-auto">
         <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-32 overflow-visible">
           {/* Grid lines */}
-          <line x1={padding} y1={padding} x2={width - padding} y2={padding} stroke="#e2e8f0" strokeDasharray="3 3" />
-          <line x1={padding} y1={height / 2} x2={width - padding} y2={height / 2} stroke="#e2e8f0" strokeDasharray="3 3" />
-          <line x1={padding} y1={height - padding} x2={width - padding} y2={height - padding} stroke="#cbd5e1" />
+          <line x1={padding} y1={padding} x2={width - padding} y2={padding} stroke="var(--color-stone-200)" strokeDasharray="3 3" />
+          <line x1={padding} y1={height / 2} x2={width - padding} y2={height / 2} stroke="var(--color-stone-200)" strokeDasharray="3 3" />
+          <line x1={padding} y1={height - padding} x2={width - padding} y2={height - padding} stroke="var(--color-stone-300)" />
 
           {/* Area fill */}
           {points.length > 1 && (
@@ -206,7 +206,7 @@ function CompletionTrendChart({ stats }: { stats: Array<{ date: string; total_ta
           )}
 
           {/* Trend line */}
-          <path d={pathD} fill="none" stroke="#7e22ce" strokeWidth="2.5" strokeLinecap="round" />
+          <path d={pathD} fill="none" stroke="var(--color-purple-700)" strokeWidth="2.5" strokeLinecap="round" />
 
           {/* Data dots */}
           {points.map((p, idx) => (

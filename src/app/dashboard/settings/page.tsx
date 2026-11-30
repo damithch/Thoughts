@@ -46,7 +46,7 @@ export default async function SettingsPage({
   ];
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[linear-gradient(180deg,#eef0f8_0%,#dbe0ee_52%,#c6cfe0_100%)] px-4 py-6 text-stone-900 sm:px-6 sm:py-10">
+    <main className="min-h-screen overflow-hidden page-gradient px-4 py-6 text-stone-900 sm:px-6 sm:py-10">
       {toastMessage ? <Toast message={toastMessage} tone={typeof params?.type === "string" ? params.type as "error" | "success" | "info" : undefined} /> : null}
       <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 sm:gap-8">
 
@@ -494,7 +494,7 @@ export default async function SettingsPage({
         {/* Tags: rename or merge near-duplicates */}
         <section
           id="tags"
-          className="rounded-[1.75rem] border border-emerald-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(48,84,53,0.08)] sm:p-6"
+          className="rounded-[1.75rem] border border-emerald-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.08)] sm:p-6"
         >
           <h2 className="font-[family:var(--font-display)] text-2xl text-stone-900">Tags</h2>
           <p className="mt-2 text-sm leading-6 text-stone-600">
