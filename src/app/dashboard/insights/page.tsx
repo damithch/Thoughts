@@ -72,7 +72,7 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
     <main className="min-h-screen overflow-hidden page-gradient px-4 py-6 text-stone-900 sm:px-6 sm:py-10">
       {toastMessage ? <Toast message={toastMessage} tone={params?.type} /> : null}
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 sm:gap-8">
-        <header className="rounded-[2rem] border border-amber-950/10 bg-white/70 p-5 shadow-[0_26px_80px_rgba(84,64,34,0.12)] backdrop-blur sm:rounded-[2.5rem] sm:p-6 md:p-8">
+        <header className="rounded-[2rem] border border-amber-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(84,64,34,0.12)] backdrop-blur sm:rounded-[2.5rem] sm:p-6 md:p-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
             <div>
               <p className="text-xs uppercase tracking-[0.22em] text-amber-800/70 sm:text-sm sm:tracking-[0.28em]">
@@ -116,7 +116,7 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
           <div className="grid gap-6">
             <form
               action={createBookAction}
-              className="rounded-[1.75rem] border border-amber-950/10 bg-white/75 p-5 shadow-[0_26px_80px_rgba(84,64,34,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
+              className="rounded-[1.75rem] border border-amber-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(84,64,34,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
             >
               <p className="text-xs uppercase tracking-[0.18em] text-amber-800/70">
                 Source library
@@ -180,7 +180,7 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
 
             <form
               action={createBookIdeaAction}
-              className="rounded-[1.75rem] border border-amber-950/10 bg-white/75 p-5 shadow-[0_26px_80px_rgba(84,64,34,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
+              className="rounded-[1.75rem] border border-amber-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(84,64,34,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
             >
               <p className="text-xs uppercase tracking-[0.18em] text-amber-800/70">
                 Idea capture
@@ -252,24 +252,24 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
           </div>
 
           <div className="grid gap-6">
-            <div className="rounded-[1.75rem] border border-amber-950/10 bg-white/75 p-5 shadow-[0_26px_80px_rgba(84,64,34,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
+            <div className="rounded-[1.75rem] border border-amber-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(84,64,34,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
               <p className="text-xs uppercase tracking-[0.18em] text-amber-800/70">
                 Library snapshot
               </p>
               <div className="mt-4 grid gap-4 sm:grid-cols-3">
-                <div className="rounded-[1.5rem] border border-amber-950/10 bg-white/70 p-4">
+                <div className="rounded-[1.5rem] border border-amber-950/10 bg-white p-4">
                   <p className="text-xs uppercase tracking-[0.18em] text-amber-800/70">Sources</p>
                   <p className="mt-3 font-[family:var(--font-display)] text-4xl leading-none text-stone-900">
                     {books.length}
                   </p>
                 </div>
-                <div className="rounded-[1.5rem] border border-amber-950/10 bg-white/70 p-4">
+                <div className="rounded-[1.5rem] border border-amber-950/10 bg-white p-4">
                   <p className="text-xs uppercase tracking-[0.18em] text-amber-800/70">Ideas</p>
                   <p className="mt-3 font-[family:var(--font-display)] text-4xl leading-none text-stone-900">
                     {ideas.length}
                   </p>
                 </div>
-                <div className="rounded-[1.5rem] border border-amber-950/10 bg-white/70 p-4">
+                <div className="rounded-[1.5rem] border border-amber-950/10 bg-white p-4">
                   <p className="text-xs uppercase tracking-[0.18em] text-amber-800/70">Applied+</p>
                   <p className="mt-3 font-[family:var(--font-display)] text-4xl leading-none text-stone-900">
                     {ideas.filter((idea) => idea.status === "applied" || idea.status === "internalized").length}
@@ -278,7 +278,7 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
               </div>
             </div>
 
-            <div className="rounded-[1.75rem] border border-amber-950/10 bg-white/75 p-5 shadow-[0_26px_80px_rgba(84,64,34,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
+            <div className="rounded-[1.75rem] border border-amber-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(84,64,34,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
               <p className="text-xs uppercase tracking-[0.18em] text-amber-800/70">
                 Ideas in progress
               </p>
@@ -288,7 +288,7 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
 
               <div className="mt-6 grid gap-4">
                 {ideas.length === 0 ? (
-                  <div className="rounded-[1.5rem] border border-dashed border-stone-900/12 bg-white/55 p-6 text-sm leading-7 text-stone-600">
+                  <div className="rounded-[1.5rem] border border-dashed border-stone-900/12 bg-white p-6 text-sm leading-7 text-stone-600">
                     Add a source and at least one idea to start linking your journal to the things
                     you are trying to understand and practice.
                   </div>
@@ -296,7 +296,7 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
                   ideas.map((idea) => (
                     <article
                       key={idea.id}
-                      className="rounded-[1.5rem] border border-amber-950/10 bg-white/80 p-4 shadow-[0_14px_30px_rgba(84,64,34,0.06)]"
+                      className="rounded-[1.5rem] border border-amber-950/10 bg-white p-4 shadow-[0_14px_30px_rgba(84,64,34,0.06)]"
                     >
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                         <div>

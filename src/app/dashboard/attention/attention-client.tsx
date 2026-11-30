@@ -44,7 +44,7 @@ type Props = {
 type Tab = "log" | "history" | "progress" | "settings";
 
 const card =
-  "rounded-[1.75rem] border border-emerald-950/10 bg-white/75 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur sm:p-6";
+  "rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur sm:p-6";
 const eyebrow = "text-xs uppercase tracking-[0.18em] text-emerald-800/70";
 const primaryButton =
   "rounded-full bg-emerald-950 px-5 py-3 text-sm text-emerald-50 transition-colors hover:bg-emerald-800 disabled:opacity-60";
@@ -70,7 +70,7 @@ export function AttentionClient(props: Props) {
 
   return (
     <section className="flex flex-col gap-5">
-      <div className="grid grid-cols-4 gap-1 rounded-full border border-emerald-950/10 bg-white/60 p-1 text-sm" role="tablist">
+      <div className="grid grid-cols-4 gap-1 rounded-full border border-emerald-950/10 bg-white p-1 text-sm" role="tablist">
         {(["log", "history", "progress", "settings"] as const).map((value) => (
           <button
             key={value}
@@ -651,7 +651,7 @@ function HistoryPanel({ sessions }: { sessions: Session[] }) {
             const open = openId === session.id;
 
             return (
-              <div key={session.id} className="rounded-2xl border border-emerald-950/10 bg-white/80">
+              <div key={session.id} className="rounded-2xl border border-emerald-950/10 bg-white">
                 <button
                   type="button"
                   onClick={() => setOpenId(open ? null : session.id)}
@@ -906,7 +906,7 @@ function ReportDownload({ today }: { today: string }) {
 
 function Tile({ label, value, hint }: { label: string; value: string; hint: string }) {
   return (
-    <div className="rounded-2xl border border-emerald-950/10 bg-white/70 p-4">
+    <div className="rounded-2xl border border-emerald-950/10 bg-white p-4">
       <p className={eyebrow}>{label}</p>
       <p className="mt-2 font-[family:var(--font-display)] text-3xl">{value}</p>
       <p className="text-xs text-stone-500">{hint}</p>

@@ -564,3 +564,11 @@ body {
 .page-gradient {
   background: linear-gradient(180deg, var(--tn-page-top) 0%, var(--tn-page-mid) 52%, var(--tn-page-bottom) 100%);
 }
+
+/* Inside the app shell the pages sit on the plain theme ground, like the design:
+   no network pattern or glows, solid cards on a flat page. */
+.app-shell .thought-network-bg,
+.app-shell .page-gradient {
+  background-color: transparent;
+  background-image: none;
+}

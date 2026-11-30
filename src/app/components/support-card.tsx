@@ -29,7 +29,7 @@ export function SupportCard({ status, back }: { status: RoughPatchStatus; back: 
         </Link>
         <Link
           href="/dashboard/support#breathe"
-          className="rounded-full border border-emerald-950/15 bg-white/70 px-4 py-2.5 text-emerald-950 transition hover:bg-white"
+          className="rounded-full border border-emerald-950/15 bg-white px-4 py-2.5 text-emerald-950 transition hover:bg-white"
         >
           Breathe for 2 minutes
         </Link>

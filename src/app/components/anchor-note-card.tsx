@@ -26,7 +26,7 @@ export function AnchorNoteCard({
   const isLocked = Boolean(todayNote);
 
   return (
-    <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
+    <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
       {/* Header section */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
@@ -118,7 +118,7 @@ export function AnchorNoteCard({
                   onChange={(e) => setContent(e.target.value)}
                   disabled={!databaseAvailable}
                   placeholder="One true sentence (e.g., I held my boundaries even when it felt uncomfortable.)"
-                  className="w-full rounded-2xl border border-emerald-950/15 bg-white/90 px-4 py-3.5 pr-20 text-sm text-stone-900 shadow-inner outline-none transition placeholder:text-stone-400 focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/10 disabled:opacity-50"
+                  className="w-full rounded-2xl border border-emerald-950/15 bg-white px-4 py-3.5 pr-20 text-sm text-stone-900 shadow-inner outline-none transition placeholder:text-stone-400 focus:border-emerald-700 focus:bg-white focus:ring-2 focus:ring-emerald-700/10 disabled:opacity-50"
                 />
                 <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono text-stone-400">
                   <span className={charCount > 250 ? "text-amber-600 font-bold" : ""}>

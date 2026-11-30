@@ -288,7 +288,7 @@ export function LiveRagContext({ formRef }: LiveRagContextProps) {
         {loading && results.length === 0 ? (
           <div className="mt-3 grid gap-2.5">
             {[1, 2].map((i) => (
-              <div key={i} className="animate-pulse rounded-2xl border border-emerald-900/10 bg-white/70 p-3">
+              <div key={i} className="animate-pulse rounded-2xl border border-emerald-900/10 bg-white p-3">
                 <div className="h-3.5 w-24 rounded bg-emerald-200/60" />
                 <div className="mt-2 h-4 w-3/4 rounded bg-stone-200/70" />
                 <div className="mt-1.5 h-3 w-full rounded bg-stone-200/50" />
@@ -308,7 +308,7 @@ export function LiveRagContext({ formRef }: LiveRagContextProps) {
                 <div
                   key={`${item.document_key ?? idx}-${idx}`}
                   onClick={() => setSelectedItem(item)}
-                  className="group relative cursor-pointer rounded-2xl border border-emerald-950/10 bg-white/85 p-3.5 transition duration-150 hover:border-emerald-700/30 hover:bg-white hover:shadow-md"
+                  className="group relative cursor-pointer rounded-2xl border border-emerald-950/10 bg-white p-3.5 transition duration-150 hover:border-emerald-700/30 hover:bg-white hover:shadow-md"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span

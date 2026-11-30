@@ -6,7 +6,6 @@ import {
   createAnchorNoteAction,
   hideThoughtAction,
   deleteThoughtAction,
-  logoutAction,
   unhideThoughtAction,
   updateThoughtAction,
 } from "@/app/actions";
@@ -21,12 +20,14 @@ import {
   getThoughtActivityByUserMonth,
   getThoughtByIdForUser,
   getThoughtsByUser,
+  getTasksByUserAndDate,
 } from "@/lib/db";
 import {
   getCurrentColomboDate,
   getCurrentColomboMonth,
   toColomboDate,
   toColomboExportParts,
+  shiftColomboDate,
 } from "@/lib/time";
 import { buildSphereLayout } from "@/lib/thought-sphere";
 import { categoryLabel, lifeAreaLabel } from "@/lib/thought-fields";
@@ -188,6 +189,8 @@ export default async function DashboardPage({
   };
   let recentAnchorNotes: Awaited<ReturnType<typeof getRecentAnchorNotes>> = [];
   let sphereThoughts: Awaited<ReturnType<typeof getThoughtsByUser>> = [];
+  let previousMonthActivity: Awaited<ReturnType<typeof getThoughtActivityByUserMonth>> = [];
+  let todayTasks: Awaited<ReturnType<typeof getTasksByUserAndDate>> = [];
 
   try {
     [
@@ -199,6 +202,8 @@ export default async function DashboardPage({
       anchorStreak,
       recentAnchorNotes,
       sphereThoughts,
+      previousMonthActivity,
+      todayTasks,
     ] = await Promise.all([
       getThoughtsByUser(currentUser.id, 24, visibility),
       getThoughtActivityByUserMonth(currentUser.id, activeMonth),
@@ -208,6 +213,8 @@ export default async function DashboardPage({
       getAnchorStreak(currentUser.id, today),
       getRecentAnchorNotes(currentUser.id, 30),
       getThoughtsByUser(currentUser.id, SPHERE_PAGE_LIMIT, "active"),
+      getThoughtActivityByUserMonth(currentUser.id, shiftMonth(getCurrentColomboMonth(), -1)),
+      getTasksByUserAndDate(currentUser.id, today),
     ]);
   } catch (error) {
     console.error("Failed to load dashboard data.", error);
@@ -221,10 +228,6 @@ export default async function DashboardPage({
   const filteredThoughts = activeTag
     ? thoughts.filter((thought: DashboardThought) => thought.tags.includes(activeTag))
     : thoughts;
-  const latestThought = filteredThoughts[0] ?? null;
-  const averageMood = filteredThoughts.length
-    ? (filteredThoughts.reduce((total, thought) => total + thought.mood, 0) / filteredThoughts.length).toFixed(1)
-    : "0.0";
   const visibleTags = Array.from(
     new Set(filteredThoughts.flatMap((thought: DashboardThought) => thought.tags)),
   ).slice(0, 12);
@@ -261,9 +264,6 @@ export default async function DashboardPage({
       break;
     }
   }
-  const latestActivity = latestThought
-    ? toColomboDate(latestThought.created_at)
-    : "No entries";
   const sphereLayout = buildSphereLayout(
     sphereThoughts.map((thought) => ({
       id: thought.id,
@@ -275,6 +275,45 @@ export default async function DashboardPage({
     })),
     today,
   );
+
+  // Overview: greeting, this week's mood and today's tasks.
+  const colomboHour = Number(
+    new Intl.DateTimeFormat("en-GB", { hour: "numeric", hour12: false, timeZone: "Asia/Colombo" }).format(new Date()),
+  );
+  const greeting = colomboHour < 12 ? "Good morning" : colomboHour < 17 ? "Good afternoon" : "Good evening";
+  const firstName = currentUser.name.split(" ")[0] || currentUser.name;
+  const todayLabel = new Date(`${today}T00:00:00Z`).toLocaleDateString("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  });
+  const recentActivityByDate = new Map(
+    [...previousMonthActivity, ...(activeMonth === getCurrentColomboMonth() ? monthlyActivity : [])].map((day) => [
+      day.date,
+      day,
+    ]),
+  );
+  const weekMoods = Array.from({ length: 7 }, (_, index) => {
+    const date = shiftColomboDate(today, index - 6);
+    const day = recentActivityByDate.get(date);
+    const weekday = new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" });
+    return {
+      date,
+      weekday,
+      mood: day ? Number(day.average_mood) : null,
+      isToday: date === today,
+    };
+  });
+  const loggedWeekMoods = weekMoods.filter((day) => day.mood !== null);
+  const weekAverage = loggedWeekMoods.length
+    ? (loggedWeekMoods.reduce((total, day) => total + (day.mood ?? 0), 0) / loggedWeekMoods.length).toFixed(1)
+    : null;
+  const todayMood = recentActivityByDate.get(today)?.average_mood ?? null;
+  const todayThoughtCount = recentActivityByDate.get(today)?.total ?? 0;
+  const monthThoughtCount = monthlyActivity.reduce((total, day) => total + day.total, 0);
+  const doneTaskCount = todayTasks.filter((task) => task.status === "done").length;
+  const recentThoughts = thoughts.slice(0, 3);
   const visibilitySuffix = visibility === "active" ? "" : `&vis=${visibility}`;
   const archiveHeading =
     visibility === "hidden"
@@ -288,96 +327,27 @@ export default async function DashboardPage({
       {toastMessage ? <Toast message={toastMessage} tone={params?.type} /> : null}
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 sm:gap-8">
         <SupportCard status={supportStatus} back="/dashboard" />
-        <header className="rounded-[2rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.12)] backdrop-blur-md sm:rounded-[2.5rem] sm:p-6 md:p-8">
-          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <div>
-              <p className="text-xs uppercase tracking-[0.22em] text-emerald-800/70 sm:text-sm sm:tracking-[0.28em]">
-                Dashboard
-              </p>
-              <h1 className="mt-3 font-[family:var(--font-display)] text-4xl leading-none sm:text-5xl md:text-6xl">
-                {currentUser.name}
-              </h1>
-              <p className="mt-3 break-all text-sm leading-6 text-stone-700 sm:mt-4 sm:leading-7">
-                {currentUser.email}
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-3 text-sm sm:flex-row sm:flex-wrap">
-              <Link
-                href="/dashboard/tasks"
-                className="rounded-full border border-emerald-950/10 px-4 py-3 text-center text-emerald-950 transition-colors hover:bg-white"
-              >
-                Tasks
-              </Link>
-              <Link
-                href="/dashboard/completion"
-                className="rounded-full border border-purple-950/10 px-4 py-3 text-center text-purple-950 transition-colors hover:bg-purple-50"
-              >
-                Completion Stats
-              </Link>
-              <Link
-                href="/dashboard/insights"
-                className="rounded-full border border-amber-950/10 px-4 py-3 text-center text-amber-950 transition-colors hover:bg-amber-50"
-              >
-                Insight Library
-              </Link>
-              <Link
-                href="/dashboard/activation"
-                className="rounded-full border border-stone-900/10 px-4 py-3 text-center text-stone-900 transition-colors hover:bg-stone-50"
-              >
-                BA Worksheet
-              </Link>
-              <Link
-                href="/dashboard/attention"
-                className="rounded-full border border-stone-900/10 px-4 py-3 text-center text-stone-900 transition-colors hover:bg-stone-50"
-              >
-                Attention Training
-              </Link>
-              <Link
-                href="/dashboard/worry-postponement"
-                className="rounded-full border border-teal-950/10 px-4 py-3 text-center text-teal-950 transition-colors hover:bg-teal-50"
-              >
-                Worry Postponement
-              </Link>
-              <Link
-                href="/dashboard/session"
-                className="rounded-full border border-emerald-950/10 px-4 py-3 text-center text-emerald-950 transition-colors hover:bg-white"
-              >
-                Next session
-              </Link>
-              <Link
-                href="/dashboard/support"
-                className="rounded-full border border-amber-950/10 px-4 py-3 text-center text-amber-950 transition-colors hover:bg-amber-50"
-              >
-                Support &amp; breathing
-              </Link>
-              <Link
-                href="/dashboard/conversations"
-                className="rounded-full border border-cyan-950/10 px-4 py-3 text-center text-cyan-950 transition-colors hover:bg-cyan-50"
-              >
-                Claude Log
-              </Link>
-              <Link
-                href="/dashboard/settings"
-                className="rounded-full border border-indigo-950/10 px-4 py-3 text-center text-indigo-950 transition-colors hover:bg-indigo-50"
-              >
-                ⚙️ Settings
-              </Link>
-              <Link
-                href="/"
-                className="rounded-full border border-emerald-950/10 px-4 py-3 text-center text-emerald-950 transition-colors hover:bg-white"
-              >
-                Public Home
-              </Link>
-              <form action={logoutAction}>
-                <button
-                  type="submit"
-                  className="w-full rounded-full bg-emerald-950 px-4 py-3 text-emerald-50 transition-colors hover:bg-emerald-800"
-                >
-                  Logout
-                </button>
-              </form>
-            </div>
+        <header className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-900">{todayLabel}</p>
+            <h1 className="mt-3 font-[family:var(--font-display)] text-4xl leading-none text-stone-900 sm:text-5xl">
+              {greeting}, {firstName}.
+            </h1>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="#new-thought"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-emerald-950 px-5 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-[0_14px_28px_rgba(31,95,209,0.22)] transition hover:bg-emerald-800"
+            >
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
+              New thought
+            </a>
+            <Link
+              href="/"
+              className="inline-flex h-11 items-center rounded-full border border-emerald-950/10 px-5 text-xs uppercase tracking-[0.16em] text-stone-700 transition hover:bg-white"
+            >
+              Public home
+            </Link>
           </div>
         </header>
 
@@ -388,40 +358,138 @@ export default async function DashboardPage({
           </div>
         ) : null}
 
-        <section className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
-            <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
-              Total cards
-            </p>
-            <p className="mt-3 font-[family:var(--font-display)] text-4xl leading-none text-stone-900">
-              {filteredThoughts.length}
-            </p>
+        <section aria-label="Today at a glance" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {[
+            { label: "Mood today", value: todayMood !== null ? `${Number(todayMood).toFixed(1)}/10` : "—", sub: todayMood !== null ? "Average of today's cards" : "No card yet today" },
+            { label: "Thoughts", value: String(monthThoughtCount), sub: `This month, ${todayThoughtCount} today` },
+            { label: "Tasks", value: todayTasks.length ? `${doneTaskCount} of ${todayTasks.length}` : "0", sub: todayTasks.length ? "Done today" : "Nothing planned today" },
+            { label: "Journal streak", value: calendarStreak === 1 ? "1 day" : `${calendarStreak} days`, sub: `${loggedDaysCount} days logged this month` },
+          ].map((stat) => (
+            <div key={stat.label} className="rounded-[1.25rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,95,209,0.08)]">
+              <p className="text-[11px] uppercase tracking-[0.16em] text-stone-500">{stat.label}</p>
+              <p className="mt-2 font-[family:var(--font-display)] text-3xl leading-none text-stone-900 sm:text-4xl">{stat.value}</p>
+              <p className="mt-2 text-xs leading-5 text-stone-600">{stat.sub}</p>
+            </div>
+          ))}
+        </section>
+
+        <section className="grid gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+          <div className="grid min-w-0 content-start gap-5">
+            <div className="rounded-[1.25rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,95,209,0.08)] sm:p-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="font-[family:var(--font-display)] text-2xl text-stone-900">Mood this week</h2>
+                <p className="text-xs text-stone-500">{weekAverage ? `Average ${weekAverage}` : "No cards this week yet"}</p>
+              </div>
+              <div
+                role="img"
+                aria-label={`Mood over the last seven days: ${weekMoods.map((day) => `${day.weekday} ${day.mood !== null ? day.mood.toFixed(1) : "none"}`).join(", ")}`}
+                className="mt-5 grid h-44 grid-cols-7 items-end gap-3"
+              >
+                {weekMoods.map((day) => (
+                  <div key={day.date} className="flex h-full flex-col items-center justify-end gap-2">
+                    <span className={`text-xs font-semibold ${day.isToday ? "text-emerald-900" : "text-stone-500"}`}>
+                      {day.mood !== null ? day.mood.toFixed(1) : ""}
+                    </span>
+                    <div
+                      className={`w-full rounded-md ${day.mood === null ? "bg-stone-100" : day.isToday ? "bg-emerald-950" : "bg-emerald-200"}`}
+                      style={{ height: `${day.mood !== null ? Math.max(day.mood * 10, 6) : 6}%` }}
+                    />
+                    <span className="text-[11px] uppercase tracking-[0.08em] text-stone-500">{day.weekday}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid gap-3">
+              <div className="flex items-baseline justify-between">
+                <h2 className="font-[family:var(--font-display)] text-2xl text-stone-900">Recent thoughts</h2>
+                <a href="#archive" className="text-sm font-semibold text-emerald-900 hover:text-emerald-700">See all</a>
+              </div>
+              {recentThoughts.length === 0 ? (
+                <p className="rounded-[1.25rem] border border-dashed border-stone-900/15 bg-white p-5 text-sm text-stone-600">
+                  No thought cards yet. Your first one will show up here.
+                </p>
+              ) : (
+                recentThoughts.map((thought: DashboardThought) => (
+                  <article key={thought.id} className="flex gap-4 rounded-[1.25rem] border border-emerald-950/10 bg-white p-4 shadow-[0_20px_50px_rgba(31,95,209,0.06)] sm:p-5">
+                    <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-full bg-emerald-50 text-emerald-950">
+                      <span className="font-[family:var(--font-display)] text-lg leading-none">{thought.mood}</span>
+                      <span className="text-[9px] uppercase tracking-[0.08em]">mood</span>
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-[family:var(--font-display)] text-lg leading-snug text-stone-900">{thought.title}</h3>
+                      <p className="mt-1 line-clamp-2 text-sm leading-6 text-stone-700">{thought.summary}</p>
+                      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                        {thought.tags.slice(0, 3).map((tag) => (
+                          <span key={`${thought.id}-r-${tag}`} className="rounded-full bg-cyan-50 px-2.5 py-0.5 text-[11px] uppercase tracking-[0.08em] text-cyan-900">{tag}</span>
+                        ))}
+                        <span className="text-xs text-stone-500">{toColomboDate(thought.created_at)}</span>
+                      </div>
+                    </div>
+                  </article>
+                ))
+              )}
+            </div>
           </div>
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
-            <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
-              Latest activity
-            </p>
-            <p className="mt-3 text-sm leading-7 text-stone-700">
-              {latestActivity}
-            </p>
-          </div>
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
-            <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
-              Average mood
-            </p>
-            <p className="mt-3 text-sm leading-7 text-stone-700">
-              {averageMood}/10
-            </p>
+
+          <div className="grid min-w-0 content-start gap-5">
+            <div className="rounded-[1.25rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,95,209,0.08)] sm:p-6">
+              <div className="flex items-baseline justify-between">
+                <h2 className="font-[family:var(--font-display)] text-2xl text-stone-900">Today</h2>
+                <span className="text-xs text-stone-500">{todayTasks.length ? `${doneTaskCount} of ${todayTasks.length} done` : ""}</span>
+              </div>
+              {todayTasks.length === 0 ? (
+                <p className="mt-4 text-sm leading-6 text-stone-600">No tasks planned for today.</p>
+              ) : (
+                <ul className="mt-3">
+                  {todayTasks.slice(0, 6).map((task) => {
+                    const done = task.status === "done";
+                    return (
+                      <li key={task.id} className="flex items-start gap-3 border-t border-emerald-950/10 py-3 first:border-t-0">
+                        <span
+                          aria-hidden="true"
+                          className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${done ? "border-emerald-950 bg-emerald-950 text-white" : "border-stone-300"}`}
+                        >
+                          {done ? (
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5L20 7" /></svg>
+                          ) : null}
+                        </span>
+                        <span className="min-w-0">
+                          <span className={`block text-sm leading-5 ${done ? "text-stone-500 line-through" : "text-stone-900"}`}>{task.title}</span>
+                          <span className="block text-xs text-stone-500">
+                            {done ? "Done" : task.status === "in_progress" ? "In progress" : task.status === "skipped" ? "Skipped" : "To do"}
+                            {task.priority === "high" ? " · High priority" : ""}
+                          </span>
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+              <Link href="/dashboard/tasks" className="mt-3 inline-block text-sm font-semibold text-emerald-900 hover:text-emerald-700">
+                Open tasks
+              </Link>
+            </div>
+
+            <div className="rounded-[1.25rem] bg-emerald-950 p-6 text-white">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] opacity-80">Anchor note</p>
+              <p className="mt-3 font-[family:var(--font-display)] text-2xl leading-snug">
+                {todayAnchorNote ? todayAnchorNote.content : "No anchor yet today. Drop one true sentence below."}
+              </p>
+              <p className="mt-3 text-sm opacity-90">
+                {anchorStreak.currentStreak === 1 ? "1-day anchor streak" : `${anchorStreak.currentStreak}-day anchor streak`}
+              </p>
+            </div>
           </div>
         </section>
 
         {databaseAvailable ? <ThoughtSphere layout={sphereLayout} /> : null}
 
-        <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-4 shadow-[0_20px_50px_rgba(31,95,209,0.10)] sm:rounded-[2rem] sm:p-5">
+        <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-4 shadow-[0_20px_50px_rgba(31,95,209,0.10)] sm:rounded-[2rem] sm:p-5">
           <RagSearch />
         </section>
 
-        <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-4 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-5">
+        <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-4 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-5">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
@@ -434,7 +502,7 @@ export default async function DashboardPage({
             {activeTag ? (
               <Link
                 href={visibility === "active" ? "/dashboard" : `/dashboard?vis=${visibility}`}
-                className="inline-flex rounded-full border border-emerald-950/10 bg-white/70 px-4 py-2 text-xs uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white"
+                className="inline-flex rounded-full border border-emerald-950/10 bg-white px-4 py-2 text-xs uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white"
               >
                 Clear filter
               </Link>
@@ -451,7 +519,7 @@ export default async function DashboardPage({
                   className={`inline-flex rounded-full px-3 py-2 text-xs uppercase tracking-[0.14em] transition sm:px-4 sm:tracking-[0.16em] ${
                     activeTag === tag
                       ? "bg-emerald-950 text-emerald-50"
-                      : "border border-emerald-950/10 bg-white/70 text-emerald-950 hover:bg-white"
+                      : "border border-emerald-950/10 bg-white text-emerald-950 hover:bg-white"
                   }`}
                 >
                   {tag}
@@ -461,7 +529,7 @@ export default async function DashboardPage({
           </div>
         </section>
 
-        <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-4 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-5">
+        <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-4 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-5">
           <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
             <div>
               <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
@@ -477,13 +545,13 @@ export default async function DashboardPage({
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
                 href={`/dashboard?month=${shiftMonth(activeMonth, -1)}${activeTag ? `&tag=${encodeURIComponent(activeTag)}` : ""}${visibilitySuffix}`}
-                className="rounded-full border border-emerald-950/10 bg-white/70 px-4 py-2 text-center text-xs uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white"
+                className="rounded-full border border-emerald-950/10 bg-white px-4 py-2 text-center text-xs uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white"
               >
                 Previous
               </Link>
               <Link
                 href={`/dashboard?month=${shiftMonth(activeMonth, 1)}${activeTag ? `&tag=${encodeURIComponent(activeTag)}` : ""}${visibilitySuffix}`}
-                className="rounded-full border border-emerald-950/10 bg-white/70 px-4 py-2 text-center text-xs uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white"
+                className="rounded-full border border-emerald-950/10 bg-white px-4 py-2 text-center text-xs uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white"
               >
                 Next
               </Link>
@@ -513,8 +581,8 @@ export default async function DashboardPage({
                         cell.isLogged
                           ? `border-emerald-900/20 text-emerald-950 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(31,95,209,0.18)] ${moodTierClassName(cell.averageMood)}`
                           : cell.date < today
-                            ? "border-dashed border-stone-900/20 bg-white/35 text-stone-600 hover:bg-white/70"
-                            : "border-stone-900/5 bg-white/20 text-stone-500 hover:bg-white/50"
+                            ? "border-dashed border-stone-900/20 bg-white/35 text-stone-600 hover:bg-white"
+                            : "border-stone-900/5 bg-white/20 text-stone-500 hover:bg-white"
                       } ${cell.isToday ? "ring-2 ring-emerald-800" : ""}`}
                     >
                       <div className="flex flex-col items-start gap-0.5 sm:flex-row sm:justify-between sm:gap-0">
@@ -560,7 +628,7 @@ export default async function DashboardPage({
             </div>
 
             <div className="grid gap-4">
-              <div className="rounded-[1.5rem] border border-emerald-950/10 bg-white/50 p-4">
+              <div className="rounded-[1.5rem] border border-emerald-950/10 bg-white p-4">
                 <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
                   This month
                 </p>
@@ -585,7 +653,7 @@ export default async function DashboardPage({
                   {calendarStreak > 0 ? `, ${calendarStreak}-day streak` : ""}
                 </p>
               </div>
-              <div className="rounded-[1.5rem] border border-emerald-950/10 bg-white/50 p-4">
+              <div className="rounded-[1.5rem] border border-emerald-950/10 bg-white p-4">
                 <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
                   How to use it
                 </p>
@@ -607,6 +675,7 @@ export default async function DashboardPage({
               databaseAvailable={databaseAvailable}
             />
 
+            <div id="new-thought" className="scroll-mt-6" />
             <ThoughtFormSection
               editingThought={editingThought}
               bookIdeas={bookIdeas.map((idea) => ({
@@ -624,7 +693,7 @@ export default async function DashboardPage({
             <form
               action="/api/reports/daily"
               method="get"
-              className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
+              className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
             >
               <div className="mb-6">
                 <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
@@ -663,7 +732,7 @@ export default async function DashboardPage({
                       name="format"
                       value="csv"
                       disabled={!databaseAvailable}
-                      className="rounded-full border border-emerald-950/10 bg-white/70 px-5 py-3 text-sm uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white disabled:cursor-not-allowed disabled:bg-emerald-100 disabled:text-emerald-400"
+                      className="rounded-full border border-emerald-950/10 bg-white px-5 py-3 text-sm uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white disabled:cursor-not-allowed disabled:bg-emerald-100 disabled:text-emerald-400"
                     >
                       Download CSV
                     </button>
@@ -684,7 +753,7 @@ export default async function DashboardPage({
             <form
               action="/api/reports/monthly"
               method="get"
-              className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
+              className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
             >
               <div className="mb-6">
                 <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
@@ -724,7 +793,7 @@ export default async function DashboardPage({
               </div>
             </form>
 
-            <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
+            <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
               <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
                 Summary
               </p>
@@ -738,7 +807,7 @@ export default async function DashboardPage({
               </p>
             </div>
 
-            <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
+            <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
               <p className="text-xs uppercase tracking-[0.18em] text-cyan-900/70">
                 Claude conversation log
               </p>
@@ -767,7 +836,7 @@ export default async function DashboardPage({
 
                 <Link
                   href="/dashboard/conversations"
-                  className="inline-flex justify-center rounded-full border border-cyan-950/10 bg-white/80 px-5 py-3 text-sm uppercase tracking-[0.16em] text-cyan-950 transition hover:bg-white"
+                  className="inline-flex justify-center rounded-full border border-cyan-950/10 bg-white px-5 py-3 text-sm uppercase tracking-[0.16em] text-cyan-950 transition hover:bg-white"
                 >
                   Open Claude Conversation Log
                 </Link>
@@ -776,7 +845,7 @@ export default async function DashboardPage({
           </div>
         </section>
 
-        <section className="space-y-6">
+        <section id="archive" className="scroll-mt-6 space-y-6">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="text-sm uppercase tracking-[0.24em] text-stone-500">
@@ -792,7 +861,7 @@ export default async function DashboardPage({
                 className={`rounded-full px-4 py-2 text-xs uppercase tracking-[0.16em] transition ${
                   visibility === "active"
                     ? "bg-emerald-950 text-emerald-50"
-                    : "border border-emerald-950/10 bg-white/70 text-emerald-950 hover:bg-white"
+                    : "border border-emerald-950/10 bg-white text-emerald-950 hover:bg-white"
                 }`}
               >
                 Active
@@ -802,7 +871,7 @@ export default async function DashboardPage({
                 className={`rounded-full px-4 py-2 text-xs uppercase tracking-[0.16em] transition ${
                   visibility === "hidden"
                     ? "bg-emerald-950 text-emerald-50"
-                    : "border border-emerald-950/10 bg-white/70 text-emerald-950 hover:bg-white"
+                    : "border border-emerald-950/10 bg-white text-emerald-950 hover:bg-white"
                 }`}
               >
                 Hidden
@@ -812,7 +881,7 @@ export default async function DashboardPage({
                 className={`rounded-full px-4 py-2 text-xs uppercase tracking-[0.16em] transition ${
                   visibility === "all"
                     ? "bg-emerald-950 text-emerald-50"
-                    : "border border-emerald-950/10 bg-white/70 text-emerald-950 hover:bg-white"
+                    : "border border-emerald-950/10 bg-white text-emerald-950 hover:bg-white"
                 }`}
               >
                 All
@@ -821,7 +890,7 @@ export default async function DashboardPage({
           </div>
 
           {filteredThoughts.length === 0 ? (
-            <div className="rounded-[1.75rem] border border-dashed border-stone-900/15 bg-white/60 p-8 text-center text-stone-600 sm:p-10">
+            <div className="rounded-[1.75rem] border border-dashed border-stone-900/15 bg-white p-8 text-center text-stone-600 sm:p-10">
               <p className="font-[family:var(--font-display)] text-2xl text-stone-900 sm:text-3xl">
                 {activeTag ? "No cards match this tag." : "No cards yet."}
               </p>
@@ -831,7 +900,7 @@ export default async function DashboardPage({
               {filteredThoughts.map((thought: DashboardThought) => (
                 <article
                   key={thought.id}
-                  className="flex flex-col rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 sm:aspect-square shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur-md transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] sm:p-6"
+                  className="flex flex-col rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 sm:aspect-square shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur-md transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] sm:p-6"
                 >
                   <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.16em] text-stone-500">
                     <span className="truncate">
@@ -851,7 +920,7 @@ export default async function DashboardPage({
                     {thought.summary}
                   </p>
                   {thought.body || thought.linked_idea_text || thought.insight_reflection ? (
-                    <details className="mt-3 rounded-2xl border border-emerald-950/10 bg-white/50 p-3">
+                    <details className="mt-3 rounded-2xl border border-emerald-950/10 bg-white p-3">
                       <summary className="cursor-pointer text-[11px] uppercase tracking-[0.14em] text-emerald-900/75">
                         Open full note
                       </summary>
@@ -878,7 +947,7 @@ export default async function DashboardPage({
                       <Link
                         key={`${thought.id}-${tag}`}
                         href={`/dashboard?tag=${encodeURIComponent(tag)}`}
-                        className="rounded-full border border-emerald-950/10 bg-white/60 px-2.5 py-0.5 text-[11px] uppercase tracking-[0.12em] text-emerald-950 transition hover:bg-white"
+                        className="rounded-full border border-emerald-950/10 bg-white px-2.5 py-0.5 text-[11px] uppercase tracking-[0.12em] text-emerald-950 transition hover:bg-white"
                       >
                         {tag}
                       </Link>
@@ -898,7 +967,7 @@ export default async function DashboardPage({
                   <div className="mt-3 flex gap-1.5">
                     <Link
                       href={`/dashboard?edit=${thought.id}`}
-                      className="inline-flex flex-1 justify-center rounded-full border border-emerald-950/10 bg-white/60 px-2 py-1.5 text-[11px] uppercase tracking-[0.08em] text-emerald-950 transition hover:bg-white"
+                      className="inline-flex flex-1 justify-center rounded-full border border-emerald-950/10 bg-white px-2 py-1.5 text-[11px] uppercase tracking-[0.08em] text-emerald-950 transition hover:bg-white"
                     >
                       Edit
                     </Link>
@@ -908,7 +977,7 @@ export default async function DashboardPage({
                         type="submit"
                         disabled={!databaseAvailable}
                         title="Add to the list for your next therapy session"
-                        className="inline-flex w-full justify-center rounded-full border border-emerald-950/10 bg-white/60 px-2 py-1.5 text-[11px] uppercase tracking-[0.08em] text-emerald-950 transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                        className="inline-flex w-full justify-center rounded-full border border-emerald-950/10 bg-white px-2 py-1.5 text-[11px] uppercase tracking-[0.08em] text-emerald-950 transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
                       >
                         Session
                       </button>

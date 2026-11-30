@@ -51,7 +51,7 @@ export default async function SettingsPage({
       <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 sm:gap-8">
 
         {/* Header */}
-        <header className="rounded-[2rem] border border-indigo-950/10 bg-white/70 p-5 shadow-[0_26px_80px_rgba(48,53,84,0.12)] backdrop-blur sm:rounded-[2.5rem] sm:p-6 md:p-8">
+        <header className="rounded-[2rem] border border-indigo-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(48,53,84,0.12)] backdrop-blur sm:rounded-[2.5rem] sm:p-6 md:p-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-xs uppercase tracking-[0.22em] text-indigo-800/70 sm:text-sm sm:tracking-[0.28em]">
@@ -87,7 +87,7 @@ export default async function SettingsPage({
         <form action={updateUserSettingsAction}>
 
           {/* 1. RAG Retrieval Settings */}
-          <section className="mb-6 rounded-[1.75rem] border border-indigo-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(48,53,84,0.08)] sm:p-6">
+          <section className="mb-6 rounded-[1.75rem] border border-indigo-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(48,53,84,0.08)] sm:p-6">
             <div className="mb-5 flex items-center gap-3">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-100 text-lg">🔍</span>
               <div>
@@ -227,7 +227,7 @@ export default async function SettingsPage({
           </section>
 
           {/* 2. AI Agent Settings */}
-          <section className="mb-6 rounded-[1.75rem] border border-cyan-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(48,84,84,0.08)] sm:p-6">
+          <section className="mb-6 rounded-[1.75rem] border border-cyan-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(48,84,84,0.08)] sm:p-6">
             <div className="mb-5 flex items-center gap-3">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-100 text-lg">🤖</span>
               <div>
@@ -300,7 +300,7 @@ export default async function SettingsPage({
           </section>
 
           {/* 3. Smart Capture Settings */}
-          <section className="mb-6 rounded-[1.75rem] border border-purple-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(88,48,120,0.08)] sm:p-6">
+          <section className="mb-6 rounded-[1.75rem] border border-purple-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(88,48,120,0.08)] sm:p-6">
             <div className="mb-5 flex items-center gap-3">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-100 text-lg">✨</span>
               <div>
@@ -346,7 +346,7 @@ export default async function SettingsPage({
           </section>
 
           {/* 4. Live Context Panel */}
-          <section className="mb-6 rounded-[1.75rem] border border-teal-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(48,84,74,0.08)] sm:p-6">
+          <section className="mb-6 rounded-[1.75rem] border border-teal-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(48,84,74,0.08)] sm:p-6">
             <div className="mb-5 flex items-center gap-3">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-100 text-lg">💡</span>
               <div>
@@ -419,7 +419,7 @@ export default async function SettingsPage({
           </section>
 
           {/* 5. Model Selection */}
-          <section className="mb-6 rounded-[1.75rem] border border-amber-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(84,68,48,0.08)] sm:p-6">
+          <section className="mb-6 rounded-[1.75rem] border border-amber-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(84,68,48,0.08)] sm:p-6">
             <div className="mb-5 flex items-center gap-3">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-lg">⚡</span>
               <div>
@@ -473,7 +473,7 @@ export default async function SettingsPage({
           </div>
 
           {/* Defaults Reference & Save */}
-          <section className="rounded-[1.75rem] border border-stone-900/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(48,48,48,0.06)] sm:p-6">
+          <section className="rounded-[1.75rem] border border-stone-900/10 bg-white p-5 shadow-[0_20px_50px_rgba(48,48,48,0.06)] sm:p-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-xs text-stone-500">
@@ -494,7 +494,7 @@ export default async function SettingsPage({
         {/* Tags: rename or merge near-duplicates */}
         <section
           id="tags"
-          className="rounded-[1.75rem] border border-emerald-950/10 bg-white/72 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.08)] sm:p-6"
+          className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,95,209,0.08)] sm:p-6"
         >
           <h2 className="font-[family:var(--font-display)] text-2xl text-stone-900">Tags</h2>
           <p className="mt-2 text-sm leading-6 text-stone-600">
@@ -551,7 +551,7 @@ export default async function SettingsPage({
                 {tagCounts.map((item) => (
                   <li
                     key={item.tag}
-                    className="rounded-full border border-emerald-950/10 bg-white/70 px-3 py-1 text-xs text-stone-700"
+                    className="rounded-full border border-emerald-950/10 bg-white px-3 py-1 text-xs text-stone-700"
                   >
                     {item.tag} <span className="text-stone-400">{item.count}</span>
                   </li>

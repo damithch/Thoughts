@@ -117,7 +117,7 @@ function TaskRow({
   return (
     <li
       aria-busy={isPending}
-      className={`rounded-2xl border border-stone-900/10 bg-white/85 px-3 py-2.5 shadow-sm transition ${
+      className={`rounded-2xl border border-stone-900/10 bg-white px-3 py-2.5 shadow-sm transition ${
         isPending ? "opacity-70" : ""
       }`}
     >

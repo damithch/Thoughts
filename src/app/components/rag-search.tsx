@@ -92,7 +92,7 @@ export function RagSearch() {
   }
 
   return (
-    <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-4 shadow-[0_20px_50px_rgba(31,95,209,0.10)]">
+    <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-4 shadow-[0_20px_50px_rgba(31,95,209,0.10)]">
       <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">Search your journal</p>
       <div className="mt-3 flex flex-col gap-2 sm:flex-row">
         <input
@@ -113,7 +113,7 @@ export function RagSearch() {
           {filtersOpen ? "Hide filters" : "Filter retrieval"}
         </button>
         {filtersOpen ? (
-          <div className="mt-3 space-y-3 rounded-lg border border-emerald-950/10 bg-white/60 p-3">
+          <div className="mt-3 space-y-3 rounded-lg border border-emerald-950/10 bg-white p-3">
             <div>
               <p className="text-xs font-medium text-stone-700">Document types</p>
               <div className="mt-2 flex flex-wrap gap-2">
@@ -151,7 +151,7 @@ export function RagSearch() {
       {loading ? <div className="mt-3 text-sm text-stone-600">Loading…</div> : null}
 
       {answer ? (
-        <div className="mt-4 rounded-lg border bg-white/80 p-3">
+        <div className="mt-4 rounded-lg border bg-white p-3">
           <h3 className="text-sm font-semibold">Generated answer</h3>
           <p className="mt-2 text-sm whitespace-pre-wrap">{answer}</p>
         </div>

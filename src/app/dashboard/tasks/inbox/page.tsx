@@ -16,7 +16,7 @@ export default async function InboxPage() {
   const tasks = await getInboxTasksByUser(currentUser.id);
 
   return (
-    <section className="grid gap-4 rounded-[1.5rem] border border-emerald-950/10 bg-white/75 p-4 shadow-sm backdrop-blur sm:p-6">
+    <section className="grid gap-4 rounded-[1.5rem] border border-emerald-950/10 bg-white p-4 shadow-sm backdrop-blur sm:p-6">
       <div>
         <h2 className="font-[family:var(--font-display)] text-3xl leading-none text-stone-900">Inbox</h2>
         <p className="mt-2 text-sm text-stone-600">

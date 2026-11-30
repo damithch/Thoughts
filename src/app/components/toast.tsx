@@ -10,7 +10,7 @@ type ToastProps = {
 const toneClassNames: Record<NonNullable<ToastProps["tone"]>, string> = {
   success: "border-emerald-800/15 bg-emerald-50/95 text-emerald-950",
   error: "border-rose-700/15 bg-rose-50/95 text-rose-950",
-  info: "border-stone-900/10 bg-white/95 text-stone-900",
+  info: "border-stone-900/10 bg-white text-stone-900",
 };
 
 export function Toast({ message, tone = "info" }: ToastProps) {

@@ -49,7 +49,7 @@ function WeekdayPicker({
       {weekdayOptions.map((option) => (
         <label
           key={option.value}
-          className="flex items-center justify-center gap-2 rounded-xl border border-emerald-950/10 bg-white/80 px-3 py-2 text-xs font-medium text-emerald-950"
+          className="flex items-center justify-center gap-2 rounded-xl border border-emerald-950/10 bg-white px-3 py-2 text-xs font-medium text-emerald-950"
         >
           <input
             type="checkbox"
@@ -132,7 +132,7 @@ function RecurringTaskEditor({ task }: { task: RecurringTask }) {
         </form>
       </div>
 
-      <details className="mt-5 rounded-2xl border border-emerald-950/10 bg-white/70 p-4">
+      <details className="mt-5 rounded-2xl border border-emerald-950/10 bg-white p-4">
         <summary className="cursor-pointer text-sm font-medium text-emerald-950">
           Edit recurrence
         </summary>
@@ -276,7 +276,7 @@ export default async function RoutinesPage(props: TasksPageProps) {
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div className="lg:col-span-1">
-            <div className="sticky top-6 rounded-2xl border border-emerald-950/10 bg-white/50 p-6 shadow-sm backdrop-blur-md">
+            <div className="sticky top-6 rounded-2xl border border-emerald-950/10 bg-white p-6 shadow-sm backdrop-blur-md">
               <h2 className="text-xl font-semibold text-emerald-950">Create Recurring Task</h2>
               <p className="mt-2 text-sm leading-6 text-stone-600">
                 This creates a rule. Matching dates will generate separate daily task instances
@@ -375,7 +375,7 @@ export default async function RoutinesPage(props: TasksPageProps) {
           </div>
 
           <div className="lg:col-span-2">
-            <div className="overflow-hidden rounded-2xl border border-emerald-950/10 bg-white/78 shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-emerald-950/10 bg-white shadow-sm">
               <div className="border-b border-emerald-950/10 p-6">
                 <h2 className="text-xl font-semibold text-emerald-950">
                   Your Recurring Tasks ({recurringTasks.length})

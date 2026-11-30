@@ -18,7 +18,7 @@ type SupportPageProps = {
 };
 
 const card =
-  "rounded-[1.75rem] border border-emerald-950/10 bg-white/60 p-5 shadow-[0_20px_60px_rgba(31,95,209,0.08)] backdrop-blur sm:p-6";
+  "rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_60px_rgba(31,95,209,0.08)] backdrop-blur sm:p-6";
 const eyebrow = "text-xs uppercase tracking-[0.2em] text-emerald-800/70";
 const heading = "mt-2 font-[family:var(--font-display)] text-2xl text-stone-900";
 const input =
@@ -41,7 +41,7 @@ export default async function SupportPage({ searchParams }: SupportPageProps) {
     <main className="thought-network-bg min-h-screen overflow-hidden px-4 py-6 text-stone-900 sm:px-6 sm:py-10">
       {toastMessage ? <Toast message={toastMessage} tone={params?.type} /> : null}
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
-        <header className="rounded-[2rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.12)] backdrop-blur-md sm:rounded-[2.5rem] sm:p-6 md:p-8">
+        <header className="rounded-[2rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,95,209,0.12)] backdrop-blur-md sm:rounded-[2.5rem] sm:p-6 md:p-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
             <div>
               <p className={eyebrow}>Support</p>
@@ -115,7 +115,7 @@ export default async function SupportPage({ searchParams }: SupportPageProps) {
                   </p>
                 ) : null}
                 {plan.contacts.map((contact) => (
-                  <div key={`${contact.name}-${contact.phone}`} className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-950/10 bg-white/70 px-4 py-3">
+                  <div key={`${contact.name}-${contact.phone}`} className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-950/10 bg-white px-4 py-3">
                     <div>
                       <p className="text-sm font-medium text-stone-900">{contact.name}</p>
                       <p className="text-xs text-stone-600">{contact.phone}</p>

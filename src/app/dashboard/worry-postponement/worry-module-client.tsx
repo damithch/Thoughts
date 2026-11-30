@@ -149,7 +149,7 @@ function Card({
 }) {
   return (
     <section
-      className={`rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur-md sm:p-6 ${className}`}
+      className={`rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur-md sm:p-6 ${className}`}
     >
       {children}
     </section>
@@ -232,7 +232,7 @@ function BeliefTracker({
           onChange={(e) => setBeliefText(e.target.value)}
           onBlur={saveBeliefText}
           rows={3}
-          className="mt-2 w-full resize-none rounded-xl border border-emerald-950/10 bg-white/85 px-4 py-3 text-[1rem] leading-7 text-stone-900 outline-none transition focus:border-emerald-700"
+          className="mt-2 w-full resize-none rounded-xl border border-emerald-950/10 bg-white px-4 py-3 text-[1rem] leading-7 text-stone-900 outline-none transition focus:border-emerald-700"
           placeholder="e.g. If I don't worry about this, something bad will happen…"
         />
       </div>
@@ -425,7 +425,7 @@ function EvidenceColumn({
           onChange={(e) => setNewText(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Add a point…"
-          className="w-full rounded-lg border border-emerald-950/10 bg-white/85 px-3 py-2 text-sm text-stone-900 outline-none transition focus:border-emerald-700"
+          className="w-full rounded-lg border border-emerald-950/10 bg-white px-3 py-2 text-sm text-stone-900 outline-none transition focus:border-emerald-700"
         />
         <button
           onClick={handleAdd}
@@ -550,7 +550,7 @@ function ThinkingTimeSettings({
               setStartTime(e.target.value);
               onPatch({ thinkingTimeStart: e.target.value });
             }}
-            className="mt-2 w-full rounded-xl border border-emerald-950/10 bg-white/85 px-3 py-2.5 text-sm text-stone-900 outline-none transition focus:border-emerald-700"
+            className="mt-2 w-full rounded-xl border border-emerald-950/10 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none transition focus:border-emerald-700"
           />
         </div>
 
@@ -570,7 +570,7 @@ function ThinkingTimeSettings({
               setDuration(val);
               onPatch({ thinkingTimeDuration: val });
             }}
-            className="mt-2 w-full rounded-xl border border-emerald-950/10 bg-white/85 px-3 py-2.5 text-sm text-stone-900 outline-none transition focus:border-emerald-700"
+            className="mt-2 w-full rounded-xl border border-emerald-950/10 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none transition focus:border-emerald-700"
           >
             {DURATION_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -599,7 +599,7 @@ function ThinkingTimeSettings({
               }
             }}
             placeholder="e.g. Kitchen table, park bench…"
-            className="mt-2 w-full rounded-xl border border-emerald-950/10 bg-white/85 px-3 py-2.5 text-sm text-stone-900 outline-none transition focus:border-emerald-700"
+            className="mt-2 w-full rounded-xl border border-emerald-950/10 bg-white px-3 py-2.5 text-sm text-stone-900 outline-none transition focus:border-emerald-700"
           />
         </div>
       </div>
@@ -684,7 +684,7 @@ function CalendarStrip({
       <div className="flex items-center justify-between">
         <button
           onClick={() => setWeekCenter(addDays(weekCenter, -7))}
-          className="rounded-lg border border-emerald-950/10 bg-white/70 px-2.5 py-1.5 text-sm text-stone-600 transition hover:bg-white"
+          className="rounded-lg border border-emerald-950/10 bg-white px-2.5 py-1.5 text-sm text-stone-600 transition hover:bg-white"
           aria-label="Previous week"
         >
           ← Prev
@@ -702,7 +702,7 @@ function CalendarStrip({
 
         <button
           onClick={() => setWeekCenter(addDays(weekCenter, 7))}
-          className="rounded-lg border border-emerald-950/10 bg-white/70 px-2.5 py-1.5 text-sm text-stone-600 transition hover:bg-white"
+          className="rounded-lg border border-emerald-950/10 bg-white px-2.5 py-1.5 text-sm text-stone-600 transition hover:bg-white"
           aria-label="Next week"
         >
           Next →
@@ -728,7 +728,7 @@ function CalendarStrip({
                     ? "border-2 border-emerald-400 bg-emerald-50 text-emerald-900"
                     : isFilled
                       ? "border border-emerald-300 bg-emerald-50/50 text-emerald-800"
-                      : "border border-emerald-950/10 bg-white/70 text-stone-600 hover:bg-white"
+                      : "border border-emerald-950/10 bg-white text-stone-600 hover:bg-white"
               }`}
             >
               <span className="text-[10px] font-medium uppercase tracking-wide opacity-70">
@@ -821,7 +821,7 @@ function MonthCalendar({
       <div className="flex items-center justify-between">
         <button
           onClick={goToPrevMonth}
-          className="rounded-lg border border-emerald-950/10 bg-white/70 px-2.5 py-1.5 text-sm text-stone-600 transition hover:bg-white"
+          className="rounded-lg border border-emerald-950/10 bg-white px-2.5 py-1.5 text-sm text-stone-600 transition hover:bg-white"
           aria-label="Previous month"
         >
           ← Prev
@@ -841,7 +841,7 @@ function MonthCalendar({
 
         <button
           onClick={goToNextMonth}
-          className="rounded-lg border border-emerald-950/10 bg-white/70 px-2.5 py-1.5 text-sm text-stone-600 transition hover:bg-white"
+          className="rounded-lg border border-emerald-950/10 bg-white px-2.5 py-1.5 text-sm text-stone-600 transition hover:bg-white"
           aria-label="Next month"
         >
           Next →
@@ -881,7 +881,7 @@ function MonthCalendar({
                     : isCurrentMonth
                       ? isFilled
                         ? "bg-emerald-50/80 text-emerald-800 hover:bg-emerald-100"
-                        : "bg-white/80 text-stone-700 hover:bg-white"
+                        : "bg-white text-stone-700 hover:bg-white"
                       : "bg-stone-50/50 text-stone-300"
               }`}
             >
@@ -1040,7 +1040,7 @@ function PostponedItemsList({
           {items.map((item) => (
             <span
               key={item.id}
-              className="group flex items-start gap-1.5 rounded-xl border border-amber-200 bg-white/80 px-2.5 py-1.5 text-xs text-stone-700 transition hover:border-amber-400 sm:items-center sm:rounded-full sm:px-3"
+              className="group flex items-start gap-1.5 rounded-xl border border-amber-200 bg-white px-2.5 py-1.5 text-xs text-stone-700 transition hover:border-amber-400 sm:items-center sm:rounded-full sm:px-3"
             >
               <span className="shrink-0 font-semibold text-amber-600">
                 {formatTime(item.created_at)}
@@ -1078,7 +1078,7 @@ function PostponedItemsList({
           onChange={(e) => setNewText(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Jot down a worry…"
-          className="w-full rounded-lg border border-amber-300/60 bg-white/85 px-3 py-1.5 text-sm text-stone-900 outline-none transition focus:border-amber-500"
+          className="w-full rounded-lg border border-amber-300/60 bg-white px-3 py-1.5 text-sm text-stone-900 outline-none transition focus:border-amber-500"
         />
         <button
           onClick={handleAdd}
@@ -1298,7 +1298,7 @@ function PostponementLog({
           onChange={(e) => setPredictionText(e.target.value)}
           onBlur={savePrediction}
           rows={2}
-          className="mt-2 w-full resize-none rounded-lg border border-emerald-950/10 bg-white/85 px-3 py-2 text-sm leading-6 text-stone-900 outline-none transition focus:border-emerald-700"
+          className="mt-2 w-full resize-none rounded-lg border border-emerald-950/10 bg-white px-3 py-2 text-sm leading-6 text-stone-900 outline-none transition focus:border-emerald-700"
           placeholder="What do you predict will happen if you postpone your worry?"
         />
 
@@ -1333,7 +1333,7 @@ function PostponementLog({
       <div className="mt-5">
         {/* View toggle */}
         <div className="mb-3 flex items-center justify-end">
-          <div className="inline-flex overflow-hidden rounded-lg border border-emerald-950/10 bg-white/60 text-xs font-medium">
+          <div className="inline-flex overflow-hidden rounded-lg border border-emerald-950/10 bg-white text-xs font-medium">
             <button
               onClick={() => setCalendarView("week")}
               className={`px-3 py-1.5 transition ${
@@ -1409,7 +1409,7 @@ function PostponementLog({
                 setDayForm((prev) => ({ ...prev, whatHappened: e.target.value }))
               }
               rows={3}
-              className="mt-1 w-full resize-none rounded-lg border border-emerald-950/10 bg-white/85 px-3 py-2 text-sm leading-6 text-stone-900 outline-none transition focus:border-emerald-700"
+              className="mt-1 w-full resize-none rounded-lg border border-emerald-950/10 bg-white px-3 py-2 text-sm leading-6 text-stone-900 outline-none transition focus:border-emerald-700"
               placeholder="What actually happened today?"
             />
           </div>
@@ -1431,7 +1431,7 @@ function PostponementLog({
                 }))
               }
               rows={3}
-              className="mt-1 w-full resize-none rounded-lg border border-emerald-950/10 bg-white/85 px-3 py-2 text-sm leading-6 text-stone-900 outline-none transition focus:border-emerald-700"
+              className="mt-1 w-full resize-none rounded-lg border border-emerald-950/10 bg-white px-3 py-2 text-sm leading-6 text-stone-900 outline-none transition focus:border-emerald-700"
               placeholder="What came up during your thinking time?"
             />
           </div>
@@ -1542,7 +1542,7 @@ function ReflectionForm({
           onChange={(e) => setReflectionText(e.target.value)}
           onBlur={saveReflection}
           rows={4}
-          className="w-full resize-none rounded-xl border border-emerald-950/10 bg-white/85 px-4 py-3 text-[1rem] leading-7 text-stone-900 outline-none transition focus:border-emerald-700"
+          className="w-full resize-none rounded-xl border border-emerald-950/10 bg-white px-4 py-3 text-[1rem] leading-7 text-stone-900 outline-none transition focus:border-emerald-700"
           placeholder="Looking back, what did you learn? How did reality compare to your prediction?"
         />
       </div>
@@ -1656,7 +1656,7 @@ function StartModuleForm({
           value={beliefText}
           onChange={(e) => setBeliefText(e.target.value)}
           rows={3}
-          className="mt-2 w-full resize-none rounded-xl border border-emerald-950/10 bg-white/85 px-4 py-3 text-[1rem] leading-7 text-stone-900 outline-none transition focus:border-emerald-700"
+          className="mt-2 w-full resize-none rounded-xl border border-emerald-950/10 bg-white px-4 py-3 text-[1rem] leading-7 text-stone-900 outline-none transition focus:border-emerald-700"
           placeholder="e.g. If I don't worry about this, something bad will happen…"
         />
 

@@ -16,7 +16,7 @@ export function TasksTabs({ inboxCount }: { inboxCount: number }) {
 
   return (
     <nav aria-label="Task views" className="overflow-x-auto">
-      <ul className="flex w-max gap-1 rounded-full border border-emerald-950/10 bg-white/70 p-1 shadow-sm">
+      <ul className="flex w-max gap-1 rounded-full border border-emerald-950/10 bg-white p-1 shadow-sm">
         {tabs.map((tab) => {
           const active = pathname === tab.href;
 

@@ -167,7 +167,7 @@ function WorksheetRow({
         : "text-stone-500";
 
   return (
-    <section className="grid gap-4 rounded-[1.75rem] border border-emerald-950/10 bg-white/78 p-4 shadow-[0_18px_40px_rgba(31,95,209,0.08)] md:grid-cols-[1.06fr_0.94fr] md:items-start md:gap-6 md:p-5">
+    <section className="grid gap-4 rounded-[1.75rem] border border-emerald-950/10 bg-white p-4 shadow-[0_18px_40px_rgba(31,95,209,0.08)] md:grid-cols-[1.06fr_0.94fr] md:items-start md:gap-6 md:p-5">
       <div className="min-h-30 self-start rounded-[1.25rem] border border-emerald-950/10 bg-emerald-50/45 p-3 sm:min-h-34">
         <p className="text-[1.05rem] font-medium text-emerald-950">Activity &amp; Date</p>
         <div className="mt-2 grid gap-2">
@@ -175,12 +175,12 @@ function WorksheetRow({
             type="date"
             value={entry.entryDate}
             onChange={(event) => onChange("entryDate", event.target.value)}
-            className="w-full rounded-xl border border-emerald-950/10 bg-white/85 px-3 py-2 text-[0.98rem] text-stone-900 outline-none transition focus:border-emerald-700"
+            className="w-full rounded-xl border border-emerald-950/10 bg-white px-3 py-2 text-[0.98rem] text-stone-900 outline-none transition focus:border-emerald-700"
           />
           <textarea
             value={entry.activity}
             onChange={(event) => onChange("activity", event.target.value)}
-            className="min-h-20 w-full resize-none rounded-xl border border-emerald-950/10 bg-white/85 px-3 py-3 text-[1rem] leading-7 text-stone-900 outline-none transition focus:border-emerald-700 sm:min-h-24"
+            className="min-h-20 w-full resize-none rounded-xl border border-emerald-950/10 bg-white px-3 py-3 text-[1rem] leading-7 text-stone-900 outline-none transition focus:border-emerald-700 sm:min-h-24"
           />
         </div>
       </div>
@@ -250,7 +250,7 @@ function WorksheetRow({
         </div>
 
         {entry.message ? (
-          <p className="rounded-2xl border border-emerald-950/10 bg-white/70 px-4 py-3 text-sm leading-6 text-stone-700">
+          <p className="rounded-2xl border border-emerald-950/10 bg-white px-4 py-3 text-sm leading-6 text-stone-700">
             {entry.message}
           </p>
         ) : null}
@@ -507,7 +507,7 @@ export function ActivationWorksheetClient({ defaultDate }: { defaultDate: string
 
         <div className="mt-6">
           {historyEntries.length === 0 ? (
-            <div className="rounded-[1.5rem] border border-dashed border-cyan-950/15 bg-white/70 p-6 text-sm leading-7 text-stone-600">
+            <div className="rounded-[1.5rem] border border-dashed border-cyan-950/15 bg-white p-6 text-sm leading-7 text-stone-600">
               <p className="font-[family:var(--font-display)] text-2xl leading-none text-stone-900">
                 No saved history yet.
               </p>
@@ -534,7 +534,7 @@ export function ActivationWorksheetClient({ defaultDate }: { defaultDate: string
         </div>
       </section>
 
-      <section className="mt-8 rounded-[1.75rem] border border-emerald-950/10 bg-white/70 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:p-6">
+      <section className="mt-8 rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:p-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
@@ -570,7 +570,7 @@ export function ActivationWorksheetClient({ defaultDate }: { defaultDate: string
         <button
           type="button"
           onClick={addRow}
-          className="rounded-full border border-emerald-950/10 bg-white/85 px-5 py-3 text-sm uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white"
+          className="rounded-full border border-emerald-950/10 bg-white px-5 py-3 text-sm uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white"
         >
           Add Row
         </button>

@@ -77,7 +77,7 @@ export default async function UpcomingPage({ searchParams }: UpcomingPageProps) 
           return (
             <li
               key={day}
-              className="rounded-[1.5rem] border border-emerald-950/10 bg-white/75 p-4 shadow-sm backdrop-blur sm:p-5"
+              className="rounded-[1.5rem] border border-emerald-950/10 bg-white p-4 shadow-sm backdrop-blur sm:p-5"
             >
               <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
                 <h2 className="text-lg text-stone-900">

@@ -348,7 +348,7 @@ export function ThoughtSphere({ layout }: { layout: SphereLayout }) {
           .join(", ")}.`;
 
   return (
-    <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-8">
+    <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-8">
       <div className="flex flex-col items-center gap-8 md:flex-row md:gap-12">
         <div className="flex min-w-0 flex-1 flex-col gap-5">
           <p className="text-xs uppercase tracking-[0.22em] text-emerald-800/70 sm:text-sm sm:tracking-[0.28em]">
@@ -368,7 +368,7 @@ export function ThoughtSphere({ layout }: { layout: SphereLayout }) {
             {(["light", "steady", "low"] as const).map((band) => (
               <li
                 key={band}
-                className="inline-flex min-h-9 items-center gap-2 rounded-full border border-emerald-950/10 bg-white/70 px-3.5 text-xs uppercase tracking-[0.08em] text-emerald-950"
+                className="inline-flex min-h-9 items-center gap-2 rounded-full border border-emerald-950/10 bg-white px-3.5 text-xs uppercase tracking-[0.08em] text-emerald-950"
               >
                 <i
                   className="inline-block h-2.5 w-2.5 rounded-full"

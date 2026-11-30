@@ -43,7 +43,7 @@ export function BackupRestore() {
   }
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white/80 p-5 shadow-sm">
+    <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
       <h3 className="text-sm font-semibold uppercase tracking-wider text-stone-700">
         Data Portability & Backup
       </h3>

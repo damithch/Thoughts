@@ -23,7 +23,7 @@ function shortDay(date: string) {
 
 function StatTile({ label, value, hint }: { label: string; value: string; hint: string }) {
   return (
-    <div className="rounded-[1.25rem] border border-emerald-950/10 bg-white/50 p-4 shadow-sm backdrop-blur-md">
+    <div className="rounded-[1.25rem] border border-emerald-950/10 bg-white p-4 shadow-sm backdrop-blur-md">
       <p className="text-xs uppercase tracking-[0.16em] text-emerald-800/80">{label}</p>
       <p className="mt-2 font-[family:var(--font-display)] text-4xl leading-none text-stone-900">{value}</p>
       <p className="mt-2 text-xs text-stone-600">{hint}</p>
@@ -87,7 +87,7 @@ export default async function ReviewPage() {
 
       <section
         aria-label="Daily completion"
-        className="rounded-[1.5rem] border border-emerald-950/10 bg-white/75 p-4 shadow-sm sm:p-5"
+        className="rounded-[1.5rem] border border-emerald-950/10 bg-white p-4 shadow-sm sm:p-5"
       >
         <h2 className="text-lg text-stone-900">This week</h2>
         <ol className="mt-3 grid grid-cols-7 gap-2">
@@ -110,7 +110,7 @@ export default async function ReviewPage() {
         </ol>
       </section>
 
-      <section className="rounded-[1.5rem] border border-emerald-950/10 bg-white/75 p-4 shadow-sm sm:p-5">
+      <section className="rounded-[1.5rem] border border-emerald-950/10 bg-white p-4 shadow-sm sm:p-5">
         <h2 className="text-lg text-stone-900">Keeps slipping</h2>
         <p className="mt-1 text-sm text-stone-600">
           Open tasks pushed to a later day two or more times. Do them, schedule them properly, send them
@@ -121,7 +121,7 @@ export default async function ReviewPage() {
         </div>
       </section>
 
-      <section className="rounded-[1.5rem] border border-emerald-950/10 bg-white/75 p-4 shadow-sm sm:p-5">
+      <section className="rounded-[1.5rem] border border-emerald-950/10 bg-white p-4 shadow-sm sm:p-5">
         <h2 className="text-lg text-stone-900">Routines this week</h2>
         {adherence.length === 0 ? (
           <p className="mt-2 text-sm text-stone-600">No routines were due this week.</p>

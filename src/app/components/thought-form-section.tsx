@@ -104,7 +104,7 @@ export function ThoughtFormSection({
       <form
         ref={formRef}
         action={editingThought ? updateAction : createAction}
-        className="rounded-[1.5rem] border border-emerald-950/10 bg-white/45 p-4 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
+        className="rounded-[1.5rem] border border-emerald-950/10 bg-white p-4 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
       >
         <div className="mb-4 flex items-start justify-between gap-3 sm:mb-6 sm:gap-4">
           <div>
@@ -344,7 +344,7 @@ export function ThoughtFormSection({
               {editingThought ? (
                 <Link
                   href="/dashboard"
-                  className="rounded-full border border-emerald-950/10 bg-white/70 px-5 py-3 text-center text-sm uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white"
+                  className="rounded-full border border-emerald-950/10 bg-white px-5 py-3 text-center text-sm uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white"
                 >
                   Cancel
                 </Link>

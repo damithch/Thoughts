@@ -97,7 +97,7 @@ function getStatusMeta(status: TaskItem["status"]) {
 
   return {
     label: "To do",
-    cardClassName: "border-stone-900/10 bg-white/80",
+    cardClassName: "border-stone-900/10 bg-white",
   };
 }
 
@@ -105,7 +105,7 @@ function PriorityPreviewCard({ task }: { task: TaskItem }) {
   const statusMeta = getStatusMeta(task.status);
 
   return (
-    <div className="rounded-[1.5rem] border border-emerald-950/10 bg-white/78 p-4 shadow-[0_14px_32px_rgba(31,95,209,0.08)]">
+    <div className="rounded-[1.5rem] border border-emerald-950/10 bg-white p-4 shadow-[0_14px_32px_rgba(31,95,209,0.08)]">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-[11px] uppercase tracking-[0.18em] text-stone-500">
@@ -150,7 +150,7 @@ function EmptyTaskState({
   description: string;
 }) {
   return (
-    <div className="rounded-[1.5rem] border border-dashed border-stone-900/12 bg-white/55 p-6 text-sm leading-7 text-stone-600">
+    <div className="rounded-[1.5rem] border border-dashed border-stone-900/12 bg-white p-6 text-sm leading-7 text-stone-600">
       <p className="font-[family:var(--font-display)] text-2xl leading-none text-stone-900">
         {title}
       </p>
@@ -232,7 +232,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
     <>
       {toastMessage ? <Toast message={toastMessage} tone={params?.type} /> : null}
       <div className="flex w-full flex-col gap-6 sm:gap-8">
-        <header className="rounded-[2rem] border border-emerald-950/10 bg-white/70 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.12)] backdrop-blur sm:rounded-[2.5rem] sm:p-6 md:p-8">
+        <header className="rounded-[2rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,95,209,0.12)] backdrop-blur sm:rounded-[2.5rem] sm:p-6 md:p-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
             <div>
               <p className="text-xs uppercase tracking-[0.22em] text-emerald-800/70 sm:text-sm sm:tracking-[0.28em]">
@@ -257,7 +257,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
         />
 
         <section className="grid gap-4 md:grid-cols-4">
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
+          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
               Progress
             </p>
@@ -268,7 +268,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
               Tasks finished today.
             </p>
           </div>
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
+          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
               Day close mood
             </p>
@@ -279,7 +279,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
               End-of-day rating saved for this date.
             </p>
           </div>
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
+          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
               In motion
             </p>
@@ -290,7 +290,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
               Tasks currently in progress.
             </p>
           </div>
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/45 p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
+          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
               Carry-over
             </p>
@@ -304,7 +304,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
         </section>
 
         <section className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/75 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
+          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
             <div className="flex flex-col gap-4">
               <div>
                 <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
@@ -317,13 +317,13 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
               <div className="flex flex-wrap gap-3 text-xs uppercase tracking-[0.16em]">
                 <Link
                   href={`/dashboard/tasks?date=${previousDate}`}
-                  className="rounded-full border border-emerald-950/10 bg-white/70 px-4 py-2 text-emerald-950 transition hover:bg-white"
+                  className="rounded-full border border-emerald-950/10 bg-white px-4 py-2 text-emerald-950 transition hover:bg-white"
                 >
                   Previous day
                 </Link>
                 <Link
                   href={`/dashboard/tasks?date=${nextDate}`}
-                  className="rounded-full border border-emerald-950/10 bg-white/70 px-4 py-2 text-emerald-950 transition hover:bg-white"
+                  className="rounded-full border border-emerald-950/10 bg-white px-4 py-2 text-emerald-950 transition hover:bg-white"
                 >
                   Next day
                 </Link>
@@ -338,11 +338,11 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
                   name="date"
                   required
                   defaultValue={activeDate}
-                  className="rounded-full border border-emerald-950/10 bg-white/80 px-3 py-2 text-stone-900 outline-none focus-visible:ring-2 focus-visible:ring-emerald-700/30"
+                  className="rounded-full border border-emerald-950/10 bg-white px-3 py-2 text-stone-900 outline-none focus-visible:ring-2 focus-visible:ring-emerald-700/30"
                 />
                 <button
                   type="submit"
-                  className="rounded-full border border-emerald-950/10 bg-white/70 px-4 py-2 uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white"
+                  className="rounded-full border border-emerald-950/10 bg-white px-4 py-2 uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white"
                 >
                   Go
                 </button>
@@ -350,13 +350,13 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
             </div>
 
             <div className="mt-4 flex flex-wrap gap-2 text-xs uppercase tracking-[0.16em] text-stone-500">
-              <span className="rounded-full border border-emerald-950/10 bg-white/65 px-3 py-2">
+              <span className="rounded-full border border-emerald-950/10 bg-white px-3 py-2">
                 {topPriorities.length} active priorities
               </span>
-              <span className="rounded-full border border-emerald-950/10 bg-white/65 px-3 py-2">
+              <span className="rounded-full border border-emerald-950/10 bg-white px-3 py-2">
                 {doneTasks.length} tasks closed
               </span>
-              <span className="rounded-full border border-emerald-950/10 bg-white/65 px-3 py-2">
+              <span className="rounded-full border border-emerald-950/10 bg-white px-3 py-2">
                 {overdueCount} older carry-over
               </span>
             </div>
@@ -377,7 +377,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
 
           <form
             action={saveDayRecordAction}
-            className="rounded-[1.75rem] border border-emerald-950/10 bg-white/75 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
+            className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
           >
             <input type="hidden" name="date" value={activeDate} />
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
@@ -443,7 +443,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
                 Save day note
               </button>
 
-              <div className="rounded-[1.5rem] border border-emerald-950/10 bg-white/65 p-4 text-sm leading-7 text-stone-700">
+              <div className="rounded-[1.5rem] border border-emerald-950/10 bg-white p-4 text-sm leading-7 text-stone-700">
                 Save the intention and closing note here so the export for this date includes both
                 the day plan and the reflection state.
               </div>
@@ -454,7 +454,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
         <section className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
           <form
             action={createDailyCheckInAction}
-            className="rounded-[1.75rem] border border-emerald-950/10 bg-white/75 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
+            className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
           >
             <input type="hidden" name="date" value={activeDate} />
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
@@ -555,7 +555,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
             </div>
           </form>
 
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/75 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
+          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
               Mood timeline
             </p>
@@ -573,7 +573,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
                 checkIns.map((checkIn) => (
                   <article
                     key={checkIn.id}
-                    className="rounded-[1.5rem] border border-emerald-950/10 bg-white/82 p-4 shadow-[0_14px_30px_rgba(31,95,209,0.06)]"
+                    className="rounded-[1.5rem] border border-emerald-950/10 bg-white p-4 shadow-[0_14px_30px_rgba(31,95,209,0.06)]"
                   >
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div>
@@ -606,7 +606,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
         <section className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
           <TaskQuickAddForm defaultDate={activeDate} today={getCurrentColomboDate()} />
 
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white/75 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
+          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
             <div className="flex flex-col gap-4">
               <div>
                 <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
@@ -621,7 +621,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
                   <input type="hidden" name="date" value={activeDate} />
                   <button
                     type="submit"
-                    className="w-full rounded-full border border-emerald-950/10 bg-white/75 px-5 py-3 text-sm uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white"
+                    className="w-full rounded-full border border-emerald-950/10 bg-white px-5 py-3 text-sm uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white"
                   >
                     Move unfinished to tomorrow
                   </button>
@@ -631,7 +631,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
                     <input type="hidden" name="date" value={activeDate} />
                     <button
                       type="submit"
-                      className="w-full rounded-full border border-emerald-950/10 bg-white/75 px-5 py-3 text-sm uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white"
+                      className="w-full rounded-full border border-emerald-950/10 bg-white px-5 py-3 text-sm uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white"
                     >
                       Add routines to this day
                     </button>
@@ -673,7 +673,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
             </div>
 
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-[1.5rem] border border-emerald-950/10 bg-white/88 p-4 shadow-[0_12px_26px_rgba(31,95,209,0.06)]">
+              <div className="rounded-[1.5rem] border border-emerald-950/10 bg-white p-4 shadow-[0_12px_26px_rgba(31,95,209,0.06)]">
                 <p className="text-[11px] uppercase tracking-[0.18em] text-emerald-800/70">
                   To do
                 </p>
@@ -694,7 +694,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
                   <p className="font-[family:var(--font-display)] text-4xl leading-none text-emerald-950">
                     {doneTasks.length}
                   </p>
-                  <span className="rounded-full bg-white/80 px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-emerald-700">
+                  <span className="rounded-full bg-white px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-emerald-700">
                     closed
                   </span>
                 </div>
@@ -707,7 +707,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
                   <p className="font-[family:var(--font-display)] text-4xl leading-none text-stone-800">
                     {skippedTasks.length}
                   </p>
-                  <span className="rounded-full bg-white/80 px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-stone-500">
+                  <span className="rounded-full bg-white px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-stone-500">
                     paused
                   </span>
                 </div>
@@ -716,7 +716,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
           </div>
         </section>
 
-        <section className="grid gap-6 rounded-[1.75rem] border border-emerald-950/10 bg-white/75 p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
+        <section className="grid gap-6 rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
           <TaskSection id="now" eyebrow="Now" title={`In progress (${inProgressTasks.length})`}>
             <TaskList tasks={inProgressTasks} emptyText="Nothing active. Start one task when you want the day to narrow down." />
           </TaskSection>
