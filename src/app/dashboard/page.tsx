@@ -21,6 +21,7 @@ import {
   getThoughtByIdForUser,
   getThoughtsByUser,
   getTasksByUserAndDate,
+  ensureTodaysRoutineTasks,
 } from "@/lib/db";
 import {
   getCurrentColomboDate,
@@ -191,6 +192,9 @@ export default async function DashboardPage({
   let sphereThoughts: Awaited<ReturnType<typeof getThoughtsByUser>> = [];
   let previousMonthActivity: Awaited<ReturnType<typeof getThoughtActivityByUserMonth>> = [];
   let todayTasks: Awaited<ReturnType<typeof getTasksByUserAndDate>> = [];
+
+  // The home page lists today's tasks, so create today's routines first.
+  await ensureTodaysRoutineTasks(currentUser.id);
 
   try {
     [

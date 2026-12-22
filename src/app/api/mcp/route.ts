@@ -18,6 +18,7 @@ import {
   updateRecurringTask,
   deleteRecurringTask,
   generateDailyTasksFromRecurring,
+  ensureTodaysRoutineTasks,
   createThought,
   createSessionNote,
   getSessionNotes,
@@ -1122,6 +1123,10 @@ async function handleToolCall(name: string, args: JsonObject, userId: number, re
       throw new Error("get_daily_summary requires a valid date in YYYY-MM-DD format.");
     }
 
+    if (date === getCurrentColomboDate()) {
+      await ensureTodaysRoutineTasks(userId);
+    }
+
     const [thoughts, tasks, dayRecord, checkIns, attentionSessions, worry] = await Promise.all([
       getThoughtsByUserAndDate(userId, date),
       getTasksByUserAndDate(userId, date),
@@ -1340,6 +1345,16 @@ async function handleToolCall(name: string, args: JsonObject, userId: number, re
     }
     const query = normalizeOptionalString(args.query).slice(0, 100) || null;
     const limit = typeof args.limit === "number" && Number.isInteger(args.limit) ? args.limit : undefined;
+
+    // Today's routines are created on first read, so make sure they exist when the asked range
+    // includes today (no date filter at all counts as including today).
+    const today = getCurrentColomboDate();
+    const includesToday = date
+      ? date === today
+      : (!from || from <= today) && (!to || to >= today);
+    if (includesToday) {
+      await ensureTodaysRoutineTasks(userId);
+    }
 
     const tasks = await listTasksForUser(userId, { date, from, to, status, query, limit });
 
@@ -1702,6 +1717,7 @@ async function handleToolCall(name: string, args: JsonObject, userId: number, re
   if (name === "get_task_stats") {
     const days = typeof args.days === "number" && Number.isInteger(args.days) ? Math.min(90, Math.max(1, args.days)) : 14;
     const today = getCurrentColomboDate();
+    await ensureTodaysRoutineTasks(userId);
     const [daily, overdue, inboxCount, slipping] = await Promise.all([
       getTaskCompletionStats(userId, days),
       getOverdueOpenTasks(userId, today),

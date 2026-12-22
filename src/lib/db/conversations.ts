@@ -1,5 +1,6 @@
 import { pool } from "@/lib/db/client";
 import { ensureInitialized } from "@/lib/db/init";
+import { removeRagDocument, scheduleRagSync } from "@/lib/db/rag-schedule";
 import type { ConversationSummary, NewConversationSummary } from "@/lib/db/types";
 
 export async function createConversationSummary(input: NewConversationSummary) {
@@ -31,6 +32,11 @@ export async function createConversationSummary(input: NewConversationSummary) {
       input.moodContext,
     ],
   );
+
+  // Index the new log so it shows up in journal search right away.
+  if (rows[0]) {
+    scheduleRagSync(input.userId);
+  }
 
   return rows[0] ?? null;
 }
@@ -115,6 +121,14 @@ export async function deleteConversationSummary(id: number, userId: number) {
     `,
     [id, userId],
   );
+
+  if (rowCount === 1) {
+    // Take it out of search now, then rebuild the day's summary that listed it.
+    await removeRagDocument(userId, `conversation_summary:${id}`).catch((error) => {
+      console.error("Failed to remove the conversation log from the search index.", error);
+    });
+    scheduleRagSync(userId);
+  }
 
   return rowCount === 1;
 }

@@ -819,16 +819,75 @@ export async function syncRagDocumentsForUser(
   },
 ) {
   await ensureInitialized();
-  const lease = await acquireRagSyncLease(userId);
 
-  try {
-    lease.assertActive();
-    return await syncRagDocumentsForUserUnlocked(userId, options, lease.assertActive);
-  } finally {
-    await lease.release().catch((error) => {
-      console.error("Failed to release RAG sync lease.", error);
-    });
+  let result: Awaited<ReturnType<typeof syncRagDocumentsForUserUnlocked>> | undefined;
+
+  // A save that lands while an update is running is skipped (only one update runs at a time),
+  // and the running update read the archive before that entry existed. So after each pass, look
+  // for entries written since the pass started and run again to pick them up. Bounded, so a
+  // steady stream of saves can't keep one request busy forever.
+  for (let pass = 0; pass < MAX_SYNC_PASSES; pass += 1) {
+    let lease: Awaited<ReturnType<typeof acquireRagSyncLease>>;
+
+    try {
+      lease = await acquireRagSyncLease(userId);
+    } catch (error) {
+      // On a follow-up pass, another update has started since: it will see the new entries.
+      if (pass > 0 && error instanceof RagSyncInProgressError && result) {
+        return result;
+      }
+      throw error;
+    }
+
+    let passStartedAt: Date;
+
+    try {
+      lease.assertActive();
+      passStartedAt = await getDatabaseNow();
+      result = await syncRagDocumentsForUserUnlocked(userId, options, lease.assertActive);
+    } finally {
+      await lease.release().catch((error) => {
+        console.error("Failed to release RAG sync lease.", error);
+      });
+    }
+
+    // Partial runs (retry only, capped) are asked for on purpose; don't widen them.
+    if (options?.retryFailedOnly || options?.maxDocuments) {
+      break;
+    }
+
+    if (!(await hasRagSourceChangesSince(userId, passStartedAt))) {
+      break;
+    }
   }
+
+  return result!;
+}
+
+const MAX_SYNC_PASSES = 3;
+
+async function getDatabaseNow() {
+  const { rows } = await pool.query<{ now: Date }>(`SELECT NOW() AS now`);
+  return rows[0].now;
+}
+
+// True when a thought or conversation log was created or edited at or after `since`
+// (database clock, so it lines up with the rows' own timestamps).
+async function hasRagSourceChangesSince(userId: number, since: Date) {
+  const { rows } = await pool.query<{ changed: boolean }>(
+    `
+      SELECT EXISTS (
+        SELECT 1 FROM thoughts
+        WHERE user_id = $1 AND (updated_at >= $2 OR created_at >= $2)
+      ) OR EXISTS (
+        SELECT 1 FROM conversation_summaries
+        WHERE user_id = $1 AND created_at >= $2
+      ) AS changed
+    `,
+    [userId, since],
+  );
+
+  return rows[0]?.changed === true;
 }
 
 export async function getRagDocumentsByUser(

@@ -10,6 +10,7 @@ import type {
   ThoughtsResult,
   UpdateThought,
 } from "@/lib/db/types";
+import { scheduleRagSync } from "@/lib/db/rag-schedule";
 import { classifyLegacyCategory, normalizeTagName } from "@/lib/thought-fields";
 
 function getFallbackThoughts(): Thought[] {
@@ -506,15 +507,6 @@ async function removeThoughtFromRagIndex(userId: number, thoughtId: number) {
     `DELETE FROM rag_documents WHERE user_id = $1 AND document_key = $2`,
     [userId, documentKey],
   );
-}
-
-// Fire-and-forget so the request isn't blocked waiting for embeddings.
-function scheduleRagSync(userId: number) {
-  import("./rag")
-    .then((mod) => mod.syncRagDocumentsForUser(userId))
-    .catch((e) => {
-      console.error("RAG sync failed:", e);
-    });
 }
 
 // Every tag on the user's thoughts with how many thoughts carry it, most used first.

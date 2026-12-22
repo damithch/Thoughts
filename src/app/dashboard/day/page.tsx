@@ -7,6 +7,7 @@ import {
   getDailyCheckInsByUserAndDate,
   getDayRecordByUserAndDate,
   getTasksByUserAndDate,
+  ensureTodaysRoutineTasks,
   getThoughtsByUserAndDate,
   getWorryDataByUserAndDate,
 } from "@/lib/db";
@@ -65,6 +66,10 @@ export default async function DayPage({ searchParams }: DayPageProps) {
   const dateLabel = formatColomboDateLabel(date);
   const isToday = date === today;
   const month = date.slice(0, 7);
+
+  if (isToday) {
+    await ensureTodaysRoutineTasks(currentUser.id);
+  }
 
   const [thoughts, tasks, dayRecord, checkIns, conversations, worryData] = await Promise.all([
     getThoughtsByUserAndDate(currentUser.id, date),

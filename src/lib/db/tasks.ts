@@ -15,6 +15,7 @@ import type {
   UpdateTaskStatusInput,
   UpsertDayRecordInput,
 } from "@/lib/db/types";
+import { getCurrentColomboDate } from "@/lib/time";
 
 const WEEKDAY_ORDER = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"] as const;
 
@@ -636,6 +637,19 @@ export async function generateDailyTasksFromRecurring(userId: number, date: stri
   );
 
   return rowCount ?? 0;
+}
+
+// Makes sure today's routine tasks exist before anything reads today's list. Every reader
+// that shows today (the MCP tools, the dashboard home, the day page) calls this, so routines no
+// longer depend on someone opening the Tasks page first. Safe to call often: generation skips
+// instances that already exist or that were deleted or moved. Never throws, so a failure here
+// can't break the read that follows.
+export async function ensureTodaysRoutineTasks(userId: number) {
+  try {
+    await generateDailyTasksFromRecurring(userId, getCurrentColomboDate());
+  } catch (error) {
+    console.error("Failed to create today's routine tasks.", error);
+  }
 }
 
 export async function getRecurringSkipsByUserMonth(userId: number, month: string) {
