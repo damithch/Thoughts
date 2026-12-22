@@ -78,6 +78,8 @@ Thoughts includes a JSON-RPC MCP server at `/api/mcp`, secured with an API key a
 
 - `get_daily_summary`, `get_thoughts`, and `get_conversation_logs`
 - `create_thought` and `create_conversation_log`
+- `update_thought` and `delete_thought` to edit or remove a thought by id (`get_thoughts` returns ids)
+- `get_day_note` and `save_day_note` to read and close the day (end-of-day note, end-of-day mood and intention)
 - `get_tasks`, `create_task`, `update_task_status`, `update_task`, `delete_task`, and `roll_forward_tasks`
 - `get_recurring_tasks`, `create_recurring_task`, and `apply_recurring_tasks`
 - `get_behavioural_activation_entries`

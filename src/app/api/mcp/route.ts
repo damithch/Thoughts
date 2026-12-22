@@ -28,6 +28,10 @@ import {
   getDayRecordByUserAndDate,
   getTasksByUserAndDate,
   getThoughtsByUserAndDate,
+  getThoughtByIdForUser,
+  updateThought,
+  deleteThought,
+  upsertDayRecord,
   getUserById,
   getAttentionSessions,
   getAttentionStats,
@@ -239,6 +243,101 @@ const TOOL_DEFINITIONS: ToolDefinition[] = [
         },
       },
       required: ["title", "emotions", "mood", "summary"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "update_thought",
+    description:
+      "Edit an existing journal thought by id (get_thoughts returns ids). Only the fields you send change; the rest stay as they are.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        id: { type: "integer", minimum: 1, description: "The thought's id from get_thoughts." },
+        title: { type: "string" },
+        emotions: {
+          type: "array",
+          items: { type: "string", enum: [...EMOTIONS] },
+          minItems: 1,
+          maxItems: THOUGHT_FIELD_LIMITS.emotions,
+          description: "What the user felt, strongest first.",
+        },
+        lifeArea: {
+          type: "string",
+          enum: LIFE_AREAS.map((area) => area.key),
+          description: LIFE_AREAS.map((area) => `${area.key} = ${area.label}`).join("; "),
+        },
+        trigger: {
+          type: "string",
+          maxLength: THOUGHT_FIELD_LIMITS.trigger,
+          description: "The person, place or event that set the feeling off. Send an empty string to clear it.",
+        },
+        mood: { type: "integer", minimum: 1, maximum: 10 },
+        tags: {
+          type: "array",
+          items: { type: "string" },
+          description: "Replaces the thought's tags.",
+        },
+        conceptTags: { type: "array", items: { type: "string" } },
+        summary: { type: "string", description: "The short part of the entry." },
+        body: { type: "string", description: "The long part of the entry. Send an empty string to clear it." },
+        linkedBookIdeaId: { type: ["integer", "null"] },
+        insightReflection: { type: "string" },
+      },
+      required: ["id"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "delete_thought",
+    description:
+      "Permanently delete a journal thought by id for the configured MCP user. It is also removed from journal search.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        id: { type: "integer", minimum: 1, description: "The thought's id from get_thoughts." },
+      },
+      required: ["id"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "get_day_note",
+    description:
+      "Read the day record for a date: the morning intention, the end-of-day closing note and the end-of-day mood. Defaults to today (Asia/Colombo).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        date: {
+          type: "string",
+          description: "Optional date in YYYY-MM-DD format. Defaults to today.",
+          pattern: "^\\d{4}-\\d{2}-\\d{2}$",
+        },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "save_day_note",
+    description:
+      "Close the day: save the end-of-day note and mood (and, if sent, the day's intention) for a date. Only the fields you send change; the rest of that day's record stays. Defaults to today (Asia/Colombo).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        date: {
+          type: "string",
+          description: "Optional date in YYYY-MM-DD format. Defaults to today.",
+          pattern: "^\\d{4}-\\d{2}-\\d{2}$",
+        },
+        note: { type: "string", description: "The end-of-day closing note. Replaces the day's existing note." },
+        endOfDayMood: {
+          type: ["integer", "null"],
+          minimum: 1,
+          maximum: 10,
+          description: "End-of-day mood from 1 to 10, or null to clear it.",
+        },
+        intention: { type: "string", maxLength: 2000, description: "The day's intention. Replaces the existing one." },
+      },
       additionalProperties: false,
     },
   },
@@ -1318,6 +1417,171 @@ async function handleToolCall(name: string, args: JsonObject, userId: number, re
         tags: input.tags,
         conceptTags: input.conceptTags,
       },
+    });
+  }
+
+  if (name === "update_thought") {
+    const id = typeof args.id === "number" && Number.isInteger(args.id) && args.id > 0 ? args.id : null;
+
+    if (id === null) {
+      throw new McpInvalidParamsError("update_thought requires a positive integer id.");
+    }
+
+    const existing = await getThoughtByIdForUser(id, userId);
+
+    if (!existing) {
+      throw new Error("Thought was not found for the configured MCP user.");
+    }
+
+    const has = (field: string) => args[field] !== undefined;
+    const title = has("title") ? normalizeOptionalString(args.title).slice(0, 200) : existing.title;
+    const tags = has("tags") ? normalizeStringArray(args.tags) : existing.tags;
+    // Only the fields sent change, as in the app's own edit.
+    const sendsFields = ["emotions", "lifeArea", "trigger"].some(has);
+    const fields = sendsFields
+      ? resolveThoughtFields(
+          {
+            emotions: has("emotions") ? args.emotions : existing.emotions,
+            lifeArea: has("lifeArea") ? args.lifeArea : existing.life_area,
+            trigger: has("trigger") ? args.trigger : existing.trigger,
+            category: existing.category,
+          },
+          tags,
+        )
+      : null;
+    const category = sendsFields ? fields?.category : existing.category;
+    const mood = has("mood") ? normalizeMood(args.mood) : existing.mood;
+    const summary = has("summary") ? normalizeOptionalString(args.summary) : existing.summary;
+    const body = has("body") ? normalizeOptionalString(args.body) : existing.body;
+
+    if (!title || !category || mood === null || !summary) {
+      throw new McpInvalidParamsError(
+        `update_thought needs a non-empty title and summary, a mood from 1 to 10, and at least one emotion (of: ${EMOTIONS.join(", ")}).`,
+      );
+    }
+
+    let linkedBookIdeaId = existing.linked_book_idea_id;
+
+    if (has("linkedBookIdeaId")) {
+      linkedBookIdeaId =
+        typeof args.linkedBookIdeaId === "number" && Number.isInteger(args.linkedBookIdeaId) && args.linkedBookIdeaId > 0
+          ? args.linkedBookIdeaId
+          : null;
+
+      if (linkedBookIdeaId) {
+        const linkedIdea = await pool.query(
+          `
+            SELECT bi.id
+            FROM book_ideas bi
+            JOIN books b ON b.id = bi.book_id
+            WHERE bi.id = $1 AND b.user_id = $2
+            LIMIT 1
+          `,
+          [linkedBookIdeaId, userId],
+        );
+
+        if (linkedIdea.rowCount !== 1) {
+          throw new McpInvalidParamsError(
+            "update_thought linkedBookIdeaId must belong to the configured MCP user.",
+          );
+        }
+      }
+    }
+
+    const updated = await updateThought({
+      id,
+      userId,
+      title,
+      category,
+      emotions: fields?.emotions,
+      lifeArea: fields?.lifeArea,
+      trigger: fields?.trigger,
+      mood,
+      summary,
+      body,
+      tags,
+      conceptTags: has("conceptTags") ? normalizeStringArray(args.conceptTags) : existing.concept_tags,
+      linkedBookIdeaId,
+      insightReflection: has("insightReflection")
+        ? normalizeOptionalString(args.insightReflection)
+        : (existing.insight_reflection ?? ""),
+    });
+
+    if (!updated) {
+      throw new Error("Thought was not found or could not be updated.");
+    }
+
+    return formatToolResult({
+      updated: true,
+      thought: await getThoughtByIdForUser(id, userId),
+    });
+  }
+
+  if (name === "delete_thought") {
+    const id = typeof args.id === "number" && Number.isInteger(args.id) && args.id > 0 ? args.id : null;
+
+    if (id === null) {
+      throw new McpInvalidParamsError("delete_thought requires a positive integer id.");
+    }
+
+    const deleted = await deleteThought({ id, userId });
+
+    if (!deleted) {
+      throw new Error("Thought was not found or could not be deleted.");
+    }
+
+    return formatToolResult({ deleted: true, id });
+  }
+
+  if (name === "get_day_note") {
+    const date = args.date === undefined ? getCurrentColomboDate() : normalizeDate(args.date);
+
+    if (!date) {
+      throw new McpInvalidParamsError("get_day_note date must be in YYYY-MM-DD format.");
+    }
+
+    return formatToolResult({
+      date,
+      dayRecord: await getDayRecordByUserAndDate(userId, date),
+    });
+  }
+
+  if (name === "save_day_note") {
+    const date = args.date === undefined ? getCurrentColomboDate() : normalizeDate(args.date);
+
+    if (!date) {
+      throw new McpInvalidParamsError("save_day_note date must be in YYYY-MM-DD format.");
+    }
+
+    if (args.note === undefined && args.endOfDayMood === undefined && args.intention === undefined) {
+      throw new McpInvalidParamsError("save_day_note needs at least one of note, endOfDayMood or intention.");
+    }
+
+    const endOfDayMood =
+      args.endOfDayMood === undefined || args.endOfDayMood === null ? null : normalizeMood(args.endOfDayMood);
+
+    if (args.endOfDayMood !== undefined && args.endOfDayMood !== null && endOfDayMood === null) {
+      throw new McpInvalidParamsError("save_day_note endOfDayMood must be an integer from 1 to 10, or null.");
+    }
+
+    // The app saves the whole day record at once, so keep whatever was not sent.
+    const existing = await getDayRecordByUserAndDate(userId, date);
+
+    await upsertDayRecord({
+      userId,
+      entryDate: date,
+      intention:
+        args.intention !== undefined
+          ? normalizeOptionalString(args.intention).slice(0, 2000)
+          : (existing?.intention ?? ""),
+      note: args.note !== undefined ? normalizeOptionalString(args.note) : (existing?.note ?? ""),
+      endOfDayMood: args.endOfDayMood !== undefined ? endOfDayMood : (existing?.end_of_day_mood ?? null),
+    });
+
+    return formatToolResult({
+      saved: true,
+      date,
+      dayRecord: await getDayRecordByUserAndDate(userId, date),
     });
   }
 
