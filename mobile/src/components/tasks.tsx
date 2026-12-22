@@ -5,7 +5,7 @@ import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, TextInput, View 
 
 import { ChoiceRow, ErrorText } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
-import { formatShortDate } from "@/lib/dates";
+import { colomboToday, formatShortDate } from "@/lib/dates";
 import { colors, radius } from "@/lib/theme";
 import type { Task, TaskPriority, TaskStatus } from "@/lib/types";
 import { errorMessage } from "@/lib/use-api";
@@ -59,6 +59,16 @@ export function TaskList({
   emptyText?: string;
 }) {
   const { request } = useAuth();
+  const today = colomboToday();
+
+  async function doToday(task: Task) {
+    try {
+      await request(`/v1/tasks/${task.id}`, { method: "PATCH", body: { date: today } });
+      onChanged();
+    } catch (caught) {
+      Alert.alert("Couldn't move the task", errorMessage(caught));
+    }
+  }
 
   async function setStatus(task: Task, status: TaskStatus) {
     setTasks?.((current) => current.map((item) => (item.id === task.id ? { ...item, status } : item)));
@@ -100,6 +110,8 @@ export function TaskList({
           key={task.id}
           task={task}
           showDate={showDate}
+          today={today}
+          onDoToday={() => doToday(task)}
           onToggle={() => setStatus(task, task.status === "done" ? "todo" : "done")}
           onPress={() => router.push({ pathname: "/task/[id]", params: { id: String(task.id) } })}
           onLongPress={() => openMenu(task)}
@@ -112,19 +124,26 @@ export function TaskList({
 function TaskRow({
   task,
   showDate,
+  today,
+  onDoToday,
   onToggle,
   onPress,
   onLongPress,
 }: {
   task: Task;
   showDate?: boolean;
+  today: string;
+  onDoToday: () => void;
   onToggle: () => void;
   onPress: () => void;
   onLongPress: () => void;
 }) {
   const finished = task.status === "done" || task.status === "skipped";
   const priorityColors = colors[task.priority];
+  // Left open on a day that has passed: it stays on that day, marked unfinished.
+  const unfinished = !finished && task.scheduled_date !== null && task.scheduled_date < today;
   const meta = [
+    unfinished ? "Unfinished" : null,
     task.status === "in_progress" ? "In progress" : task.status === "skipped" ? "Skipped" : null,
     showDate ? (task.scheduled_date ? formatShortDate(task.scheduled_date) : "Inbox") : null,
     task.recurring_task_id ? "Routine" : null,
@@ -175,6 +194,16 @@ function TaskRow({
           accessibilityLabel="Start a guided breathing session"
         >
           <Ionicons name="play" size={14} color={colors.actionText} />
+        </Pressable>
+      ) : null}
+      {unfinished && !task.recurring_task_id ? (
+        <Pressable
+          onPress={onDoToday}
+          hitSlop={8}
+          style={styles.doToday}
+          accessibilityLabel={`Move "${task.title}" to today`}
+        >
+          <Text style={styles.doTodayText}>Do today</Text>
         </Pressable>
       ) : null}
       <View style={[styles.priority, { backgroundColor: priorityColors.bg }]}>
@@ -257,6 +286,15 @@ const styles = StyleSheet.create({
   },
   taskTitle: { fontSize: 15, color: colors.ink },
   strike: { textDecorationLine: "line-through" },
+  doToday: {
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.card,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  doTodayText: { fontSize: 12, fontWeight: "600", color: colors.action },
   taskMeta: { fontSize: 12, color: colors.inkSoft },
   priority: { borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 4 },
   play: {

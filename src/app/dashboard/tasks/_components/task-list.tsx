@@ -24,9 +24,12 @@ type TaskListProps = {
   emptyText?: string;
   // Shown on each row's date control when the list spans several days (Inbox, overdue).
   showDate?: boolean;
+  // Today's date (YYYY-MM-DD). When given, open tasks from earlier days show as "Unfinished",
+  // and one-off ones get a "Do today" button.
+  today?: string;
 };
 
-export function TaskList({ tasks, emptyText = "No tasks here.", showDate = false }: TaskListProps) {
+export function TaskList({ tasks, emptyText = "No tasks here.", showDate = false, today }: TaskListProps) {
   const [undo, setUndo] = useState<TaskItem | null>(null);
 
   return (
@@ -38,7 +41,7 @@ export function TaskList({ tasks, emptyText = "No tasks here.", showDate = false
       ) : (
         <ul className="grid gap-2">
           {tasks.map((task) => (
-            <TaskRow key={task.id} task={task} showDate={showDate} onDeleted={setUndo} />
+            <TaskRow key={task.id} task={task} showDate={showDate} today={today} onDeleted={setUndo} />
           ))}
         </ul>
       )}
@@ -50,10 +53,12 @@ export function TaskList({ tasks, emptyText = "No tasks here.", showDate = false
 function TaskRow({
   task,
   showDate,
+  today,
   onDeleted,
 }: {
   task: TaskItem;
   showDate: boolean;
+  today?: string;
   onDeleted: (task: TaskItem) => void;
 }) {
   const [optimisticTask, setOptimisticTask] = useOptimistic(
@@ -65,6 +70,10 @@ function TaskRow({
   const [editing, setEditing] = useState(false);
   const [hidden, setHidden] = useState(false);
   const isClosed = optimisticTask.status === "done" || optimisticTask.status === "skipped";
+  // Left open on a day that has passed: it stays on that day, marked unfinished.
+  const isUnfinished = Boolean(
+    today && !isClosed && optimisticTask.scheduled_date && optimisticTask.scheduled_date < today,
+  );
 
   function run(patch: Partial<TaskItem>, action: () => Promise<{ ok: boolean; error?: string }>) {
     setError(null);
@@ -160,6 +169,11 @@ function TaskRow({
             </button>
           )}
           <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-stone-600">
+            {isUnfinished ? (
+              <span className="rounded-full border border-rose-900/15 bg-rose-50 px-2 py-0.5 text-rose-900">
+                Unfinished
+              </span>
+            ) : null}
             {optimisticTask.recurring_task_id !== null ? (
               <span className="rounded-full border border-emerald-900/15 bg-emerald-50 px-2 py-0.5 text-emerald-900">
                 Routine
@@ -188,6 +202,16 @@ function TaskRow({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {isUnfinished && today && optimisticTask.recurring_task_id === null ? (
+            <button
+              type="button"
+              onClick={() => moveTo(today)}
+              title="Move this task to today"
+              className="rounded-full border border-emerald-900/20 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-900 transition hover:bg-emerald-100 focus-visible:ring-2 focus-visible:ring-emerald-700/40"
+            >
+              Do today
+            </button>
+          ) : null}
           <select
             value={optimisticTask.priority}
             onChange={(event) => {

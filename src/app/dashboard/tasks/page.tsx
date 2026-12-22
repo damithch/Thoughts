@@ -9,7 +9,6 @@ import {
 } from "@/app/actions";
 import { Toast } from "@/app/components/toast";
 import { ensureTodaysRoutines } from "@/app/dashboard/tasks/_lib/ensure-todays-routines";
-import { OverdueBanner } from "@/app/dashboard/tasks/_components/overdue-banner";
 import { TaskList } from "@/app/dashboard/tasks/_components/task-list";
 import { TaskQuickAddForm } from "@/app/dashboard/tasks/_components/task-quick-add-form";
 import { getCurrentUser } from "@/lib/auth";
@@ -48,9 +47,6 @@ const todayToastMessages: Record<string, string> = {
   rollover_done: "Unfinished one-off tasks were moved to tomorrow.",
   rollover_empty: "There were no unfinished one-off tasks to move.",
   rollover_failed: "Those tasks could not be moved.",
-  overdue_moved: "Overdue tasks were moved to this day.",
-  overdue_empty: "There were no overdue tasks to move.",
-  overdue_failed: "The overdue tasks could not be moved.",
   recurring_applied: "Routines added to this day.",
   apply_empty: "All routines for this day are already here (or were removed on purpose).",
   apply_failed: "Routines could not be added.",
@@ -250,12 +246,6 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
           </div>
         </header>
 
-        <OverdueBanner
-          tasks={overdueTasks}
-          targetDate={activeDate}
-          targetLabel={isToday ? "today" : "this day"}
-        />
-
         <section className="grid gap-4 md:grid-cols-4">
           <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
@@ -292,13 +282,13 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
           </div>
           <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur">
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
-              Carry-over
+              Unfinished earlier
             </p>
             <p className="mt-3 font-[family:var(--font-display)] text-4xl leading-none text-stone-900">
               {overdueCount}
             </p>
             <p className="mt-3 text-sm leading-7 text-stone-700">
-              Older one-off tasks still open.
+              One-off tasks left open on earlier days.
             </p>
           </div>
         </section>
@@ -357,7 +347,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
                 {doneTasks.length} tasks closed
               </span>
               <span className="rounded-full border border-emerald-950/10 bg-white px-3 py-2">
-                {overdueCount} older carry-over
+                {overdueCount} unfinished earlier
               </span>
             </div>
 
@@ -718,10 +708,10 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
 
         <section className="grid gap-6 rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
           <TaskSection id="now" eyebrow="Now" title={`In progress (${inProgressTasks.length})`}>
-            <TaskList tasks={inProgressTasks} emptyText="Nothing active. Start one task when you want the day to narrow down." />
+            <TaskList tasks={inProgressTasks} today={today} emptyText="Nothing active. Start one task when you want the day to narrow down." />
           </TaskSection>
           <TaskSection id="later" eyebrow="Later" title={`To do (${todoTasks.length})`}>
-            <TaskList tasks={todoTasks} emptyText="Nothing queued for this day." />
+            <TaskList tasks={todoTasks} today={today} emptyText="Nothing queued for this day." />
           </TaskSection>
           <TaskSection
             id="closed"

@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 
 import { ensureTodaysRoutines } from "@/app/dashboard/tasks/_lib/ensure-todays-routines";
-import { OverdueBanner } from "@/app/dashboard/tasks/_components/overdue-banner";
+import { UnfinishedTasks } from "@/app/dashboard/tasks/_components/unfinished-tasks";
 import { TaskList } from "@/app/dashboard/tasks/_components/task-list";
 import { getCurrentUser } from "@/lib/auth";
 import {
@@ -82,7 +82,7 @@ export default async function ReviewPage() {
           value={String(streak.current)}
           hint={`Days with every task done in a row (best ${streak.best}). Empty days don't break it.`}
         />
-        <StatTile label="Overdue" value={String(overdue.length)} hint="One-off tasks open from earlier days." />
+        <StatTile label="Unfinished" value={String(overdue.length)} hint="One-off tasks left open on earlier days." />
       </section>
 
       <section
@@ -147,7 +147,7 @@ export default async function ReviewPage() {
         </p>
       </section>
 
-      <OverdueBanner tasks={overdue} targetDate={today} targetLabel="today" />
+      <UnfinishedTasks tasks={overdue} today={today} />
     </div>
   );
 }

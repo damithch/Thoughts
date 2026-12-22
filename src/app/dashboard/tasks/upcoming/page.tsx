@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 
 import { Toast } from "@/app/components/toast";
 import { ensureTodaysRoutines } from "@/app/dashboard/tasks/_lib/ensure-todays-routines";
-import { OverdueBanner } from "@/app/dashboard/tasks/_components/overdue-banner";
+import { UnfinishedTasks } from "@/app/dashboard/tasks/_components/unfinished-tasks";
 import { TaskInlineAdd } from "@/app/dashboard/tasks/_components/task-inline-add";
 import { TaskList } from "@/app/dashboard/tasks/_components/task-list";
 import { getCurrentUser } from "@/lib/auth";
@@ -19,9 +19,6 @@ import { formatColomboDateLabel, getCurrentColomboDate, shiftColomboDate } from 
 const UPCOMING_DAYS = 14;
 
 const upcomingToastMessages: Record<string, string> = {
-  overdue_moved: "Overdue tasks were moved to today.",
-  overdue_empty: "There were no overdue tasks to move.",
-  overdue_failed: "The overdue tasks could not be moved.",
 };
 
 type UpcomingPageProps = {
@@ -58,7 +55,7 @@ export default async function UpcomingPage({ searchParams }: UpcomingPageProps) 
     <div className="grid gap-5">
       {toastMessage ? <Toast message={toastMessage} tone={params?.type} /> : null}
 
-      <OverdueBanner tasks={overdueTasks} targetDate={today} targetLabel="today" view="upcoming" />
+      <UnfinishedTasks tasks={overdueTasks} today={today} />
 
       <ol className="grid gap-4">
         {days.map((day, index) => {

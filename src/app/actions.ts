@@ -25,7 +25,6 @@ import {
   generateDailyTasksFromRecurring,
   getUserByEmail,
   moveOpenTasksToDate,
-  rollForwardOpenTasks,
   TaskPriority,
   TaskStatus,
   updateBookIdeaStatus,
@@ -856,42 +855,6 @@ export async function deleteRecurringTaskAction(formData: FormData) {
 
   revalidatePath("/dashboard/tasks", "layout");
   redirect("/dashboard/tasks/routines?toast=recurring_deleted&type=success");
-}
-
-export async function rollForwardOverdueAction(formData: FormData) {
-  const currentUser = await getCurrentUser();
-
-  if (!currentUser) {
-    redirect("/login");
-  }
-
-  const toDate = parseDate(formData.get("date"));
-
-  if (!toDate || !isValidTaskDate(toDate)) {
-    redirect("/dashboard/tasks?toast=overdue_failed&type=error");
-  }
-
-  let moved = 0;
-  let failed = false;
-
-  try {
-    moved = await rollForwardOpenTasks(currentUser.id, toDate);
-  } catch (error) {
-    console.error("Failed to roll forward overdue tasks.", error);
-    failed = true;
-  }
-
-  if (failed) {
-    redirect(`/dashboard/tasks?date=${toDate}&toast=overdue_failed&type=error`);
-  }
-
-  revalidatePath("/dashboard/tasks", "layout");
-  const toast = moved === 0 ? "overdue_empty&type=info" : "overdue_moved&type=success";
-  redirect(
-    formData.get("view") === "upcoming"
-      ? `/dashboard/tasks/upcoming?toast=${toast}`
-      : `/dashboard/tasks?date=${toDate}&toast=${toast}`,
-  );
 }
 
 export async function applyRecurringTasksAction(formData: FormData) {

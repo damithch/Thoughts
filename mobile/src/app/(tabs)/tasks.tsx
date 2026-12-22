@@ -1,11 +1,10 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import { useState } from "react";
-import { Alert, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { TaskList, TaskQuickAdd } from "@/components/tasks";
 import {
-  Button,
   Card,
   CardTitle,
   Fab,
@@ -15,12 +14,11 @@ import {
   Segmented,
   StatTile,
 } from "@/components/ui";
-import { useAuth } from "@/lib/auth";
 import { formatDayLabel, formatShortDate } from "@/lib/dates";
 import { describeDays } from "@/lib/routines";
 import { colors, fonts } from "@/lib/theme";
-import type { AgentResponse, Routine, StatsResponse, Task, UpcomingResponse } from "@/lib/types";
-import { errorMessage, useApi } from "@/lib/use-api";
+import type { Routine, StatsResponse, Task, UpcomingResponse } from "@/lib/types";
+import { useApi } from "@/lib/use-api";
 
 type TasksView = "upcoming" | "inbox" | "routines" | "review";
 
@@ -62,7 +60,7 @@ function UpcomingView() {
       keyboardShouldPersistTaps="handled"
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} colors={[colors.action]} />}
     >
-      {data.overdue.length > 0 ? <OverdueCard tasks={data.overdue} today={data.today} onChanged={reload} /> : null}
+      {data.overdue.length > 0 ? <UnfinishedCard tasks={data.overdue} onChanged={reload} /> : null}
       {data.days.map((day) => (
         <UpcomingDay key={day.date} day={day} today={data.today} onChanged={reload} />
       ))}
@@ -105,29 +103,13 @@ function UpcomingDay({
   );
 }
 
-function OverdueCard({ tasks, today, onChanged }: { tasks: Task[]; today: string; onChanged: () => void }) {
-  const { request } = useAuth();
-  const [busy, setBusy] = useState(false);
-
-  async function moveAll() {
-    setBusy(true);
-
-    try {
-      const result = await request<AgentResponse>("/agent/tasks", { method: "POST", body: { action: "roll_forward", date: today } });
-      Alert.alert("Overdue tasks", result.summaryMessage);
-      onChanged();
-    } catch (caught) {
-      Alert.alert("Couldn't move the tasks", errorMessage(caught));
-    } finally {
-      setBusy(false);
-    }
-  }
-
+// One-off tasks left open on earlier days. They stay on their own day, marked unfinished;
+// each row has "Do today" to bring that one over.
+function UnfinishedCard({ tasks, onChanged }: { tasks: Task[]; onChanged: () => void }) {
   return (
-    <Card style={{ backgroundColor: colors.medium.bg }}>
-      <CardTitle eyebrow="Overdue" title={`${tasks.length} unfinished from earlier`} />
+    <Card>
+      <CardTitle eyebrow="Unfinished" title={`${tasks.length} from earlier days`} />
       <TaskList tasks={tasks} showDate onChanged={onChanged} />
-      <Button title="Move all to today" variant="secondary" onPress={moveAll} busy={busy} />
     </Card>
   );
 }

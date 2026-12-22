@@ -103,8 +103,6 @@ export default function TodayScreen() {
         </Pressable>
       ) : null}
 
-      {data.overdueCount > 0 && !isPast ? <OverdueBanner count={data.overdueCount} date={data.date} onMoved={reload} /> : null}
-
       <Card>
         <CardTitle eyebrow="Tasks" title="Run the day" />
         <TaskList tasks={data.tasks} onChanged={reload} setTasks={setTasks} emptyText="Nothing planned for this day." />
@@ -120,35 +118,6 @@ export default function TodayScreen() {
       <DayNoteCard key={`note-${data.date}`} data={data} onSaved={reload} />
       <DayReviewCard data={data} />
     </ScrollView>
-  );
-}
-
-function OverdueBanner({ count, date, onMoved }: { count: number; date: string; onMoved: () => void }) {
-  const { request } = useAuth();
-  const [busy, setBusy] = useState(false);
-
-  async function move() {
-    setBusy(true);
-
-    try {
-      const result = await request<AgentResponse>("/agent/tasks", { method: "POST", body: { action: "roll_forward", date } });
-      Alert.alert("Overdue tasks", result.summaryMessage);
-      onMoved();
-    } catch (caught) {
-      Alert.alert("Couldn't move the tasks", errorMessage(caught));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  return (
-    <View style={styles.banner}>
-      <Ionicons name="time-outline" size={20} color={colors.medium.fg} />
-      <Text style={styles.bannerText}>
-        {count} unfinished {count === 1 ? "task" : "tasks"} from earlier days.
-      </Text>
-      <Button title="Move here" variant="secondary" onPress={move} busy={busy} style={styles.bannerButton} />
-    </View>
   );
 }
 
@@ -395,16 +364,6 @@ const styles = StyleSheet.create({
   dayNav: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 4 },
   dayLabel: { fontFamily: fonts.display, fontSize: 28, color: colors.ink },
   daySub: { fontSize: 13, color: colors.inkSoft, marginTop: 2, textAlign: "center" },
-  banner: {
-    flexDirection: "row",
-    gap: 10,
-    alignItems: "center",
-    backgroundColor: colors.medium.bg,
-    borderRadius: 16,
-    padding: 12,
-  },
-  bannerText: { flex: 1, color: colors.medium.fg, fontSize: 13 },
-  bannerButton: { minHeight: 38, paddingVertical: 8, paddingHorizontal: 14 },
   hint: { color: colors.inkFaint, fontSize: 12 },
   link: { color: colors.accent, fontSize: 13 },
   anchorText: { fontStyle: "italic" },
