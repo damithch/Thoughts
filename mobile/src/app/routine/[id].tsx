@@ -108,7 +108,7 @@ export default function RoutineScreen() {
   }
 
   return (
-    <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }} keyboardVerticalOffset={90}>
+    <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }} keyboardVerticalOffset={130}>
       <Stack.Screen options={{ title: isNew ? "New routine" : "Edit routine" }} />
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Field label="Title" value={title} onChangeText={setTitle} placeholder="e.g. Morning walk" />

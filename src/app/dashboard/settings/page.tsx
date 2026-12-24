@@ -50,18 +50,19 @@ export default async function SettingsPage({
       <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 sm:gap-8">
 
         {/* Header */}
-        <header className="garden-header">
+        <header className="garden-header scene-settings">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-sm font-semibold text-emerald-700">
                 Settings
               </p>
-              <h1 className="mt-3 font-[family:var(--font-display)] text-3xl leading-none sm:text-4xl md:text-5xl">
-                System Configuration
+              <h1 className="mt-1 font-[family:var(--font-display)] text-3xl font-bold leading-tight text-stone-900 sm:text-4xl">
+                How ThoughtNest works for you
               </h1>
-              <p className="mt-3 text-sm leading-6 text-stone-600">
-                Control RAG retrieval, AI Agent, Smart Capture, and Live Context behaviors.
-              </p>
+              <details className="mt-2 max-w-2xl text-sm text-stone-600">
+                <summary className="cursor-pointer font-medium text-emerald-800">How this works</summary>
+                <p className="mt-1 leading-6">Control RAG retrieval, AI Agent, Smart Capture, and Live Context behaviors.</p>
+              </details>
             </div>
 
           </div>

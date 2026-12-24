@@ -39,11 +39,11 @@ export default async function SupportPage({ searchParams }: SupportPageProps) {
     <main className="thought-network-bg min-h-screen overflow-hidden px-4 py-6 text-stone-900 sm:px-6 sm:py-10">
       {toastMessage ? <Toast message={toastMessage} tone={params?.type} /> : null}
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
-        <header className="garden-header">
+        <header className="garden-header scene-support">
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
             <div>
-              <p className={eyebrow}>Support</p>
-              <h1 className="mt-3 font-[family:var(--font-display)] text-4xl leading-none sm:text-5xl">{title}</h1>
+              <p className="text-sm font-semibold text-emerald-700">Support</p>
+              <h1 className="mt-1 font-[family:var(--font-display)] text-3xl font-bold leading-tight sm:text-4xl">{title}</h1>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-600">{body}</p>
               {status.active ? (
                 <form action={dismissSupportAction} className="mt-4">

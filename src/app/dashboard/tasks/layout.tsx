@@ -33,7 +33,7 @@ export default async function TasksLayout({ children }: { children: React.ReactN
   return (
     <main className="min-h-screen thought-network-bg px-4 py-6 text-stone-900 sm:px-6 sm:py-8">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-5">
-        <header className="garden-header">
+        <header className="garden-header scene-tasks">
           <p className="text-sm font-semibold text-emerald-700">Tasks</p>
           <h1 className="mt-1 font-[family:var(--font-display)] text-3xl font-bold leading-tight text-stone-900 sm:text-4xl">Tend your garden</h1>
           <p className="mt-1 text-sm text-stone-600">Every finished task grows a plant. Open ones wait as seeds.</p>

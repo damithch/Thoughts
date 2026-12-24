@@ -62,7 +62,7 @@ export default function SupportPlanScreen() {
     setContacts((current) => current.map((contact, i) => (i === index ? { ...contact, [field]: value } : contact)));
 
   return (
-    <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }} keyboardVerticalOffset={90}>
+    <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }} keyboardVerticalOffset={130}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Muted>Set this up on a good day, so it&apos;s ready on a hard one.</Muted>
 

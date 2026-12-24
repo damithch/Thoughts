@@ -61,7 +61,7 @@ export default function AgentScreen() {
     result.undo.createdTaskIds.length + result.undo.changedTasks.length + result.undo.deletedTasks.length > 0;
 
   return (
-    <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }} keyboardVerticalOffset={90}>
+    <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }} keyboardVerticalOffset={130}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Card>
           <CardTitle eyebrow="Task assistant" title="What should change?" />

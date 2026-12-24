@@ -81,15 +81,16 @@ export default async function SessionPage({ searchParams }: SessionPageProps) {
     <main className="thought-network-bg min-h-screen overflow-hidden px-4 py-6 text-stone-900 sm:px-6 sm:py-10">
       {toastMessage ? <Toast message={toastMessage} tone={params?.type} /> : null}
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
-        <header className="garden-header">
+        <header className="garden-header scene-session">
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
             <div>
-              <p className={eyebrow}>Therapy</p>
-              <h1 className="mt-3 font-[family:var(--font-display)] text-4xl leading-none sm:text-5xl">For my next session</h1>
-              <p className="mt-4 max-w-xl text-sm leading-7 text-stone-700">
-                Things to bring up with your therapist. Add them as they come up, here, from a thought card, by voice or
-                through Claude, and tick them off once you have talked about them.
-              </p>
+              <p className="text-sm font-semibold text-emerald-700">Next session</p>
+              <h1 className="mt-1 font-[family:var(--font-display)] text-3xl font-bold leading-tight text-stone-900 sm:text-4xl">Things to bring to your next session</h1>
+              <details className="mt-2 max-w-2xl text-sm text-stone-600">
+                <summary className="cursor-pointer font-medium text-emerald-800">How this works</summary>
+                <p className="mt-1 leading-6">Things to bring up with your therapist. Add them as they come up, here, from a thought card, by voice or
+                through Claude, and tick them off once you have talked about them.</p>
+              </details>
             </div>
           </div>
         </header>

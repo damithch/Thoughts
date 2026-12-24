@@ -3,6 +3,7 @@ import { StatusBar } from "expo-status-bar";
 import { ActivityIndicator, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { GardenHeader } from "@/components/garden-header";
 import { ReminderSync } from "@/components/reminder-sync";
 import { AuthProvider, useAuth } from "@/lib/auth";
 import { colors, fonts } from "@/lib/theme";
@@ -23,6 +24,7 @@ function RootNavigator() {
   return (
     <Stack
       screenOptions={{
+        header: (props) => <GardenHeader {...props} />,
         headerStyle: { backgroundColor: colors.page },
         headerShadowVisible: false,
         headerTintColor: colors.action,
@@ -40,14 +42,14 @@ function RootNavigator() {
         <Stack.Screen name="routine/[id]" options={{ title: "Routine" }} />
         <Stack.Screen name="agent" options={{ title: "Task assistant" }} />
         <Stack.Screen name="ask" options={{ title: "Ask your journal" }} />
-        <Stack.Screen name="insights" options={{ title: "Insight library" }} />
-        <Stack.Screen name="conversations" options={{ title: "Conversation logs" }} />
+        <Stack.Screen name="insights" options={{ title: "Book insights" }} />
+        <Stack.Screen name="conversations" options={{ title: "Conversations" }} />
         <Stack.Screen name="anchors" options={{ title: "Anchor notes" }} />
-        <Stack.Screen name="worry" options={{ title: "Worry postponement" }} />
-        <Stack.Screen name="session" options={{ title: "For my next session" }} />
-        <Stack.Screen name="activation/index" options={{ title: "Behavioural activation" }} />
+        <Stack.Screen name="worry" options={{ title: "Worry time" }} />
+        <Stack.Screen name="session" options={{ title: "Next session" }} />
+        <Stack.Screen name="activation/index" options={{ title: "Activation" }} />
         <Stack.Screen name="activation/[id]" options={{ title: "Activity" }} />
-        <Stack.Screen name="attention/index" options={{ title: "Attention training" }} />
+        <Stack.Screen name="attention/index" options={{ title: "Attention" }} />
         <Stack.Screen name="attention/meditate" options={{ title: "Meditation" }} />
         <Stack.Screen name="attention/[id]" options={{ title: "Session" }} />
         <Stack.Screen name="attention/settings" options={{ title: "Attention settings" }} />

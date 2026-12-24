@@ -46,7 +46,7 @@ export default function AttentionScreen() {
   const [tab, setTab] = useState<Tab>(params.tab === "history" || params.tab === "progress" ? params.tab : "log");
 
   return (
-    <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }} keyboardVerticalOffset={90}>
+    <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }} keyboardVerticalOffset={130}>
       <Stack.Screen
         options={{
           title: ATTENTION_COPY.title,

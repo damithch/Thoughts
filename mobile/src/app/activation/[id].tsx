@@ -108,7 +108,7 @@ export default function ActivationEntryScreen() {
   const afterStarted = after.depression !== null || after.pleasure !== null || after.achievement !== null;
 
   return (
-    <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }} keyboardVerticalOffset={90}>
+    <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }} keyboardVerticalOffset={130}>
       <Stack.Screen options={{ title: isNew ? "New activity" : "Activity" }} />
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Field label="Activity" value={activity} onChangeText={setActivity} placeholder="e.g. Walk to the park and get a coffee" />

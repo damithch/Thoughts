@@ -168,7 +168,7 @@ export default function AttentionSessionScreen() {
   );
 
   return (
-    <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }} keyboardVerticalOffset={90}>
+    <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }} keyboardVerticalOffset={130}>
       <Stack.Screen options={{ title: sessionTypeLabel(session.session_type) }} />
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" scrollEnabled={!dragging}>
         {params.reflect === "1" ? reflectionCard : null}

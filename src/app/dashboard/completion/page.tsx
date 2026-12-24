@@ -98,125 +98,90 @@ function getStreakMetrics(cells: Record<string, TaskStatus | null>, days: string
   };
 }
 
-function getStatusClasses(status: TaskStatus | null) {
-  if (status === "done") {
-    return "border-emerald-300 bg-emerald-400 text-white";
+function getDotClasses(status: TaskStatus | null, isFuture: boolean) {
+  if (isFuture) {
+    return "h-2 w-2 bg-stone-200/70";
   }
 
-  if (status === "skipped") {
-    return "border-stone-300 bg-stone-300 text-stone-700";
+  if (status === "done") {
+    return "h-3.5 w-3.5 bg-emerald-600 shadow-[0_0_0_2px_rgba(87,179,116,0.25)]";
   }
 
   if (status === "in_progress") {
-    return "border-amber-300 bg-amber-300 text-amber-950";
+    return "h-3.5 w-3.5 bg-[#F7C548]";
+  }
+
+  if (status === "skipped") {
+    return "h-3 w-3 border-2 border-[#C9B79A] bg-transparent";
   }
 
   if (status === "todo") {
-    return "border-slate-300 bg-white text-transparent";
+    return "h-3 w-3 border-2 border-dashed border-[#A07A5C] bg-[#E7DED3]";
   }
 
-  return "border-transparent bg-transparent text-transparent";
+  return "h-1.5 w-1.5 bg-stone-300/60";
 }
 
-function getStatusMark(status: TaskStatus | null) {
-  if (status === "done") {
-    return "✓";
-  }
-
-  if (status === "skipped") {
-    return "–";
-  }
-
-  if (status === "in_progress") {
-    return "•";
-  }
-
-  return "•";
+function statusWord(status: TaskStatus | null) {
+  if (status === "done") return "grown";
+  if (status === "in_progress") return "growing";
+  if (status === "skipped") return "skipped";
+  if (status === "todo") return "still a seed";
+  return "not planted";
 }
 
-function getPriorityBadge(priority: TaskItem["priority"]) {
-  if (priority === "high") {
-    return "bg-rose-100 text-rose-900";
+// One little plant per day: bare soil, a sprout, a plant or a flower, by how much of the day grew.
+function DayPlant({ done, total }: { done: number; total: number }) {
+  const rate = total === 0 ? -1 : done / total;
+
+  if (rate < 0) {
+    return (
+      <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden>
+        <ellipse cx="16" cy="27" rx="10" ry="3" fill="#E7DED3" />
+      </svg>
+    );
   }
 
-  if (priority === "medium") {
-    return "bg-amber-100 text-amber-900";
+  if (rate === 0) {
+    return (
+      <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden>
+        <ellipse cx="16" cy="27" rx="10" ry="3" fill="#C9A27A" />
+        <circle cx="16" cy="24" r="2" fill="#7A5236" />
+      </svg>
+    );
   }
 
-  return "bg-stone-100 text-stone-700";
-}
+  if (rate < 0.5) {
+    return (
+      <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden>
+        <ellipse cx="16" cy="27" rx="10" ry="3" fill="#C9A27A" />
+        <path d="M16 26v-7" stroke="#2F7A4A" strokeWidth="2" strokeLinecap="round" />
+        <ellipse cx="13" cy="19" rx="3.5" ry="2" fill="#57B374" transform="rotate(-30 13 19)" />
+      </svg>
+    );
+  }
 
-function StatCard({
-  label,
-  value,
-  sublabel,
-}: {
-  label: string;
-  value: string;
-  sublabel: string;
-}) {
-  return (
-    <div className="rounded-[1.25rem] border border-emerald-950/10 bg-white px-4 py-3">
-      <p className="text-[11px] uppercase tracking-[0.18em] text-stone-500">{label}</p>
-      <p className="mt-2 font-[family:var(--font-display)] text-3xl leading-none text-stone-950">
-        {value}
-      </p>
-      <p className="mt-1 text-sm text-stone-600">{sublabel}</p>
-    </div>
-  );
-}
-
-function CompletionTrendChart({ stats }: { stats: Array<{ date: string; total_tasks: number; completed_tasks: number }> }) {
-  if (!stats || stats.length === 0) return null;
-
-  const height = 120;
-  const width = 600;
-  const padding = 20;
-
-  const points = stats.map((d, i) => {
-    const rate = d.total_tasks > 0 ? (d.completed_tasks / d.total_tasks) : 0;
-    const x = padding + (i / Math.max(1, stats.length - 1)) * (width - 2 * padding);
-    const y = height - padding - rate * (height - 2 * padding);
-    return { x, y, rate, date: d.date.split("-").slice(1).join("/") };
-  });
-
-  const pathD = points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+  if (rate < 1) {
+    return (
+      <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden>
+        <ellipse cx="16" cy="27" rx="10" ry="3" fill="#C9A27A" />
+        <path d="M16 26V11" stroke="#2F7A4A" strokeWidth="2" strokeLinecap="round" />
+        <ellipse cx="12.5" cy="19" rx="4" ry="2.2" fill="#3E9B5F" transform="rotate(-30 12.5 19)" />
+        <ellipse cx="19.5" cy="15" rx="4" ry="2.2" fill="#57B374" transform="rotate(30 19.5 15)" />
+      </svg>
+    );
+  }
 
   return (
-    <div className="mb-6 rounded-2xl border border-emerald-950/10 bg-white p-5 shadow-sm">
-      <div className="flex items-center justify-between mb-2">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
-          Daily Completion Rate Trend ({stats.length} Days)
-        </h3>
-        <span className="text-xs text-stone-500">0% – 100%</span>
-      </div>
-      <div className="w-full overflow-x-auto">
-        <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-32 overflow-visible">
-          {/* Grid lines */}
-          <line x1={padding} y1={padding} x2={width - padding} y2={padding} stroke="var(--color-stone-200)" strokeDasharray="3 3" />
-          <line x1={padding} y1={height / 2} x2={width - padding} y2={height / 2} stroke="var(--color-stone-200)" strokeDasharray="3 3" />
-          <line x1={padding} y1={height - padding} x2={width - padding} y2={height - padding} stroke="var(--color-stone-300)" />
-
-          {/* Area fill */}
-          {points.length > 1 && (
-            <path
-              d={`${pathD} L ${points[points.length - 1].x} ${height - padding} L ${points[0].x} ${height - padding} Z`}
-              fill="rgba(147, 51, 234, 0.08)"
-            />
-          )}
-
-          {/* Trend line */}
-          <path d={pathD} fill="none" stroke="#2F7A4A" strokeWidth="2.5" strokeLinecap="round" />
-
-          {/* Data dots */}
-          {points.map((p, idx) => (
-            <g key={idx}>
-              <circle cx={p.x} cy={p.y} r="3.5" className="fill-emerald-700 stroke-white" strokeWidth="1.5" />
-            </g>
-          ))}
-        </svg>
-      </div>
-    </div>
+    <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden>
+      <ellipse cx="16" cy="27" rx="10" ry="3" fill="#C9A27A" />
+      <path d="M16 26V12" stroke="#2F7A4A" strokeWidth="2" strokeLinecap="round" />
+      <ellipse cx="12.5" cy="20" rx="4" ry="2.2" fill="#3E9B5F" transform="rotate(-30 12.5 20)" />
+      {[[0, -4], [-4, 0], [4, 0], [-2.5, 3.5], [2.5, 3.5]].map(([dx, dy]) => (
+        <circle key={`${dx}-${dy}`} cx={16 + dx} cy={9 + dy} r="3" fill="#F2786B" />
+      ))}
+      <circle cx="16" cy="9" r="2.4" fill="#F7C548" />
+    </svg>
   );
 }
 
@@ -410,213 +375,161 @@ export default async function TaskCompletionPage(props: CompletionPageProps) {
     timeZone: "UTC",
   });
 
+  const daysLeft = monthDays.length - activeDays.length;
+  const sortedRows = [...matrixRows].sort((left, right) => {
+    const leftRate = left.totalCount === 0 ? 0 : left.closedCount / left.totalCount;
+    const rightRate = right.totalCount === 0 ? 0 : right.closedCount / right.totalCount;
+
+    return rightRate - leftRate || right.currentStreak - left.currentStreak;
+  });
+  const routineRows = sortedRows.filter((row) => row.source === "recurring");
+  const oneOffRows = sortedRows.filter((row) => row.source === "task");
+
+  const renderRow = (row: MatrixRow) => {
+    const progress = row.totalCount === 0 ? 0 : Math.round((row.closedCount / row.totalCount) * 100);
+
+    return (
+      <article
+        key={row.id}
+        className="rounded-[1.25rem] border border-emerald-950/10 bg-white p-4"
+      >
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="truncate text-[15px] font-semibold text-stone-900">{row.title}</h3>
+            <p className="mt-0.5 text-xs text-stone-500">
+              {row.closedCount} of {row.totalCount} grown
+              {row.bestStreak > 1 ? ` · best run ${row.bestStreak} days` : ""}
+            </p>
+          </div>
+          {row.currentStreak >= 2 ? (
+            <span className="shrink-0 rounded-full bg-[#FDF1CF] px-2.5 py-1 text-xs font-semibold text-[#8A6414]">
+              {row.currentStreak} days in a row
+            </span>
+          ) : (
+            <span className="shrink-0 text-sm font-semibold text-emerald-700">{progress}%</span>
+          )}
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center gap-[5px]">
+          {monthDays.map((day) => {
+            const status = row.cells[day];
+            const isFuture = day > currentDate;
+
+            return (
+              <span
+                key={`${row.id}-${day}`}
+                className={`flex h-4 w-4 items-center justify-center ${
+                  day === currentDate ? "rounded-full ring-2 ring-emerald-300 ring-offset-1" : ""
+                }`}
+                title={`${Number(day.slice(-2))} · ${statusWord(isFuture ? null : status)}`}
+              >
+                <span className={`block rounded-full ${getDotClasses(status, isFuture)}`} />
+              </span>
+            );
+          })}
+        </div>
+
+        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#EFE7DC]">
+          <div className="h-full rounded-full bg-emerald-600" style={{ width: `${progress}%` }} />
+        </div>
+      </article>
+    );
+  };
+
   return (
     <div className="min-h-screen px-4 py-6 text-stone-900 sm:px-6 sm:py-10">
       {params?.toast ? <Toast message="View task completion" tone={params?.type} /> : null}
 
-      <div className="mx-auto max-w-7xl">
-        <header className="garden-header mb-6">
-          <p className="text-sm font-semibold text-emerald-700">Completion</p>
+      <div className="mx-auto max-w-6xl">
+        <header className="garden-header scene-completion mb-6">
+          <p className="text-sm font-semibold text-emerald-700">Completion · {currentMonthLabel}</p>
           <h1 className="mt-1 font-[family:var(--font-display)] text-3xl font-bold leading-tight text-stone-900 sm:text-4xl">
-            How your garden grew this month
+            Your harvest this month
           </h1>
-          <p className="mt-1 max-w-3xl text-sm text-stone-600">
-            Each task on the left, each day across the top, and one cell for whether it grew, was skipped or is still a seed.
+          <p className="mt-1 max-w-2xl text-sm text-stone-600">
+            {closedTasks} of {totalTasks} tasks grown so far, with {daysLeft} {daysLeft === 1 ? "day" : "days"} left in the month.
           </p>
         </header>
 
-        <div className="mb-5 flex items-start justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-medium text-stone-950">My tasks</h2>
-            <p className="mt-1 text-sm text-stone-500">
-              {currentMonthLabel} · {monthDays.length}-day tracker
-            </p>
+        <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { label: "Grown this month", value: `${overallRate}%`, note: `${closedTasks} of ${totalTasks} tasks` },
+            { label: "Today", value: todayStats ? `${todayStats.completed_tasks} of ${todayStats.total_tasks}` : "0 of 0", note: "tasks grown" },
+            { label: "Full days in a row", value: `${dayStreak.current}`, note: `best ${dayStreak.best}` },
+            { label: "Days in full bloom", value: `${perfectDays}`, note: `best routine run ${bestRowStreak} days` },
+          ].map((item) => (
+            <div key={item.label} className="rounded-[1.25rem] border border-emerald-950/10 bg-white px-4 py-3">
+              <p className="text-xs font-medium text-stone-500">{item.label}</p>
+              <p className="mt-1 font-[family:var(--font-display)] text-3xl font-bold leading-none text-stone-900">
+                {item.value}
+              </p>
+              <p className="mt-1 text-xs text-stone-500">{item.note}</p>
+            </div>
+          ))}
+        </section>
+
+        <section className="mt-5 rounded-[1.25rem] border border-emerald-950/10 bg-white p-4 sm:p-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="font-[family:var(--font-display)] text-lg font-semibold text-stone-900">
+              The month as a garden bed
+            </h2>
+            <p className="text-xs text-stone-500">Each plot is a day. Fuller plants mean more of that day grew.</p>
           </div>
-          <span className="mt-1 text-sm text-stone-500">
-            Day <span className="font-medium text-stone-700">{currentDate.slice(-2)}</span> /{" "}
-            {monthDays.length}
-          </span>
-        </div>
+          <div className="mt-3 grid grid-cols-7 gap-1 sm:grid-cols-[repeat(16,minmax(0,1fr))]">
+            {monthDays.map((day) => {
+              const stats = monthDayStats.find((item) => item.date === day);
+              const isFuture = day > currentDate;
 
-        <div className="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-5">
-          <StatCard
-            label="Overall"
-            value={`${overallRate}%`}
-            sublabel="completion"
-          />
-          <StatCard
-            label="Today"
-            value={
-              todayStats ? `${todayStats.completed_tasks}/${todayStats.total_tasks}` : "0/0"
-            }
-            sublabel="tasks done"
-          />
-          <StatCard
-            label="Day Streak"
-            value={`${dayStreak.current}`}
-            sublabel={`all-done days in a row (best ${dayStreak.best})`}
-          />
-          <StatCard
-            label="Best Routine Streak"
-            value={`${bestRowStreak}`}
-            sublabel="days in a row"
-          />
-          <StatCard
-            label="Perfect Days"
-            value={`${perfectDays}`}
-            sublabel="100% completed"
-          />
-        </div>
+              return (
+                <div
+                  key={day}
+                  className={`flex flex-col items-center rounded-xl py-1 ${
+                    day === currentDate ? "bg-emerald-50 ring-1 ring-emerald-200" : ""
+                  } ${isFuture ? "opacity-35" : ""}`}
+                  title={stats ? `${Number(day.slice(-2))}: ${stats.completed_tasks} of ${stats.total_tasks} grown` : `${Number(day.slice(-2))}`}
+                >
+                  <DayPlant done={stats?.completed_tasks ?? 0} total={isFuture ? 0 : stats?.total_tasks ?? 0} />
+                  <span className={`text-[10px] ${day === currentDate ? "font-semibold text-emerald-800" : "text-stone-500"}`}>
+                    {Number(day.slice(-2))}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
 
-        <CompletionTrendChart stats={monthDayStats} />
+        {matrixRows.length === 0 ? (
+          <p className="mt-6 rounded-[1.25rem] border border-dashed border-[#C9B79A] bg-white/60 px-5 py-8 text-center text-sm text-stone-500">
+            Nothing planted this month yet. Tasks you add will show up here as they grow.
+          </p>
+        ) : null}
 
-        <div className="overflow-x-auto rounded-2xl border border-stone-900/10 bg-white">
-          <table className="w-full border-collapse" style={{ minWidth: `${340 + monthDays.length * 34}px` }}>
-            <thead>
-              <tr className="border-b border-stone-200">
-                <th className="sticky left-0 z-10 w-72 border-r border-stone-200 bg-white px-4 py-3 text-left text-xs font-medium text-stone-500">
-                  Task
-                </th>
+        {routineRows.length > 0 ? (
+          <section className="mt-6">
+            <h2 className="font-[family:var(--font-display)] text-lg font-semibold text-stone-900">Routines</h2>
+            <div className="mt-3 grid gap-3 md:grid-cols-2">{routineRows.map(renderRow)}</div>
+          </section>
+        ) : null}
 
-                {monthDays.map((day) => {
-                  const dayNumber = Number(day.slice(-2));
-                  const isToday = day === currentDate;
-                  const isFuture = day > currentDate;
+        {oneOffRows.length > 0 ? (
+          <section className="mt-6">
+            <h2 className="font-[family:var(--font-display)] text-lg font-semibold text-stone-900">One-off tasks</h2>
+            <div className="mt-3 grid gap-3 md:grid-cols-2">{oneOffRows.map(renderRow)}</div>
+          </section>
+        ) : null}
 
-                  return (
-                    <th
-                      key={day}
-                      className={`min-w-[34px] border-r border-stone-100 py-2.5 text-center text-[11px] font-medium ${
-                        isToday
-                          ? "bg-emerald-100 text-emerald-800"
-                          : isFuture
-                            ? "text-stone-300"
-                            : "text-stone-500"
-                      }`}
-                    >
-                      {dayNumber}
-                      {isToday ? (
-                        <span className="mt-0.5 block text-[8px] font-normal leading-none text-emerald-700">
-                          today
-                        </span>
-                      ) : null}
-                    </th>
-                  );
-                })}
-
-                <th className="w-28 border-l border-stone-200 px-3 py-3 text-left text-xs font-medium text-stone-500">
-                  Progress
-                </th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {matrixRows.map((row) => {
-                const progress = row.totalCount === 0 ? 0 : Math.round((row.closedCount / row.totalCount) * 100);
-
-                return (
-                  <tr
-                    key={row.id}
-                    className="border-b border-stone-100 transition-colors hover:bg-stone-50/70"
-                  >
-                    <td className="sticky left-0 z-10 border-r border-stone-200 bg-white px-4 py-3 align-top">
-                      <div className="flex items-start gap-2">
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-[13px] font-medium leading-tight text-stone-900">
-                              {row.title}
-                            </span>
-                            <span
-                              className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${getPriorityBadge(row.priority)}`}
-                            >
-                              {row.priority}
-                            </span>
-                            {row.currentStreak >= 2 ? (
-                              <span className="rounded-full bg-orange-50 px-1.5 py-0.5 text-[10px] font-medium text-orange-600">
-                                {row.currentStreak}d
-                              </span>
-                            ) : null}
-                          </div>
-
-                          <div className="mt-1 text-[10px] text-stone-500">
-                            best: {row.bestStreak} days
-                            {row.source === "recurring" ? " · recurring" : " · one-off"}
-                          </div>
-
-                          {row.tags.length > 0 ? (
-                            <div className="mt-1.5 flex flex-wrap gap-1">
-                              {row.tags.slice(0, 2).map((tag) => (
-                                <span
-                                  key={`${row.id}-${tag}`}
-                                  className="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] text-stone-600"
-                                >
-                                  {tag}
-                                </span>
-                              ))}
-                            </div>
-                          ) : null}
-                        </div>
-                      </div>
-                    </td>
-
-                    {monthDays.map((day) => {
-                      const status = row.cells[day];
-                      const isToday = day === currentDate;
-                      const isFuture = day > currentDate;
-                      const classes = getStatusClasses(status);
-
-                      return (
-                        <td
-                          key={`${row.id}-${day}`}
-                          className={`border-r border-stone-100 p-1 text-center ${
-                            isToday ? "bg-emerald-50/70" : ""
-                          } ${isFuture ? "opacity-30" : ""}`}
-                        >
-                          <span
-                            className={`mx-auto flex h-4 w-4 items-center justify-center rounded-[4px] border text-[10px] font-bold transition-all ${classes}`}
-                            title={`${row.title} · ${day} · ${status ?? "not scheduled"}`}
-                          >
-                            {status !== null ? getStatusMark(status) : "•"}
-                          </span>
-                        </td>
-                      );
-                    })}
-
-                    <td className="border-l border-stone-200 px-3 py-3">
-                      <p className="text-[12px] font-medium text-stone-700">{progress}%</p>
-                      <div className="mt-1 h-1.5 w-16 overflow-hidden rounded-full bg-stone-100">
-                        <div
-                          className="h-full rounded-full bg-emerald-500"
-                          style={{ width: `${progress}%` }}
-                        />
-                      </div>
-                      <p className="mt-0.5 text-[10px] text-stone-400">
-                        {row.closedCount}/{row.totalCount}
-                      </p>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="mt-4 flex flex-wrap gap-2 text-[11px] text-stone-500">
-          <span className="rounded-full border border-stone-200 bg-white px-3 py-1.5">
-            Done = green
-          </span>
-          <span className="rounded-full border border-stone-200 bg-white px-3 py-1.5">
-            Skipped = gray
-          </span>
-          <span className="rounded-full border border-stone-200 bg-white px-3 py-1.5">
-            In progress = amber
-          </span>
-          <span className="rounded-full border border-stone-200 bg-white px-3 py-1.5">
-            To do = empty box
-          </span>
-          <span className="rounded-full border border-stone-200 bg-white px-3 py-1.5">
-            Future days are faded
-          </span>
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-stone-500">
+          {[
+            ["done", "Grown"],
+            ["in_progress", "Growing"],
+            ["skipped", "Skipped"],
+            ["todo", "Still a seed"],
+          ].map(([status, label]) => (
+            <span key={status} className="inline-flex items-center gap-1.5">
+              <span className={`block rounded-full ${getDotClasses(status as TaskStatus, false)}`} />
+              {label}
+            </span>
+          ))}
         </div>
       </div>
     </div>
