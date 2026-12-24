@@ -647,3 +647,130 @@ body {
   outline: 3px solid #F2786B;
   outline-offset: 2px;
 }
+
+/* Polished shell: the page sits on a rounded panel beside the forest sidebar, like the design. */
+.app-shell {
+  background: #1F3A2A;
+}
+
+.app-shell > .min-w-0 {
+  background: var(--background);
+  border-radius: 28px 28px 0 0;
+  overflow: clip;
+}
+
+@media (min-width: 1024px) {
+  .app-shell > .min-w-0 {
+    border-radius: 28px 0 0 28px;
+    margin: 10px 0 10px 0;
+    min-height: calc(100vh - 20px);
+  }
+}
+
+/* Cards: soft, even shadow and the design's 20px corners. */
+.app-shell [class*="rounded-[1.25rem]"][class*="border"],
+.app-shell .rounded-2xl[class*="border"] {
+  box-shadow: 0 1px 2px rgba(30, 42, 34, 0.04), 0 10px 28px rgba(30, 42, 34, 0.06);
+}
+
+/* Inner page header: a small garden band with sky, sun and a row of plants on soil. */
+.garden-header {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--tn-garden-sky);
+  padding: 22px 24px 84px;
+}
+
+.garden-header::before {
+  content: "";
+  position: absolute;
+  right: 7%;
+  top: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: #F7C548;
+  box-shadow: 0 0 0 10px rgba(247, 197, 72, 0.25);
+}
+
+.garden-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 70px;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'><g fill='none' stroke='%232F7A4A' stroke-width='2.5' stroke-linecap='round'><path d='M16 60V26'/><path d='M60 60V18'/><path d='M100 60V30'/></g><g fill='%233E9B5F'><ellipse cx='10' cy='40' rx='7' ry='4' transform='rotate(-30 10 40)'/><ellipse cx='22' cy='34' rx='7' ry='4' transform='rotate(30 22 34)'/><ellipse cx='54' cy='34' rx='7' ry='4' transform='rotate(-30 54 34)'/><ellipse cx='66' cy='28' rx='7' ry='4' transform='rotate(30 66 28)'/><ellipse cx='94' cy='42' rx='7' ry='4' transform='rotate(-30 94 42)'/></g><g fill='%2357B374'><circle cx='16' cy='22' r='5'/><circle cx='100' cy='26' r='5'/></g><g fill='%23F2786B'><circle cx='60' cy='10' r='5'/><circle cx='54' cy='16' r='5'/><circle cx='66' cy='16' r='5'/></g><circle cx='60' cy='15' r='4' fill='%23F7C548'/></svg>") repeat-x left 0 bottom 22px / 120px 60px,
+    linear-gradient(#7A5236, #7A5236) left bottom / 100% 26px no-repeat;
+  border-radius: 0;
+  pointer-events: none;
+}
+
+.garden-header > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  .garden-header { padding: 18px 18px 80px; }
+  .garden-header::before { width: 34px; height: 34px; top: 16px; }
+}
+
+/* Garden accents: teal, cyan, indigo, sky and blue follow the garden green, so older pages match. */
+:root {
+  --tn-teal-50: var(--tn-emerald-50);
+  --tn-teal-100: var(--tn-emerald-100);
+  --tn-teal-200: var(--tn-emerald-200);
+  --tn-teal-300: var(--tn-emerald-300);
+  --tn-teal-400: var(--tn-emerald-400);
+  --tn-teal-500: var(--tn-emerald-500);
+  --tn-teal-600: var(--tn-emerald-600);
+  --tn-teal-700: var(--tn-emerald-700);
+  --tn-teal-800: var(--tn-emerald-800);
+  --tn-teal-900: var(--tn-emerald-900);
+  --tn-teal-950: var(--tn-emerald-950);
+  --tn-cyan-50: var(--tn-emerald-50);
+  --tn-cyan-100: var(--tn-emerald-100);
+  --tn-cyan-200: var(--tn-emerald-200);
+  --tn-cyan-300: var(--tn-emerald-300);
+  --tn-cyan-400: var(--tn-emerald-400);
+  --tn-cyan-500: var(--tn-emerald-500);
+  --tn-cyan-600: var(--tn-emerald-600);
+  --tn-cyan-700: var(--tn-emerald-700);
+  --tn-cyan-800: var(--tn-emerald-800);
+  --tn-cyan-900: var(--tn-emerald-900);
+  --tn-cyan-950: var(--tn-emerald-950);
+  --tn-indigo-50: var(--tn-emerald-50);
+  --tn-indigo-100: var(--tn-emerald-100);
+  --tn-indigo-200: var(--tn-emerald-200);
+  --tn-indigo-300: var(--tn-emerald-300);
+  --tn-indigo-400: var(--tn-emerald-400);
+  --tn-indigo-500: var(--tn-emerald-500);
+  --tn-indigo-600: var(--tn-emerald-600);
+  --tn-indigo-700: var(--tn-emerald-700);
+  --tn-indigo-800: var(--tn-emerald-800);
+  --tn-indigo-900: var(--tn-emerald-900);
+  --tn-indigo-950: var(--tn-emerald-950);
+  --tn-sky-50: var(--tn-emerald-50);
+  --tn-sky-100: var(--tn-emerald-100);
+  --tn-sky-200: var(--tn-emerald-200);
+  --tn-sky-300: var(--tn-emerald-300);
+  --tn-sky-400: var(--tn-emerald-400);
+  --tn-sky-500: var(--tn-emerald-500);
+  --tn-sky-600: var(--tn-emerald-600);
+  --tn-sky-700: var(--tn-emerald-700);
+  --tn-sky-800: var(--tn-emerald-800);
+  --tn-sky-900: var(--tn-emerald-900);
+  --tn-sky-950: var(--tn-emerald-950);
+  --tn-blue-50: var(--tn-emerald-50);
+  --tn-blue-100: var(--tn-emerald-100);
+  --tn-blue-200: var(--tn-emerald-200);
+  --tn-blue-300: var(--tn-emerald-300);
+  --tn-blue-400: var(--tn-emerald-400);
+  --tn-blue-500: var(--tn-emerald-500);
+  --tn-blue-600: var(--tn-emerald-600);
+  --tn-blue-700: var(--tn-emerald-700);
+  --tn-blue-800: var(--tn-emerald-800);
+  --tn-blue-900: var(--tn-emerald-900);
+  --tn-blue-950: var(--tn-emerald-950);
+}

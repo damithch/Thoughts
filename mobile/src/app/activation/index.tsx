@@ -75,11 +75,11 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   entryTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  date: { fontSize: 11, letterSpacing: 1.4, textTransform: "uppercase", color: colors.label },
+  date: { fontSize: 11, fontWeight: "600", color: colors.label },
   activity: { fontSize: 16, color: colors.ink },
   meta: { fontSize: 12, color: colors.inkSoft },
   badge: { borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 3 },
-  badgeDone: { backgroundColor: "#D1FAE5" },
+  badgeDone: { backgroundColor: "#E4EFE5" },
   badgePending: { backgroundColor: colors.medium.bg },
   badgeText: { fontSize: 11, color: colors.ink },
 });

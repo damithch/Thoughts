@@ -44,7 +44,7 @@ type Props = {
 type Tab = "log" | "history" | "progress" | "settings";
 
 const card =
-  "rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,58,42,0.10)] backdrop-blur sm:p-6";
+  "rounded-[1.25rem] border border-emerald-950/10 bg-white p-5 sm:p-6";
 const eyebrow = "text-xs uppercase tracking-[0.18em] text-emerald-800/70";
 const primaryButton =
   "rounded-full bg-emerald-950 px-5 py-3 text-sm text-emerald-50 transition-colors hover:bg-emerald-800 disabled:opacity-60";

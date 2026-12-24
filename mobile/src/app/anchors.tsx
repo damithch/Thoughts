@@ -52,6 +52,6 @@ const styles = StyleSheet.create({
     padding: 14,
     gap: 6,
   },
-  date: { fontSize: 11, letterSpacing: 1.4, textTransform: "uppercase", color: colors.label },
+  date: { fontSize: 11, fontWeight: "600", color: colors.label },
   content: { fontSize: 15, lineHeight: 22, color: colors.ink, fontStyle: "italic" },
 });

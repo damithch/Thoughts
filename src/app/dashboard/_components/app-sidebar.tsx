@@ -10,6 +10,7 @@ const NAV: NavItem[] = [
   { href: "/dashboard", label: "Today", icon: "M12 21V11M12 11c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z" },
   { href: "/dashboard/voice", label: "Speak a thought", icon: "M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3" },
   { href: "/dashboard/tasks", label: "Tasks", icon: "M4 12l5 5L20 6" },
+  { href: "/dashboard/journal", label: "Journal", icon: "M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13" },
   { href: "/dashboard/worry-postponement", label: "Worry time", icon: "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" },
   { href: "/dashboard/activation", label: "Activation", icon: "M13 2L4 14h7l-1 8 9-12h-7z" },
   { href: "/dashboard/attention", label: "Attention", icon: "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" },
@@ -38,7 +39,7 @@ export function AppSidebar({
   const pathname = usePathname() ?? "/dashboard";
 
   return (
-    <aside className="garden-sidebar shrink-0 lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:flex-col">
+    <aside className="garden-sidebar shrink-0 lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:flex-col lg:overflow-y-auto">
       <div className="flex items-center justify-between gap-3 px-4 pt-4 lg:px-6 lg:pt-7">
         <Link href="/dashboard" className="flex items-center gap-3">
           <span
@@ -64,7 +65,7 @@ export function AppSidebar({
         </form>
       </div>
 
-      <nav aria-label="Main" className="mt-3 overflow-x-auto px-2 pb-3 lg:mt-7 lg:flex-1 lg:overflow-y-auto lg:px-4">
+      <nav aria-label="Main" className="mt-3 overflow-x-auto px-2 pb-3 lg:mt-6 lg:flex-1 lg:overflow-visible lg:px-4">
         <ul className="flex gap-1 lg:flex-col">
           {NAV.map((item) => {
             const active = isActive(pathname, item.href);
@@ -73,7 +74,7 @@ export function AppSidebar({
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`flex h-11 items-center gap-3 whitespace-nowrap rounded-2xl px-3 text-[15px] transition ${
+                  className={`flex h-10 items-center gap-3 whitespace-nowrap rounded-2xl px-3 text-[15px] transition ${
                     active
                       ? "bg-white/15 font-semibold text-[#F2FBF4]"
                       : "text-[#C9DDD0] hover:bg-white/10 hover:text-[#F2FBF4]"

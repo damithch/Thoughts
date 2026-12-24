@@ -95,7 +95,7 @@ export function TaskCommandBar({ today }: { today: string }) {
   return (
     <section
       aria-label="Task agent"
-      className="rounded-[1.5rem] border border-cyan-950/10 bg-white p-4 shadow-sm backdrop-blur sm:p-5"
+      className="rounded-2xl border border-cyan-950/10 bg-white p-4 shadow-sm sm:p-5"
     >
       <form
         onSubmit={(event) => {

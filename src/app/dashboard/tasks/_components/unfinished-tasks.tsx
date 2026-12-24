@@ -9,7 +9,7 @@ export function UnfinishedTasks({ tasks, today }: { tasks: TaskItem[]; today: st
   }
 
   return (
-    <section className="rounded-[1.5rem] border border-stone-900/10 bg-white p-4 shadow-sm sm:p-5">
+    <section className="rounded-2xl border border-stone-900/10 bg-white p-4 shadow-sm sm:p-5">
       <details>
         <summary className="cursor-pointer text-sm text-stone-700">
           <span className="font-semibold">{tasks.length} unfinished</span> from earlier days

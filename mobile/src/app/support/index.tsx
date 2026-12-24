@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.cardSoft,
     padding: 12,
   },
-  stepDone: { backgroundColor: "#ECFDF5", borderColor: "rgba(4,120,87,0.25)" },
+  stepDone: { backgroundColor: "#EEF6EF", borderColor: "rgba(4,120,87,0.25)" },
   stepText: { flex: 1, fontSize: 15, lineHeight: 21, color: colors.ink },
   hint: { fontSize: 12, color: colors.inkSoft },
   link: { color: colors.accent, fontSize: 14, lineHeight: 20 },

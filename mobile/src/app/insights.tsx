@@ -25,7 +25,7 @@ const STATUS_COLORS: Record<IdeaStatus, { bg: string; fg: string }> = {
   understood: { bg: "#F5F5F4", fg: "#44403C" },
   noticed: { bg: "#FEF3C7", fg: "#78350F" },
   applied: { bg: "#DBEAFE", fg: "#1E3A8A" },
-  internalized: { bg: "#D1FAE5", fg: "#064E3B" },
+  internalized: { bg: "#E4EFE5", fg: "#1F3A2A" },
 };
 
 export default function InsightsScreen() {
@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
   counts: { flexDirection: "row", gap: 8 },
   count: { flex: 1, borderRadius: 14, paddingVertical: 10, alignItems: "center" },
   countValue: { fontFamily: fonts.display, fontSize: 22 },
-  countLabel: { fontSize: 10, letterSpacing: 0.6, textTransform: "uppercase" },
+  countLabel: { fontSize: 10, fontWeight: "600" },
   idea: {
     flexDirection: "row",
     alignItems: "center",
@@ -214,5 +214,5 @@ const styles = StyleSheet.create({
   },
   ideaText: { flex: 1, fontSize: 14, lineHeight: 20, color: colors.ink },
   status: { borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 4 },
-  statusText: { fontSize: 10, letterSpacing: 1, textTransform: "uppercase", fontWeight: "600" },
+  statusText: { fontSize: 10, fontWeight: "600" },
 });

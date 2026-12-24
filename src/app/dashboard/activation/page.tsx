@@ -28,7 +28,7 @@ export default async function ActivationPage() {
   return (
     <main className="min-h-screen overflow-hidden page-gradient px-4 py-6 text-stone-900 sm:px-6 sm:py-10">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 sm:gap-8">
-        <header>
+        <header className="garden-header">
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
             <div>
               <p className="text-sm font-semibold text-emerald-700">
@@ -47,7 +47,7 @@ export default async function ActivationPage() {
         </header>
 
         <section className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,58,42,0.10)] backdrop-blur">
+          <div className="rounded-[1.25rem] border border-emerald-950/10 bg-white p-5">
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
               Default date
             </p>
@@ -58,7 +58,7 @@ export default async function ActivationPage() {
               New rows start on today&apos;s Colombo date unless you change them.
             </p>
           </div>
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,58,42,0.10)] backdrop-blur">
+          <div className="rounded-[1.25rem] border border-emerald-950/10 bg-white p-5">
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
               Workflow
             </p>
@@ -69,7 +69,7 @@ export default async function ActivationPage() {
               Save an activity with the three before ratings, then return later to complete the after section.
             </p>
           </div>
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,58,42,0.10)] backdrop-blur">
+          <div className="rounded-[1.25rem] border border-emerald-950/10 bg-white p-5">
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
               Scale
             </p>
@@ -82,7 +82,7 @@ export default async function ActivationPage() {
           </div>
         </section>
 
-        <section className="rounded-[2rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,58,42,0.10)] backdrop-blur sm:rounded-[2.5rem] sm:p-6 md:p-8">
+        <section className="rounded-[1.25rem] border border-emerald-950/10 bg-white p-5 sm:p-6">
           <div className="mx-auto max-w-5xl">
             <header className="text-center">
               <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
@@ -118,7 +118,7 @@ export default async function ActivationPage() {
               </div>
             </div>
 
-            <section className="mt-10 rounded-[1.75rem] border border-emerald-950/10 bg-linear-to-b from-emerald-50/95 to-emerald-100/80 px-4 py-4 shadow-[0_16px_36px_rgba(31,58,42,0.08)] sm:px-5 sm:py-5">
+            <section className="mt-10 rounded-[1.25rem] border border-emerald-950/10 bg-emerald-50 px-4 py-4 sm:px-5 sm:py-5">
               <div className="overflow-x-auto">
                 <div className="grid min-w-[760px] grid-cols-9 gap-3 text-center">
                   {ratingScale.map((item) => (

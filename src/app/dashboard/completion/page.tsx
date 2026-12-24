@@ -156,7 +156,7 @@ function StatCard({
   sublabel: string;
 }) {
   return (
-    <div className="rounded-[1.35rem] border border-stone-900/8 bg-white px-4 py-3 shadow-[0_12px_28px_rgba(15,23,42,0.04)]">
+    <div className="rounded-[1.25rem] border border-emerald-950/10 bg-white px-4 py-3">
       <p className="text-[11px] uppercase tracking-[0.18em] text-stone-500">{label}</p>
       <p className="mt-2 font-[family:var(--font-display)] text-3xl leading-none text-stone-950">
         {value}
@@ -183,9 +183,9 @@ function CompletionTrendChart({ stats }: { stats: Array<{ date: string; total_ta
   const pathD = points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
 
   return (
-    <div className="mb-6 rounded-[1.5rem] border border-purple-950/10 bg-white p-5 shadow-sm">
+    <div className="mb-6 rounded-2xl border border-emerald-950/10 bg-white p-5 shadow-sm">
       <div className="flex items-center justify-between mb-2">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-purple-900">
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
           Daily Completion Rate Trend ({stats.length} Days)
         </h3>
         <span className="text-xs text-stone-500">0% – 100%</span>
@@ -206,12 +206,12 @@ function CompletionTrendChart({ stats }: { stats: Array<{ date: string; total_ta
           )}
 
           {/* Trend line */}
-          <path d={pathD} fill="none" stroke="var(--color-purple-700)" strokeWidth="2.5" strokeLinecap="round" />
+          <path d={pathD} fill="none" stroke="#2F7A4A" strokeWidth="2.5" strokeLinecap="round" />
 
           {/* Data dots */}
           {points.map((p, idx) => (
             <g key={idx}>
-              <circle cx={p.x} cy={p.y} r="3.5" className="fill-purple-700 stroke-white" strokeWidth="1.5" />
+              <circle cx={p.x} cy={p.y} r="3.5" className="fill-emerald-700 stroke-white" strokeWidth="1.5" />
             </g>
           ))}
         </svg>
@@ -411,19 +411,19 @@ export default async function TaskCompletionPage(props: CompletionPageProps) {
   });
 
   return (
-    <div className="min-h-screen thought-network-bg px-4 py-6 text-stone-900 sm:px-6 sm:py-10">
+    <div className="min-h-screen px-4 py-6 text-stone-900 sm:px-6 sm:py-10">
       {params?.toast ? <Toast message="View task completion" tone={params?.type} /> : null}
 
       <div className="mx-auto max-w-7xl">
-        <div className="mb-6">
-          <h1 className="font-[family:var(--font-display)] text-4xl leading-none text-stone-950">
-            Task consistency
+        <header className="garden-header mb-6">
+          <p className="text-sm font-semibold text-emerald-700">Completion</p>
+          <h1 className="mt-1 font-[family:var(--font-display)] text-3xl font-bold leading-tight text-stone-900 sm:text-4xl">
+            How your garden grew this month
           </h1>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-stone-600">
-            Same scan pattern as a Notion-style tracker: tasks on the left, days across the top,
-            and one cell per day showing whether the task was done, skipped, in progress, or still open.
+          <p className="mt-1 max-w-3xl text-sm text-stone-600">
+            Each task on the left, each day across the top, and one cell for whether it grew, was skipped or is still a seed.
           </p>
-        </div>
+        </header>
 
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
@@ -470,11 +470,11 @@ export default async function TaskCompletionPage(props: CompletionPageProps) {
 
         <CompletionTrendChart stats={monthDayStats} />
 
-        <div className="overflow-x-auto rounded-[1.5rem] border border-stone-900/10 bg-white shadow-[0_18px_50px_rgba(15,23,42,0.05)]">
+        <div className="overflow-x-auto rounded-2xl border border-stone-900/10 bg-white">
           <table className="w-full border-collapse" style={{ minWidth: `${340 + monthDays.length * 34}px` }}>
             <thead>
               <tr className="border-b border-stone-200">
-                <th className="sticky left-0 z-10 w-72 border-r border-stone-200 bg-white px-4 py-3 text-left text-xs font-medium text-stone-500 backdrop-blur">
+                <th className="sticky left-0 z-10 w-72 border-r border-stone-200 bg-white px-4 py-3 text-left text-xs font-medium text-stone-500">
                   Task
                 </th>
 
@@ -519,7 +519,7 @@ export default async function TaskCompletionPage(props: CompletionPageProps) {
                     key={row.id}
                     className="border-b border-stone-100 transition-colors hover:bg-stone-50/70"
                   >
-                    <td className="sticky left-0 z-10 border-r border-stone-200 bg-white px-4 py-3 align-top backdrop-blur">
+                    <td className="sticky left-0 z-10 border-r border-stone-200 bg-white px-4 py-3 align-top">
                       <div className="flex items-start gap-2">
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">

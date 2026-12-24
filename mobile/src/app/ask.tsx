@@ -116,6 +116,6 @@ const styles = StyleSheet.create({
   content: { padding: 16, gap: 14, paddingBottom: 48 },
   buttons: { flexDirection: "row", gap: 10 },
   excerpt: { backgroundColor: colors.cardSoft, borderRadius: 14, padding: 12, gap: 6 },
-  excerptMeta: { fontSize: 11, letterSpacing: 1, textTransform: "uppercase", color: colors.label },
+  excerptMeta: { fontSize: 11, fontWeight: "600", color: colors.label },
   excerptText: { fontSize: 14, lineHeight: 21, color: colors.ink },
 });

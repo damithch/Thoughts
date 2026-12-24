@@ -103,11 +103,11 @@ export function GlobalSearch() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-stone-950/60 p-4 pt-20 backdrop-blur-sm transition-opacity"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-stone-950/60 p-4 pt-20-sm transition-opacity"
       onClick={() => setIsOpen(false)}
     >
       <div
-        className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-purple-900/20 bg-stone-900/95 p-4 shadow-2xl backdrop-blur-md text-stone-100"
+        className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-purple-900/20 bg-stone-900/95 p-4 shadow-2xl text-stone-100"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDownModal}
       >

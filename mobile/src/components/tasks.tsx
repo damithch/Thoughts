@@ -305,7 +305,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  priorityText: { fontSize: 10, letterSpacing: 1, textTransform: "uppercase", fontWeight: "600" },
+  priorityText: { fontSize: 10, fontWeight: "600" },
   addRow: { flexDirection: "row", gap: 8, alignItems: "center" },
   addInput: {
     flex: 1,

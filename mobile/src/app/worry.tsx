@@ -575,8 +575,8 @@ const styles = StyleSheet.create({
   postponed: { flexDirection: "row", alignItems: "center", gap: 8, backgroundColor: colors.cardSoft, borderRadius: 12, padding: 10 },
   progress: { gap: 6 },
   loggedDays: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
-  loggedDay: { backgroundColor: "#D1FAE5", borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 4 },
-  loggedDayText: { fontSize: 11, color: "#064E3B" },
+  loggedDay: { backgroundColor: "#E4EFE5", borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 4 },
+  loggedDayText: { fontSize: 11, color: "#1F3A2A" },
   inlineAdd: { flexDirection: "row", gap: 8, alignItems: "center" },
   inlineInput: {
     flex: 1,

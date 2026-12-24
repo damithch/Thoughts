@@ -33,7 +33,7 @@ export function Toast({ message, tone = "info" }: ToastProps) {
   return (
     <div className="pointer-events-none fixed right-4 top-4 z-50 sm:right-6 sm:top-6">
       <div
-        className={`pointer-events-auto flex max-w-sm items-start gap-3 rounded-3xl border px-4 py-4 shadow-[0_20px_60px_rgba(36,27,20,0.16)] backdrop-blur ${toneClassNames[tone]}`}
+        className={`pointer-events-auto flex max-w-sm items-start gap-3 rounded-3xl border px-4 py-4 ${toneClassNames[tone]}`}
       >
         <div className="min-w-0 flex-1">
           <p className="text-xs uppercase tracking-[0.22em] opacity-70">

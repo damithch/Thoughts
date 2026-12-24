@@ -264,7 +264,7 @@ export default function MeditateScreen() {
 
 const styles = StyleSheet.create({
   content: { padding: 20, gap: 18, paddingBottom: 48 },
-  stepCount: { textAlign: "center", fontSize: 12, letterSpacing: 1.4, textTransform: "uppercase", color: colors.label },
+  stepCount: { textAlign: "center", fontSize: 12, fontWeight: "600", color: colors.label },
   stage: {
     alignItems: "center",
     gap: 12,
@@ -274,7 +274,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#CDEBD5",
   },
   stepTitle: { fontFamily: fonts.display, fontSize: 26, color: colors.ink, textAlign: "center" },
-  count: { fontSize: 44, fontWeight: "600", color: "#2F7A55" },
+  count: { fontSize: 44, fontWeight: "600", color: "#3E9B5F" },
   prompt: { textAlign: "center", color: colors.inkSoft },
   track: { height: 6, borderRadius: 3, backgroundColor: "rgba(2,44,34,0.08)", overflow: "hidden" },
   fill: { height: 6, backgroundColor: colors.accent },

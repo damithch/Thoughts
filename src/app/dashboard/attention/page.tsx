@@ -34,7 +34,7 @@ export default async function AttentionPage() {
   return (
     <main className="min-h-screen overflow-hidden page-gradient px-4 py-6 text-stone-900 sm:px-6 sm:py-10">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 sm:gap-8">
-        <header>
+        <header className="garden-header">
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
             <div>
               <p className="text-sm font-semibold text-emerald-700">

@@ -301,7 +301,7 @@ const styles = StyleSheet.create({
   anchorLabel: { fontSize: 15, fontWeight: "600", color: colors.ink },
   anchorLabelSelected: { color: colors.actionText },
   anchorPrompt: { fontSize: 12, color: colors.inkSoft },
-  anchorPromptSelected: { color: "#A7F3D0" },
+  anchorPromptSelected: { color: "#BFE3C9" },
   stepper: {
     flexDirection: "row",
     alignItems: "center",

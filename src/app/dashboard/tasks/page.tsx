@@ -101,7 +101,7 @@ function PriorityPreviewCard({ task }: { task: TaskItem }) {
   const statusMeta = getStatusMeta(task.status);
 
   return (
-    <div className="rounded-[1.5rem] border border-emerald-950/10 bg-white p-4 shadow-[0_14px_32px_rgba(31,58,42,0.08)]">
+    <div className="rounded-2xl border border-emerald-950/10 bg-white p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-[11px] uppercase tracking-[0.18em] text-stone-500">
@@ -146,7 +146,7 @@ function EmptyTaskState({
   description: string;
 }) {
   return (
-    <div className="rounded-[1.5rem] border border-dashed border-stone-900/12 bg-white p-6 text-sm leading-7 text-stone-600">
+    <div className="rounded-2xl border border-dashed border-stone-900/12 bg-white p-6 text-sm leading-7 text-stone-600">
       <p className="font-[family:var(--font-display)] text-2xl leading-none text-stone-900">
         {title}
       </p>
@@ -233,9 +233,9 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
             <p className="text-sm font-semibold text-emerald-700">
               {isToday ? "Today" : activeDate < today ? "Past day" : "Upcoming day"} · {formatColomboDateLabel(activeDate)}
             </p>
-            <h1 className="mt-1 font-[family:var(--font-display)] text-3xl font-bold leading-tight text-stone-900 sm:text-4xl">
+            <h2 className="mt-1 font-[family:var(--font-display)] text-2xl font-bold leading-tight text-stone-900 sm:text-3xl">
               Tend the day
-            </h1>
+            </h2>
             <p className="mt-1 text-sm text-stone-600">
               {totalCount === 0
                 ? "No seeds planted for this day yet."
@@ -279,7 +279,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
         <div className="grid min-w-0 content-start gap-6">
           <TaskQuickAddForm defaultDate={activeDate} today={getCurrentColomboDate()} />
 
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,58,42,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
+          <div className="rounded-[1.25rem] border border-emerald-950/10 bg-white p-5 sm:p-6">
             <div className="flex flex-col gap-4">
               <div>
                 <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
@@ -317,7 +317,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
               </p>
             </div>
 
-            <div className="mt-6 rounded-[1.6rem] border border-emerald-950/10 bg-linear-to-b from-emerald-50/95 to-emerald-100/80 p-4 sm:p-5">
+            <div className="mt-6 rounded-2xl border border-emerald-950/10 bg-emerald-50 p-4 sm:p-5">
               <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div className="max-w-xl">
                   <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
@@ -350,7 +350,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
         </section>
 
         <section className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,58,42,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
+          <div className="rounded-[1.25rem] border border-emerald-950/10 bg-white p-5 sm:p-6">
             <div className="flex flex-col gap-4">
               <div>
                 <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
@@ -423,7 +423,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
 
           <form
             action={saveDayRecordAction}
-            className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,58,42,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
+            className="rounded-[1.25rem] border border-emerald-950/10 bg-white p-5 sm:p-6"
           >
             <input type="hidden" name="date" value={activeDate} />
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
@@ -489,7 +489,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
                 Save day note
               </button>
 
-              <div className="rounded-[1.5rem] border border-emerald-950/10 bg-white p-4 text-sm leading-7 text-stone-700">
+              <div className="rounded-2xl border border-emerald-950/10 bg-white p-4 text-sm leading-7 text-stone-700">
                 Save the intention and closing note here so the export for this date includes both
                 the day plan and the reflection state.
               </div>
@@ -500,7 +500,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
         <section className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
           <form
             action={createDailyCheckInAction}
-            className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,58,42,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
+            className="rounded-[1.25rem] border border-emerald-950/10 bg-white p-5 sm:p-6"
           >
             <input type="hidden" name="date" value={activeDate} />
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
@@ -601,7 +601,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
             </div>
           </form>
 
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,58,42,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
+          <div className="rounded-[1.25rem] border border-emerald-950/10 bg-white p-5 sm:p-6">
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
               Mood timeline
             </p>
@@ -619,7 +619,7 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
                 checkIns.map((checkIn) => (
                   <article
                     key={checkIn.id}
-                    className="rounded-[1.5rem] border border-emerald-950/10 bg-white p-4 shadow-[0_14px_30px_rgba(31,58,42,0.06)]"
+                    className="rounded-2xl border border-emerald-950/10 bg-white p-4"
                   >
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div>

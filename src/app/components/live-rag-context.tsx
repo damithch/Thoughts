@@ -260,7 +260,7 @@ export function LiveRagContext({ formRef }: LiveRagContextProps) {
 
   return (
     <>
-      <div className="rounded-[1.75rem] border border-emerald-900/15 bg-emerald-950/5 p-4 shadow-[0_20px_50px_rgba(31,58,42,0.06)] backdrop-blur transition sm:rounded-[2rem] sm:p-5">
+      <div className="rounded-[1.25rem] border border-emerald-900/15 bg-emerald-950/5 p-4 transition sm:p-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="flex h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
@@ -343,7 +343,7 @@ export function LiveRagContext({ formRef }: LiveRagContextProps) {
       {/* Modal Detail View */}
       {selectedItem ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/40 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/40-sm p-4"
           onClick={() => setSelectedItem(null)}
         >
           <div
@@ -386,7 +386,7 @@ export function LiveRagContext({ formRef }: LiveRagContextProps) {
             <div className="mt-5 flex justify-end gap-3">
               {selectedItem.document_key?.startsWith("thought:") ? (
                 <a
-                  href={`/dashboard?edit=${selectedItem.source_entity_id}`}
+                  href={`/dashboard/journal?edit=${selectedItem.source_entity_id}`}
                   className="rounded-full bg-emerald-950 px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-white hover:bg-emerald-800"
                 >
                   Edit thought

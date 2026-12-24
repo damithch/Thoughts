@@ -428,7 +428,7 @@ export function VoiceClient() {
   const ring = 1 + level * 0.35;
 
   return (
-    <section className="flex flex-col items-center gap-5 rounded-[1.5rem] bg-[var(--tn-garden-sky)] px-5 py-10 text-center">
+    <section className="flex flex-col items-center gap-5 rounded-2xl bg-[var(--tn-garden-sky)] px-5 py-10 text-center">
       <div className="relative flex h-44 w-44 items-center justify-center">
         <span
           aria-hidden="true"

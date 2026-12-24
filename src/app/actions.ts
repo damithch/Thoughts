@@ -207,7 +207,7 @@ export async function createThoughtAction(formData: FormData) {
   const insightReflection = formData.get("insightReflection")?.toString().trim() ?? "";
 
   if (!title || !fields || !mood || !summary) {
-    redirect("/dashboard?toast=invalid_entry&type=error");
+    redirect("/dashboard/journal?toast=invalid_entry&type=error");
   }
 
   let failed = false;
@@ -234,7 +234,7 @@ export async function createThoughtAction(formData: FormData) {
   }
 
   if (failed) {
-    redirect("/dashboard?toast=save_failed&type=error");
+    redirect("/dashboard/journal?toast=save_failed&type=error");
   }
 
   // A very low entry may start a rough patch: tell the phone (after the response is sent).
@@ -243,8 +243,9 @@ export async function createThoughtAction(formData: FormData) {
   }
 
   revalidatePath("/dashboard");
+  revalidatePath("/dashboard/journal");
   revalidatePath("/");
-  redirect("/dashboard?toast=created&type=success");
+  redirect("/dashboard/journal?toast=created&type=success");
 }
 
 export async function updateThoughtAction(formData: FormData) {
@@ -270,7 +271,7 @@ export async function updateThoughtAction(formData: FormData) {
   const insightReflection = formData.get("insightReflection")?.toString().trim() ?? "";
 
   if (!Number.isInteger(thoughtId) || thoughtId <= 0 || !title || !fields || !mood || !summary) {
-    redirect("/dashboard?toast=update_failed&type=error");
+    redirect("/dashboard/journal?toast=update_failed&type=error");
   }
 
   let updated = false;
@@ -299,16 +300,17 @@ export async function updateThoughtAction(formData: FormData) {
   }
 
   if (failed) {
-    redirect("/dashboard?toast=save_failed&type=error");
+    redirect("/dashboard/journal?toast=save_failed&type=error");
   }
 
   if (!updated) {
-    redirect("/dashboard?toast=update_failed&type=error");
+    redirect("/dashboard/journal?toast=update_failed&type=error");
   }
 
   revalidatePath("/dashboard");
+  revalidatePath("/dashboard/journal");
   revalidatePath("/");
-  redirect("/dashboard?toast=updated&type=success");
+  redirect("/dashboard/journal?toast=updated&type=success");
 }
 
 export async function deleteThoughtAction(formData: FormData) {
@@ -321,7 +323,7 @@ export async function deleteThoughtAction(formData: FormData) {
   const thoughtId = Number(formData.get("thoughtId"));
 
   if (!Number.isInteger(thoughtId) || thoughtId <= 0) {
-    redirect("/dashboard?toast=delete_failed&type=error");
+    redirect("/dashboard/journal?toast=delete_failed&type=error");
   }
 
   let deleted = false;
@@ -338,12 +340,13 @@ export async function deleteThoughtAction(formData: FormData) {
   }
 
   if (failed || !deleted) {
-    redirect("/dashboard?toast=delete_failed&type=error");
+    redirect("/dashboard/journal?toast=delete_failed&type=error");
   }
 
   revalidatePath("/dashboard");
+  revalidatePath("/dashboard/journal");
   revalidatePath("/");
-  redirect("/dashboard?toast=deleted&type=success");
+  redirect("/dashboard/journal?toast=deleted&type=success");
 }
 
 export async function hideThoughtAction(formData: FormData) {
@@ -356,7 +359,7 @@ export async function hideThoughtAction(formData: FormData) {
   const thoughtId = Number(formData.get("thoughtId"));
 
   if (!Number.isInteger(thoughtId) || thoughtId <= 0) {
-    redirect("/dashboard?toast=hide_failed&type=error");
+    redirect("/dashboard/journal?toast=hide_failed&type=error");
   }
 
   let updated = false;
@@ -373,11 +376,12 @@ export async function hideThoughtAction(formData: FormData) {
   }
 
   if (failed || !updated) {
-    redirect("/dashboard?toast=hide_failed&type=error");
+    redirect("/dashboard/journal?toast=hide_failed&type=error");
   }
 
   revalidatePath("/dashboard");
-  redirect("/dashboard?toast=hidden&type=success");
+  revalidatePath("/dashboard/journal");
+  redirect("/dashboard/journal?toast=hidden&type=success");
 }
 
 export async function unhideThoughtAction(formData: FormData) {
@@ -390,7 +394,7 @@ export async function unhideThoughtAction(formData: FormData) {
   const thoughtId = Number(formData.get("thoughtId"));
 
   if (!Number.isInteger(thoughtId) || thoughtId <= 0) {
-    redirect("/dashboard?toast=unhide_failed&type=error");
+    redirect("/dashboard/journal?toast=unhide_failed&type=error");
   }
 
   let updated = false;
@@ -407,11 +411,12 @@ export async function unhideThoughtAction(formData: FormData) {
   }
 
   if (failed || !updated) {
-    redirect("/dashboard?toast=unhide_failed&type=error");
+    redirect("/dashboard/journal?toast=unhide_failed&type=error");
   }
 
   revalidatePath("/dashboard");
-  redirect("/dashboard?toast=unhidden&type=success");
+  revalidatePath("/dashboard/journal");
+  redirect("/dashboard/journal?toast=unhidden&type=success");
 }
 
 export async function deleteConversationSummaryAction(formData: FormData) {

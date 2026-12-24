@@ -27,7 +27,7 @@ export function TaskQuickAddForm({ defaultDate, today }: TaskQuickAddFormProps) 
       action={formAction}
       // Remount after a failed submit so the inputs pick up the values returned by the action.
       key={state.error ? JSON.stringify(state.values) : defaultDate}
-      className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,58,42,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
+      className="rounded-[1.25rem] border border-emerald-950/10 bg-white p-5 sm:p-6"
     >
       <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">Quick add</p>
       <h2 className="mt-2 font-[family:var(--font-display)] text-2xl leading-none text-stone-900 sm:text-3xl">
