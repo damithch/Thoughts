@@ -120,7 +120,7 @@ export function ThoughtSphere({ layout }: { layout: SphereLayout }) {
       body.addColorStop(0.65, "rgba(238,244,253,.75)");
       body.addColorStop(1, "rgba(175,201,244,.55)");
       ctx.save();
-      ctx.shadowColor = "rgba(31,95,209,.18)";
+      ctx.shadowColor = "rgba(31,58,42,.18)";
       ctx.shadowBlur = 60;
       ctx.shadowOffsetY = 26;
       ctx.beginPath();
@@ -130,7 +130,7 @@ export function ThoughtSphere({ layout }: { layout: SphereLayout }) {
       ctx.restore();
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(31,95,209,.12)";
+      ctx.strokeStyle = "rgba(31,58,42,.12)";
       ctx.lineWidth = 1;
       ctx.stroke();
 
@@ -138,7 +138,7 @@ export function ThoughtSphere({ layout }: { layout: SphereLayout }) {
       for (const point of grain) {
         const q = project(point);
         if (q[2] < -0.05) continue;
-        ctx.fillStyle = `rgba(31,95,209,${(0.12 + 0.38 * q[2]).toFixed(3)})`;
+        ctx.fillStyle = `rgba(31,58,42,${(0.12 + 0.38 * q[2]).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(q[0], q[1], 1.1 + q[2] * 0.7, 0, Math.PI * 2);
         ctx.fill();
@@ -348,7 +348,7 @@ export function ThoughtSphere({ layout }: { layout: SphereLayout }) {
           .join(", ")}.`;
 
   return (
-    <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,95,209,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-8">
+    <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,58,42,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-8">
       <div className="flex flex-col items-center gap-8 md:flex-row md:gap-12">
         <div className="flex min-w-0 flex-1 flex-col gap-5">
           <p className="text-xs uppercase tracking-[0.22em] text-emerald-800/70 sm:text-sm sm:tracking-[0.28em]">
@@ -400,7 +400,7 @@ export function ThoughtSphere({ layout }: { layout: SphereLayout }) {
           <div
             ref={tipRef}
             role="status"
-            className="pointer-events-none absolute -translate-x-1/2 -translate-y-[130%] whitespace-nowrap rounded-2xl bg-emerald-950 px-3.5 py-2.5 text-[13px] leading-[18px] text-emerald-50 opacity-0 shadow-[0_14px_28px_rgba(31,95,209,0.22)] transition-opacity duration-150 [&_b]:block [&_b]:font-[family:var(--font-display)] [&_b]:text-[15px] [&_b]:font-normal"
+            className="pointer-events-none absolute -translate-x-1/2 -translate-y-[130%] whitespace-nowrap rounded-2xl bg-emerald-950 px-3.5 py-2.5 text-[13px] leading-[18px] text-emerald-50 opacity-0 shadow-[0_14px_28px_rgba(31,58,42,0.22)] transition-opacity duration-150 [&_b]:block [&_b]:font-[family:var(--font-display)] [&_b]:text-[15px] [&_b]:font-normal"
           />
         </div>
       </div>

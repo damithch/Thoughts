@@ -24,7 +24,7 @@ export default async function ForgotPasswordPage({ searchParams }: ForgotPasswor
   return (
     <main className="min-h-screen overflow-hidden page-gradient px-6 py-10 text-stone-900">
       {toastMessage ? <Toast message={toastMessage} tone={params?.type ?? "info"} /> : null}
-      <div className="mx-auto max-w-xl rounded-[2.5rem] border border-emerald-950/10 bg-white/70 p-8 shadow-[0_26px_80px_rgba(31,95,209,0.12)] backdrop-blur">
+      <div className="mx-auto max-w-xl rounded-[2.5rem] border border-emerald-950/10 bg-white/70 p-8 shadow-[0_26px_80px_rgba(31,58,42,0.12)] backdrop-blur">
         <p className="text-sm uppercase tracking-[0.28em] text-emerald-800/70">Password reset</p>
         <h1 className="mt-4 font-[family:var(--font-display)] text-5xl leading-none">Forgot password?</h1>
         <p className="mt-5 text-base leading-8 text-stone-700">
@@ -44,7 +44,7 @@ export default async function ForgotPasswordPage({ searchParams }: ForgotPasswor
 
           <button
             type="submit"
-            className="mt-2 rounded-full bg-emerald-950 px-5 py-3 text-sm font-medium uppercase tracking-[0.16em] text-white shadow-[0_14px_28px_rgba(31,95,209,0.22)] transition hover:bg-emerald-800"
+            className="mt-2 rounded-full bg-emerald-950 px-5 py-3 text-sm font-medium uppercase tracking-[0.16em] text-white shadow-[0_14px_28px_rgba(31,58,42,0.22)] transition hover:bg-emerald-800"
           >
             Send Reset Link
           </button>

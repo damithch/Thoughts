@@ -494,7 +494,7 @@ export default async function SettingsPage({
         {/* Tags: rename or merge near-duplicates */}
         <section
           id="tags"
-          className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,95,209,0.08)] sm:p-6"
+          className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,58,42,0.08)] sm:p-6"
         >
           <h2 className="font-[family:var(--font-display)] text-2xl text-stone-900">Tags</h2>
           <p className="mt-2 text-sm leading-6 text-stone-600">

@@ -1,51 +1,51 @@
 @import "tailwindcss";
 
 /*
- * Theme: Clear blue (light + dark).
+ * Theme: Garden (light + dark). Oat ground, forest green actions, coral and sun accents.
  * The app's components use Tailwind's emerald / stone / white classes. Instead of rewriting
  * every component, this file remaps those palettes to theme variables:
- *   emerald -> the blue accent scale     stone -> cool blue-grey text and lines
+ *   emerald -> the forest green scale    stone -> warm neutral text and lines
  *   white   -> the card surface          status palettes (amber, rose, ...) flip in dark mode
  * Light/dark follows the system setting (prefers-color-scheme).
  */
 
 :root {
-  --background: #EEF4FB;
-  --foreground: #0F2340;
-  --panel-bg: rgba(255, 255, 255, 0.85);
-  --panel-border: rgba(16, 42, 84, 0.1);
-  --font-body: var(--font-manrope), "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
-  --tn-page-top: #F4F8FD;
-  --tn-page-mid: #EAF1FA;
-  --tn-page-bottom: #DCE7F5;
-  --tn-glow: rgba(111, 168, 255, 0.28);
-  --tn-dot: rgba(16, 42, 84, 0.09);
-  --tn-scroll: rgba(74, 93, 120, 0.3);
-  --tn-scroll-hover: rgba(74, 93, 120, 0.5);
+  --background: #F6F3EA;
+  --foreground: #1D2A22;
+  --panel-bg: rgba(255, 255, 255, 0.9);
+  --panel-border: rgba(30, 42, 34, 0.1);
+  --font-body: var(--font-inter), "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-outfit), "Segoe UI", system-ui, sans-serif;
+  --tn-page-top: #F8F6EF;
+  --tn-page-mid: #F4F1E7;
+  --tn-page-bottom: #ECE7DA;
+  --tn-glow: rgba(247, 197, 72, 0.18);
+  --tn-dot: rgba(30, 42, 34, 0.07);
+  --tn-scroll: rgba(85, 98, 90, 0.3);
+  --tn-scroll-hover: rgba(85, 98, 90, 0.5);
   --tn-white: #FFFFFF;
-  --tn-emerald-50: #EEF4FD;
-  --tn-emerald-100: #E0EBFB;
-  --tn-emerald-200: #C8DBF7;
-  --tn-emerald-300: #A3C2F1;
-  --tn-emerald-400: #6E9CE8;
-  --tn-emerald-500: #3F7BDF;
-  --tn-emerald-600: #2A6AD8;
-  --tn-emerald-700: #2463D3;
-  --tn-emerald-800: #173F95;
-  --tn-emerald-900: #17449F;
-  --tn-emerald-950: #1F5FD1;
-  --tn-stone-50: #F5F8FC;
-  --tn-stone-100: #EAF0F7;
-  --tn-stone-200: #D8E2EE;
-  --tn-stone-300: #BFCCDD;
-  --tn-stone-400: #8C9BB2;
-  --tn-stone-500: #5F7089;
-  --tn-stone-600: #4A5D78;
-  --tn-stone-700: #344763;
-  --tn-stone-800: #22344F;
-  --tn-stone-900: #0F2340;
-  --tn-stone-950: #0A1830;
+  --tn-emerald-50: #EFF6F0;
+  --tn-emerald-100: #E0EEE3;
+  --tn-emerald-200: #C3DEC9;
+  --tn-emerald-300: #96C7A3;
+  --tn-emerald-400: #57B374;
+  --tn-emerald-500: #3E9B5F;
+  --tn-emerald-600: #2F7A4A;
+  --tn-emerald-700: #276A40;
+  --tn-emerald-800: #22553A;
+  --tn-emerald-900: #1F3A2A;
+  --tn-emerald-950: #16291E;
+  --tn-stone-50: #FAF8F2;
+  --tn-stone-100: #F3EFE5;
+  --tn-stone-200: #E4E0D4;
+  --tn-stone-300: #CFCABB;
+  --tn-stone-400: #9AA39C;
+  --tn-stone-500: #6E7A71;
+  --tn-stone-600: #55625A;
+  --tn-stone-700: #3F4C44;
+  --tn-stone-800: #2C3A31;
+  --tn-stone-900: #1D2A22;
+  --tn-stone-950: #121B15;
   --tn-amber-50: oklch(98.7% 0.022 95.277);
   --tn-amber-100: oklch(96.2% 0.059 95.617);
   --tn-amber-200: oklch(92.4% 0.12 95.746);
@@ -171,42 +171,42 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0B1A2E;
-    --foreground: #E6EEFA;
-    --panel-bg: rgba(17, 35, 59, 0.85);
-    --panel-border: rgba(214, 228, 255, 0.1);
-    --tn-page-top: #0B1A2E;
-    --tn-page-mid: #0D1E35;
-    --tn-page-bottom: #10243F;
-    --tn-glow: rgba(111, 168, 255, 0.12);
-    --tn-dot: rgba(214, 228, 255, 0.07);
+    --background: #111813;
+    --foreground: #E8F0E9;
+    --panel-bg: rgba(26, 36, 29, 0.88);
+    --panel-border: rgba(232, 240, 233, 0.1);
+    --tn-page-top: #111813;
+    --tn-page-mid: #131C16;
+    --tn-page-bottom: #16211A;
+    --tn-glow: rgba(87, 179, 116, 0.10);
+    --tn-dot: rgba(232, 240, 233, 0.06);
     --tn-scroll: rgba(159, 177, 203, 0.3);
     --tn-scroll-hover: rgba(159, 177, 203, 0.5);
-    --tn-white: #11233B;
-    --tn-emerald-50: #13294A;
-    --tn-emerald-100: #183259;
-    --tn-emerald-200: #1D3A66;
-    --tn-emerald-300: #2A4F85;
-    --tn-emerald-400: #4A78BE;
-    --tn-emerald-500: #5E8FDA;
-    --tn-emerald-600: #7AA6F0;
-    --tn-emerald-700: #8DBAFF;
-    --tn-emerald-800: #A9CBFF;
-    --tn-emerald-900: #8DBAFF;
-    --tn-emerald-950: #6FA8FF;
-    --tn-stone-50: #0E1F35;
-    --tn-stone-100: #132740;
-    --tn-stone-200: #1E3352;
-    --tn-stone-300: #2A4163;
-    --tn-stone-400: #5D7290;
-    --tn-stone-500: #8EA1BD;
-    --tn-stone-600: #9FB1CB;
-    --tn-stone-700: #C3D0E3;
-    --tn-stone-800: #D6E0EE;
-    --tn-stone-900: #E6EEFA;
-    --tn-stone-950: #F3F7FD;
-    --tn-amber-50: color-mix(in oklab, oklch(41.4% 0.112 45.904) 28%, #0B1A2E);
-    --tn-amber-100: color-mix(in oklab, oklch(41.4% 0.112 45.904) 40%, #0B1A2E);
+    --tn-white: #1A241D;
+    --tn-emerald-50: #1A2E22;
+    --tn-emerald-100: #1F3628;
+    --tn-emerald-200: #254030;
+    --tn-emerald-300: #2F5A40;
+    --tn-emerald-400: #3E8A5A;
+    --tn-emerald-500: #4FA26C;
+    --tn-emerald-600: #6CBD86;
+    --tn-emerald-700: #8ED3A3;
+    --tn-emerald-800: #ABE2BC;
+    --tn-emerald-900: #8ED3A3;
+    --tn-emerald-950: #6CBD86;
+    --tn-stone-50: #141D17;
+    --tn-stone-100: #18231C;
+    --tn-stone-200: #24322A;
+    --tn-stone-300: #2F3F35;
+    --tn-stone-400: #64756A;
+    --tn-stone-500: #93A398;
+    --tn-stone-600: #A9B8AD;
+    --tn-stone-700: #C8D3CB;
+    --tn-stone-800: #DAE3DC;
+    --tn-stone-900: #E8F0E9;
+    --tn-stone-950: #F4F8F5;
+    --tn-amber-50: color-mix(in oklab, oklch(41.4% 0.112 45.904) 28%, #111813);
+    --tn-amber-100: color-mix(in oklab, oklch(41.4% 0.112 45.904) 40%, #111813);
     --tn-amber-200: oklch(47.3% 0.137 46.201);
     --tn-amber-300: oklch(55.5% 0.163 48.998);
     --tn-amber-400: oklch(66.6% 0.179 58.318);
@@ -216,8 +216,8 @@
     --tn-amber-800: oklch(92.4% 0.12 95.746);
     --tn-amber-900: oklch(96.2% 0.059 95.617);
     --tn-amber-950: oklch(98.7% 0.022 95.277);
-    --tn-rose-50: color-mix(in oklab, oklch(41% 0.159 10.272) 28%, #0B1A2E);
-    --tn-rose-100: color-mix(in oklab, oklch(41% 0.159 10.272) 40%, #0B1A2E);
+    --tn-rose-50: color-mix(in oklab, oklch(41% 0.159 10.272) 28%, #111813);
+    --tn-rose-100: color-mix(in oklab, oklch(41% 0.159 10.272) 40%, #111813);
     --tn-rose-200: oklch(45.5% 0.188 13.697);
     --tn-rose-300: oklch(51.4% 0.222 16.935);
     --tn-rose-400: oklch(58.6% 0.253 17.585);
@@ -227,8 +227,8 @@
     --tn-rose-800: oklch(89.2% 0.058 10.001);
     --tn-rose-900: oklch(94.1% 0.03 12.58);
     --tn-rose-950: oklch(96.9% 0.015 12.422);
-    --tn-cyan-50: color-mix(in oklab, oklch(39.8% 0.07 227.392) 28%, #0B1A2E);
-    --tn-cyan-100: color-mix(in oklab, oklch(39.8% 0.07 227.392) 40%, #0B1A2E);
+    --tn-cyan-50: color-mix(in oklab, oklch(39.8% 0.07 227.392) 28%, #111813);
+    --tn-cyan-100: color-mix(in oklab, oklch(39.8% 0.07 227.392) 40%, #111813);
     --tn-cyan-200: oklch(45% 0.085 224.283);
     --tn-cyan-300: oklch(52% 0.105 223.128);
     --tn-cyan-400: oklch(60.9% 0.126 221.723);
@@ -238,8 +238,8 @@
     --tn-cyan-800: oklch(91.7% 0.08 205.041);
     --tn-cyan-900: oklch(95.6% 0.045 203.388);
     --tn-cyan-950: oklch(98.4% 0.019 200.873);
-    --tn-teal-50: color-mix(in oklab, oklch(38.6% 0.063 188.416) 28%, #0B1A2E);
-    --tn-teal-100: color-mix(in oklab, oklch(38.6% 0.063 188.416) 40%, #0B1A2E);
+    --tn-teal-50: color-mix(in oklab, oklch(38.6% 0.063 188.416) 28%, #111813);
+    --tn-teal-100: color-mix(in oklab, oklch(38.6% 0.063 188.416) 40%, #111813);
     --tn-teal-200: oklch(43.7% 0.078 188.216);
     --tn-teal-300: oklch(51.1% 0.096 186.391);
     --tn-teal-400: oklch(60% 0.118 184.704);
@@ -249,8 +249,8 @@
     --tn-teal-800: oklch(91% 0.096 180.426);
     --tn-teal-900: oklch(95.3% 0.051 180.801);
     --tn-teal-950: oklch(98.4% 0.014 180.72);
-    --tn-red-50: color-mix(in oklab, oklch(39.6% 0.141 25.723) 28%, #0B1A2E);
-    --tn-red-100: color-mix(in oklab, oklch(39.6% 0.141 25.723) 40%, #0B1A2E);
+    --tn-red-50: color-mix(in oklab, oklch(39.6% 0.141 25.723) 28%, #111813);
+    --tn-red-100: color-mix(in oklab, oklch(39.6% 0.141 25.723) 40%, #111813);
     --tn-red-200: oklch(44.4% 0.177 26.899);
     --tn-red-300: oklch(50.5% 0.213 27.518);
     --tn-red-400: oklch(57.7% 0.245 27.325);
@@ -260,8 +260,8 @@
     --tn-red-800: oklch(88.5% 0.062 18.334);
     --tn-red-900: oklch(93.6% 0.032 17.717);
     --tn-red-950: oklch(97.1% 0.013 17.38);
-    --tn-indigo-50: color-mix(in oklab, oklch(35.9% 0.144 278.697) 28%, #0B1A2E);
-    --tn-indigo-100: color-mix(in oklab, oklch(35.9% 0.144 278.697) 40%, #0B1A2E);
+    --tn-indigo-50: color-mix(in oklab, oklch(35.9% 0.144 278.697) 28%, #111813);
+    --tn-indigo-100: color-mix(in oklab, oklch(35.9% 0.144 278.697) 40%, #111813);
     --tn-indigo-200: oklch(39.8% 0.195 277.366);
     --tn-indigo-300: oklch(45.7% 0.24 277.023);
     --tn-indigo-400: oklch(51.1% 0.262 276.966);
@@ -271,8 +271,8 @@
     --tn-indigo-800: oklch(87% 0.065 274.039);
     --tn-indigo-900: oklch(93% 0.034 272.788);
     --tn-indigo-950: oklch(96.2% 0.018 272.314);
-    --tn-purple-50: color-mix(in oklab, oklch(38.1% 0.176 304.987) 28%, #0B1A2E);
-    --tn-purple-100: color-mix(in oklab, oklch(38.1% 0.176 304.987) 40%, #0B1A2E);
+    --tn-purple-50: color-mix(in oklab, oklch(38.1% 0.176 304.987) 28%, #111813);
+    --tn-purple-100: color-mix(in oklab, oklch(38.1% 0.176 304.987) 40%, #111813);
     --tn-purple-200: oklch(43.8% 0.218 303.724);
     --tn-purple-300: oklch(49.6% 0.265 301.924);
     --tn-purple-400: oklch(55.8% 0.288 302.321);
@@ -282,8 +282,8 @@
     --tn-purple-800: oklch(90.2% 0.063 306.703);
     --tn-purple-900: oklch(94.6% 0.033 307.174);
     --tn-purple-950: oklch(97.7% 0.014 308.299);
-    --tn-orange-50: color-mix(in oklab, oklch(40.8% 0.123 38.172) 28%, #0B1A2E);
-    --tn-orange-100: color-mix(in oklab, oklch(40.8% 0.123 38.172) 40%, #0B1A2E);
+    --tn-orange-50: color-mix(in oklab, oklch(40.8% 0.123 38.172) 28%, #111813);
+    --tn-orange-100: color-mix(in oklab, oklch(40.8% 0.123 38.172) 40%, #111813);
     --tn-orange-200: oklch(47% 0.157 37.304);
     --tn-orange-300: oklch(55.3% 0.195 38.402);
     --tn-orange-400: oklch(64.6% 0.222 41.116);
@@ -293,8 +293,8 @@
     --tn-orange-800: oklch(90.1% 0.076 70.697);
     --tn-orange-900: oklch(95.4% 0.038 75.164);
     --tn-orange-950: oklch(98% 0.016 73.684);
-    --tn-sky-50: color-mix(in oklab, oklch(39.1% 0.09 240.876) 28%, #0B1A2E);
-    --tn-sky-100: color-mix(in oklab, oklch(39.1% 0.09 240.876) 40%, #0B1A2E);
+    --tn-sky-50: color-mix(in oklab, oklch(39.1% 0.09 240.876) 28%, #111813);
+    --tn-sky-100: color-mix(in oklab, oklch(39.1% 0.09 240.876) 40%, #111813);
     --tn-sky-200: oklch(44.3% 0.11 240.79);
     --tn-sky-300: oklch(50% 0.134 242.749);
     --tn-sky-400: oklch(58.8% 0.158 241.966);
@@ -304,8 +304,8 @@
     --tn-sky-800: oklch(90.1% 0.058 230.902);
     --tn-sky-900: oklch(95.1% 0.026 236.824);
     --tn-sky-950: oklch(97.7% 0.013 236.62);
-    --tn-blue-50: color-mix(in oklab, oklch(37.9% 0.146 265.522) 28%, #0B1A2E);
-    --tn-blue-100: color-mix(in oklab, oklch(37.9% 0.146 265.522) 40%, #0B1A2E);
+    --tn-blue-50: color-mix(in oklab, oklch(37.9% 0.146 265.522) 28%, #111813);
+    --tn-blue-100: color-mix(in oklab, oklch(37.9% 0.146 265.522) 40%, #111813);
     --tn-blue-200: oklch(42.4% 0.199 265.638);
     --tn-blue-300: oklch(48.8% 0.243 264.376);
     --tn-blue-400: oklch(54.6% 0.245 262.881);
@@ -315,8 +315,8 @@
     --tn-blue-800: oklch(88.2% 0.059 254.128);
     --tn-blue-900: oklch(93.2% 0.032 255.585);
     --tn-blue-950: oklch(97% 0.014 254.604);
-    --tn-slate-50: color-mix(in oklab, oklch(20.8% 0.042 265.755) 28%, #0B1A2E);
-    --tn-slate-100: color-mix(in oklab, oklch(20.8% 0.042 265.755) 40%, #0B1A2E);
+    --tn-slate-50: color-mix(in oklab, oklch(20.8% 0.042 265.755) 28%, #111813);
+    --tn-slate-100: color-mix(in oklab, oklch(20.8% 0.042 265.755) 40%, #111813);
     --tn-slate-200: oklch(27.9% 0.041 260.031);
     --tn-slate-300: oklch(37.2% 0.044 257.287);
     --tn-slate-400: oklch(44.6% 0.043 257.281);
@@ -571,4 +571,31 @@ body {
 .app-shell .page-gradient {
   background-color: transparent;
   background-image: none;
+}
+
+/* Day Garden */
+:root {
+  --tn-garden-sky: #DCEBF3;
+  --tn-garden-sky-gloomy: #CBD5DB;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tn-garden-sky: #1B2C3A;
+    --tn-garden-sky-gloomy: #232B31;
+  }
+}
+
+.garden-grow {
+  transform-origin: bottom center;
+  animation: garden-grow 0.5s ease-out;
+}
+
+@keyframes garden-grow {
+  from { transform: scaleY(0.2); }
+  to { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garden-grow { animation: none; }
 }

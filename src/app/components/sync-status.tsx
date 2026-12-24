@@ -50,7 +50,7 @@ export default function SyncStatus() {
   }
 
   return (
-    <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,95,209,0.08)] sm:p-6">
+    <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,58,42,0.08)] sm:p-6">
       <div className="mb-5 flex items-center gap-3">
         <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-lg">
           📊

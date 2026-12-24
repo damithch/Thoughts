@@ -62,13 +62,13 @@ const tierClassNames: Record<number, string> = {
 export default async function Home() {
   const currentUser = await getCurrentUser();
   const primaryButtonClassName =
-    "inline-flex min-h-14 w-full items-center justify-center rounded-full border border-transparent bg-emerald-950 px-7 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-emerald-50 shadow-[0_14px_28px_rgba(31,95,209,0.22)] transition-all hover:-translate-y-0.5 hover:bg-emerald-800 sm:w-auto";
+    "inline-flex min-h-14 w-full items-center justify-center rounded-full border border-transparent bg-emerald-950 px-7 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-emerald-50 shadow-[0_14px_28px_rgba(31,58,42,0.22)] transition-all hover:-translate-y-0.5 hover:bg-emerald-800 sm:w-auto";
   const secondaryButtonClassName =
     "inline-flex min-h-14 w-full items-center justify-center rounded-full border border-white/70 bg-white/70 px-7 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-emerald-950 transition-all hover:-translate-y-0.5 hover:bg-white sm:w-auto";
   const topPillClassName =
     "inline-flex items-center rounded-full border border-emerald-950/10 bg-white/55 whitespace-nowrap px-3 py-2 text-[11px] uppercase tracking-[0.1em] text-emerald-950 transition hover:bg-white sm:px-4 sm:py-2.5 sm:text-xs sm:tracking-[0.14em]";
   const floatingChipClassName =
-    "absolute inline-flex items-center gap-2 rounded-full border border-emerald-950/10 bg-white/80 px-3 py-2 text-xs text-emerald-950 shadow-[0_14px_30px_rgba(31,95,209,0.18)] backdrop-blur sm:px-4 sm:py-2.5 sm:text-[13px]";
+    "absolute inline-flex items-center gap-2 rounded-full border border-emerald-950/10 bg-white/80 px-3 py-2 text-xs text-emerald-950 shadow-[0_14px_30px_rgba(31,58,42,0.18)] backdrop-blur sm:px-4 sm:py-2.5 sm:text-[13px]";
 
   return (
     <main className="thought-network-bg min-h-screen overflow-hidden px-4 pb-12 pt-6 text-stone-900 sm:px-6">
@@ -165,7 +165,7 @@ export default async function Home() {
                 <circle cx="400" cy="70" r="3" />
               </g>
             </svg>
-            <div className="absolute inset-2 overflow-hidden rounded-full shadow-[0_30px_80px_rgba(31,95,209,0.28)] md:inset-2.5">
+            <div className="absolute inset-2 overflow-hidden rounded-full shadow-[0_30px_80px_rgba(31,58,42,0.28)] md:inset-2.5">
               {/* The source art is a wide illustration; scale it so the round badge fills the circle. */}
               <Image
                 src="/logo.png"
@@ -217,7 +217,7 @@ export default async function Home() {
         </section>
 
         {/* Product peek */}
-        <section className="rounded-[2rem] border border-emerald-950/10 bg-white/45 p-6 shadow-[0_26px_80px_rgba(31,95,209,0.12)] backdrop-blur-md sm:rounded-[2.5rem] sm:p-8">
+        <section className="rounded-[2rem] border border-emerald-950/10 bg-white/45 p-6 shadow-[0_26px_80px_rgba(31,58,42,0.12)] backdrop-blur-md sm:rounded-[2.5rem] sm:p-8">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-center">
             <div className="min-w-0 flex-1">
               <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">

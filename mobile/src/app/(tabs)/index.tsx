@@ -3,7 +3,7 @@ import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Alert, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 
-import { InnerWeather } from "@/components/inner-weather";
+import { DayGarden, GardenTiles, WeekStrip } from "@/components/day-garden";
 import { RemindersPrompt } from "@/components/reminders-prompt";
 import { SupportBanner } from "@/components/support-banner";
 import { TaskList, TaskQuickAdd } from "@/components/tasks";
@@ -20,7 +20,7 @@ import {
   Tag,
 } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
-import { formatDayLabel, formatTime, shiftDate } from "@/lib/dates";
+import { formatTime, shiftDate } from "@/lib/dates";
 import { emotionsLabel } from "@/lib/thought-fields";
 import { colors, fonts } from "@/lib/theme";
 import type { AgentResponse, AnchorStreak, Task, TodayResponse } from "@/lib/types";
@@ -65,26 +65,20 @@ export default function TodayScreen() {
       keyboardShouldPersistTaps="handled"
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} colors={[colors.action]} />}
     >
-      <View style={styles.dayNav}>
-        <Pressable onPress={() => setDate(shiftDate(data.date, -1))} hitSlop={12} accessibilityLabel="Previous day">
-          <Ionicons name="chevron-back" size={26} color={colors.action} />
-        </Pressable>
-        <Pressable onPress={() => setDate(null)} style={{ alignItems: "center" }} accessibilityHint="Jumps back to today">
-          <Text style={styles.dayLabel}>{formatDayLabel(data.date, data.today)}</Text>
-          <Text style={styles.daySub}>{counted.length === 0 ? "No tasks" : `${done} of ${counted.length} done`}</Text>
-        </Pressable>
-        <Pressable onPress={() => setDate(shiftDate(data.date, 1))} hitSlop={12} accessibilityLabel="Next day">
-          <Ionicons name="chevron-forward" size={26} color={colors.action} />
-        </Pressable>
-      </View>
+      <DayGarden
+        data={data}
+        onPrevious={() => setDate(shiftDate(data.date, -1))}
+        onNext={() => setDate(shiftDate(data.date, 1))}
+        onToday={() => setDate(null)}
+      />
+
+      <WeekStrip date={data.date} />
 
       {data.support?.active ? (
         <SupportBanner status={data.support} onDismiss={() => dismissSupport()} />
       ) : null}
 
       {isToday ? <RemindersPrompt /> : null}
-
-      <InnerWeather data={data} />
 
       {isToday ? (
         <Pressable
@@ -93,23 +87,25 @@ export default function TodayScreen() {
           accessibilityRole="button"
         >
           <View style={styles.speakIcon}>
-            <Ionicons name="mic" size={22} color={colors.actionText} />
+            <Ionicons name="mic" size={22} color="#FFFFFF" />
           </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.speakTitle}>Speak a thought</Text>
-            <Text style={styles.speakHint}>Say it out loud. The AI makes the card, tasks and worries for you to check.</Text>
+            <Text style={styles.speakHint}>Say it out loud. It becomes a journal card and grows a flower.</Text>
           </View>
-          <Ionicons name="chevron-forward" size={18} color={colors.inkFaint} />
+          <Ionicons name="chevron-forward" size={18} color={colors.actionText} />
         </Pressable>
       ) : null}
 
+      <GardenTiles data={data} />
+
       <Card>
-        <CardTitle eyebrow="Tasks" title="Run the day" />
+        <CardTitle eyebrow="Tasks" title="Tend the day" />
         <TaskList tasks={data.tasks} onChanged={reload} setTasks={setTasks} emptyText="Nothing planned for this day." />
         <TaskQuickAdd date={data.date} onAdded={reload} />
         {!isToday && !isPast ? <AddRoutinesButton date={data.date} onDone={reload} /> : null}
         {data.tasks.length > 0 ? (
-          <Text style={styles.hint}>Tap the circle to finish a task, tap a task to edit, hold for quick status.</Text>
+          <Text style={styles.hint}>Tap the circle to grow a task, tap a task to edit, hold for quick status.</Text>
         ) : null}
       </Card>
 
@@ -181,7 +177,8 @@ function AnchorCard({ data, onSaved }: { data: TodayResponse; onSaved: () => voi
     return (
       <Card>
         <CardTitle eyebrow={streak ? `Anchor · ${streak.currentStreak}-day streak` : "Anchor"} title="What stayed true" />
-        <Body style={styles.anchorText}>⚓ {data.anchorNote.content}</Body>
+        <Body style={styles.anchorText}>"{data.anchorNote.content}"</Body>
+        <Muted>Your anchor grew a tree in this day&apos;s garden.</Muted>
         <Pressable onPress={() => setEditing(true)} hitSlop={8}>
           <Text style={styles.link}>Edit</Text>
         </Pressable>
@@ -191,7 +188,7 @@ function AnchorCard({ data, onSaved }: { data: TodayResponse; onSaved: () => voi
 
   return (
     <Card>
-      <CardTitle eyebrow={streak ? `Anchor · ${streak.currentStreak}-day streak` : "Anchor"} title="What stayed true about you?" />
+      <CardTitle eyebrow={streak ? `Anchor · ${streak.currentStreak}-day streak` : "Anchor"} title="What stayed true about you today?" />
       <Field
         label="One true sentence"
         value={content}
@@ -201,7 +198,7 @@ function AnchorCard({ data, onSaved }: { data: TodayResponse; onSaved: () => voi
         hint={`${content.length}/280`}
       />
       <ErrorText message={error} />
-      <Button title="Drop anchor" onPress={save} busy={saving} />
+      <Button title="Plant my anchor" onPress={save} busy={saving} />
     </Card>
   );
 }
@@ -265,7 +262,7 @@ function DayNoteCard({ data, onSaved }: { data: TodayResponse; onSaved: () => vo
 
   return (
     <Card>
-      <CardTitle eyebrow="Day note" title="Intention & reflection" />
+      <CardTitle eyebrow="Evening" title="Close the day" />
       <Field label="Intention" value={intention} onChangeText={setIntention} placeholder="What matters today?" />
       <Field label="End-of-day note" value={note} onChangeText={setNote} multiline placeholder="How did the day go?" />
       <MoodPicker label="End-of-day mood" value={mood} onChange={(value) => setMood(value === mood ? null : value)} />
@@ -345,25 +342,20 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 14,
     padding: 14,
-    backgroundColor: colors.card,
-    borderRadius: 22,
-    borderWidth: 1,
-    borderColor: colors.border,
+    backgroundColor: colors.action,
+    borderRadius: 20,
   },
   speakIcon: {
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: colors.action,
+    backgroundColor: colors.coral,
     alignItems: "center",
     justifyContent: "center",
   },
-  speakTitle: { fontFamily: fonts.display, fontSize: 18, color: colors.ink },
-  speakHint: { fontSize: 12, color: colors.inkSoft, marginTop: 2, lineHeight: 17 },
+  speakTitle: { fontFamily: fonts.display, fontSize: 18, color: colors.actionText },
+  speakHint: { fontSize: 12, color: "#C9DDD0", marginTop: 2, lineHeight: 17 },
   content: { padding: 16, gap: 16, paddingBottom: 40 },
-  dayNav: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 4 },
-  dayLabel: { fontFamily: fonts.display, fontSize: 28, color: colors.ink },
-  daySub: { fontSize: 13, color: colors.inkSoft, marginTop: 2, textAlign: "center" },
   hint: { color: colors.inkFaint, fontSize: 12 },
   link: { color: colors.accent, fontSize: 13 },
   anchorText: { fontStyle: "italic" },

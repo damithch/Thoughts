@@ -167,7 +167,7 @@ function WorksheetRow({
         : "text-stone-500";
 
   return (
-    <section className="grid gap-4 rounded-[1.75rem] border border-emerald-950/10 bg-white p-4 shadow-[0_18px_40px_rgba(31,95,209,0.08)] md:grid-cols-[1.06fr_0.94fr] md:items-start md:gap-6 md:p-5">
+    <section className="grid gap-4 rounded-[1.75rem] border border-emerald-950/10 bg-white p-4 shadow-[0_18px_40px_rgba(31,58,42,0.08)] md:grid-cols-[1.06fr_0.94fr] md:items-start md:gap-6 md:p-5">
       <div className="min-h-30 self-start rounded-[1.25rem] border border-emerald-950/10 bg-emerald-50/45 p-3 sm:min-h-34">
         <p className="text-[1.05rem] font-medium text-emerald-950">Activity &amp; Date</p>
         <div className="mt-2 grid gap-2">
@@ -534,7 +534,7 @@ export function ActivationWorksheetClient({ defaultDate }: { defaultDate: string
         </div>
       </section>
 
-      <section className="mt-8 rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,95,209,0.10)] backdrop-blur sm:p-6">
+      <section className="mt-8 rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,58,42,0.10)] backdrop-blur sm:p-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
