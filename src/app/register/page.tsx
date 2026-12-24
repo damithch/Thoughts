@@ -28,22 +28,22 @@ export default async function RegisterPage({
 
   if (currentUser) {
     return (
-      <main className="min-h-screen overflow-hidden page-gradient px-6 py-10 text-stone-900">
-        <div className="mx-auto max-w-xl rounded-[2.5rem] border border-emerald-950/10 bg-white/70 p-8 shadow-[0_26px_80px_rgba(31,58,42,0.12)] backdrop-blur">
-          <p className="text-sm uppercase tracking-[0.28em] text-emerald-800/70">
+      <main className="auth-garden min-h-screen px-4 py-8 text-stone-900 sm:px-6 sm:py-12">
+        <div className="auth-card mx-auto max-w-md bg-white px-6 pb-7 sm:px-8 sm:pb-8">
+          <p className="text-sm font-semibold text-emerald-700">
             Account ready
           </p>
-          <h1 className="mt-4 font-[family:var(--font-display)] text-5xl leading-none">
+          <h1 className="mt-1 font-[family:var(--font-display)] text-3xl font-bold leading-tight text-stone-900">
             You&apos;re already registered.
           </h1>
-          <p className="mt-5 text-base leading-8 text-stone-700">
+          <p className="mt-2 text-sm leading-6 text-stone-600">
             Return to the homepage and start writing.
           </p>
           <Link
             href="/"
-            className="mt-8 inline-flex rounded-full bg-emerald-950 px-5 py-3 text-sm font-medium uppercase tracking-[0.16em] text-white shadow-[0_14px_28px_rgba(31,58,42,0.22)] transition hover:bg-emerald-800"
+            className="mt-8 inline-flex rounded-full bg-[#1F3A2A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2F7A4A]"
           >
-            Back Home
+            Go to your garden
           </Link>
         </div>
       </main>
@@ -55,46 +55,46 @@ export default async function RegisterPage({
   const toastMessage = toastCode ? registerMessages[toastCode] : undefined;
 
   return (
-    <main className="min-h-screen overflow-hidden page-gradient px-6 py-10 text-stone-900">
+    <main className="auth-garden min-h-screen px-4 py-8 text-stone-900 sm:px-6 sm:py-12">
       {toastMessage ? <Toast message={toastMessage} tone={params?.type ?? "error"} /> : null}
-      <div className="mx-auto max-w-xl rounded-[2.5rem] border border-emerald-950/10 bg-white/70 p-8 shadow-[0_26px_80px_rgba(31,58,42,0.12)] backdrop-blur">
-        <p className="text-sm uppercase tracking-[0.28em] text-emerald-800/70">
-          Register
+      <div className="auth-card mx-auto max-w-md bg-white px-6 pb-7 sm:px-8 sm:pb-8">
+        <p className="text-sm font-semibold text-emerald-700">
+          New here
         </p>
-        <h1 className="mt-4 font-[family:var(--font-display)] text-5xl leading-none">
-          Create your account.
+        <h1 className="mt-1 font-[family:var(--font-display)] text-3xl font-bold leading-tight text-stone-900">
+          Plant your first seed
         </h1>
-        <p className="mt-5 text-base leading-8 text-stone-700">
-          Register once, then sign in to save your thoughts.
+        <p className="mt-2 text-sm leading-6 text-stone-600">
+          Make an account to start your garden of tasks and thoughts.
         </p>
 
-        <form action={registerAction} className="mt-8 grid gap-5">
+        <form action={registerAction} className="mt-6 grid gap-4">
           <label className="grid gap-2 text-sm text-stone-700">
-            <span className="uppercase tracking-[0.18em] text-emerald-800/70">
+            <span className="font-medium text-stone-700">
               Name
             </span>
             <input
               type="text"
               name="name"
               required
-              className="rounded-2xl border border-emerald-950/10 bg-emerald-50/60 px-4 py-3 outline-none transition focus:border-emerald-700"
+              className="rounded-2xl border border-stone-900/10 bg-[#F6F3EA] px-4 py-3 outline-none transition focus:border-[#2F7A4A] focus:ring-2 focus:ring-[#57B374]/30"
             />
           </label>
 
           <label className="grid gap-2 text-sm text-stone-700">
-            <span className="uppercase tracking-[0.18em] text-emerald-800/70">
+            <span className="font-medium text-stone-700">
               Email
             </span>
             <input
               type="email"
               name="email"
               required
-              className="rounded-2xl border border-emerald-950/10 bg-emerald-50/60 px-4 py-3 outline-none transition focus:border-emerald-700"
+              className="rounded-2xl border border-stone-900/10 bg-[#F6F3EA] px-4 py-3 outline-none transition focus:border-[#2F7A4A] focus:ring-2 focus:ring-[#57B374]/30"
             />
           </label>
 
           <label className="grid gap-2 text-sm text-stone-700">
-            <span className="uppercase tracking-[0.18em] text-emerald-800/70">
+            <span className="font-medium text-stone-700">
               Password
             </span>
             <input
@@ -102,22 +102,22 @@ export default async function RegisterPage({
               name="password"
               minLength={8}
               required
-              className="rounded-2xl border border-emerald-950/10 bg-emerald-50/60 px-4 py-3 outline-none transition focus:border-emerald-700"
+              className="rounded-2xl border border-stone-900/10 bg-[#F6F3EA] px-4 py-3 outline-none transition focus:border-[#2F7A4A] focus:ring-2 focus:ring-[#57B374]/30"
             />
           </label>
 
           <button
             type="submit"
-            className="mt-2 rounded-full bg-emerald-950 px-5 py-3 text-sm font-medium uppercase tracking-[0.16em] text-white shadow-[0_14px_28px_rgba(31,58,42,0.22)] transition hover:bg-emerald-800"
+            className="mt-2 rounded-full bg-[#1F3A2A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2F7A4A]"
           >
-            Create Account
+            Create account
           </button>
         </form>
 
         <p className="mt-6 text-sm text-stone-600">
           Already have an account?{" "}
           <Link href="/login" className="font-medium text-emerald-950">
-            Login
+            Sign in
           </Link>
         </p>
       </div>
