@@ -1,10 +1,8 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import {
   createBookAction,
   createBookIdeaAction,
-  logoutAction,
   updateBookIdeaStatusAction,
 } from "@/app/actions";
 import { Toast } from "@/app/components/toast";
@@ -72,43 +70,21 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
     <main className="min-h-screen overflow-hidden page-gradient px-4 py-6 text-stone-900 sm:px-6 sm:py-10">
       {toastMessage ? <Toast message={toastMessage} tone={params?.type} /> : null}
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 sm:gap-8">
-        <header className="rounded-[2rem] border border-amber-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(84,64,34,0.12)] backdrop-blur sm:rounded-[2.5rem] sm:p-6 md:p-8">
+        <header>
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
             <div>
-              <p className="text-xs uppercase tracking-[0.22em] text-amber-800/70 sm:text-sm sm:tracking-[0.28em]">
+              <p className="text-sm font-semibold text-emerald-700">
                 Insight Library
               </p>
-              <h1 className="mt-3 font-[family:var(--font-display)] text-4xl leading-none sm:text-5xl md:text-6xl">
+              <h1 className="mt-1 font-[family:var(--font-display)] text-3xl font-bold leading-tight text-stone-900 sm:text-4xl">
                 Ideas you are trying to live
               </h1>
-              <p className="mt-4 max-w-3xl text-sm leading-7 text-stone-700">
+              <p className="mt-2 max-w-3xl text-sm leading-6 text-stone-600">
                 Add books, articles, podcasts, or standalone principles. Then link your journal
                 thoughts back to those ideas when they show up in real life.
               </p>
             </div>
 
-            <div className="flex flex-col gap-3 text-sm sm:flex-row sm:flex-wrap">
-              <Link
-                href="/dashboard"
-                className="rounded-full border border-amber-950/10 px-4 py-3 text-center text-amber-950 transition-colors hover:bg-white"
-              >
-                Journal Dashboard
-              </Link>
-              <Link
-                href="/dashboard/tasks"
-                className="rounded-full border border-amber-950/10 px-4 py-3 text-center text-amber-950 transition-colors hover:bg-white"
-              >
-                Tasks
-              </Link>
-              <form action={logoutAction}>
-                <button
-                  type="submit"
-                  className="w-full rounded-full bg-amber-950 px-4 py-3 text-amber-50 transition-colors hover:bg-amber-800"
-                >
-                  Logout
-                </button>
-              </form>
-            </div>
           </div>
         </header>
 
@@ -116,7 +92,7 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
           <div className="grid gap-6">
             <form
               action={createBookAction}
-              className="rounded-[1.75rem] border border-amber-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(84,64,34,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
+              className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,58,42,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
             >
               <p className="text-xs uppercase tracking-[0.18em] text-amber-800/70">
                 Source library
@@ -135,7 +111,7 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
                     name="title"
                     required
                     placeholder="The 48 Laws of Power"
-                    className="rounded-2xl border border-amber-950/10 bg-amber-50/60 px-4 py-3 outline-none transition focus:border-amber-700"
+                    className="rounded-2xl border border-emerald-950/10 bg-amber-50/60 px-4 py-3 outline-none transition focus:border-amber-700"
                   />
                 </label>
 
@@ -148,7 +124,7 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
                       type="text"
                       name="author"
                       placeholder="Robert Greene"
-                      className="rounded-2xl border border-amber-950/10 bg-amber-50/60 px-4 py-3 outline-none transition focus:border-amber-700"
+                      className="rounded-2xl border border-emerald-950/10 bg-amber-50/60 px-4 py-3 outline-none transition focus:border-amber-700"
                     />
                   </label>
 
@@ -159,7 +135,7 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
                     <select
                       name="sourceType"
                       defaultValue="book"
-                      className="rounded-2xl border border-amber-950/10 bg-amber-50/60 px-4 py-3 outline-none transition focus:border-amber-700"
+                      className="rounded-2xl border border-emerald-950/10 bg-amber-50/60 px-4 py-3 outline-none transition focus:border-amber-700"
                     >
                       <option value="book">Book</option>
                       <option value="article">Article</option>
@@ -180,7 +156,7 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
 
             <form
               action={createBookIdeaAction}
-              className="rounded-[1.75rem] border border-amber-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(84,64,34,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
+              className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,58,42,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8"
             >
               <p className="text-xs uppercase tracking-[0.18em] text-amber-800/70">
                 Idea capture
@@ -198,7 +174,7 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
                     name="bookId"
                     defaultValue=""
                     required
-                    className="rounded-2xl border border-amber-950/10 bg-amber-50/60 px-4 py-3 outline-none transition focus:border-amber-700"
+                    className="rounded-2xl border border-emerald-950/10 bg-amber-50/60 px-4 py-3 outline-none transition focus:border-amber-700"
                   >
                     <option value="" disabled>
                       Choose a source
@@ -220,7 +196,7 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
                     rows={4}
                     required
                     placeholder="Never outshine the master."
-                    className="resize-none rounded-2xl border border-amber-950/10 bg-amber-50/60 px-4 py-3 outline-none transition focus:border-amber-700"
+                    className="resize-none rounded-2xl border border-emerald-950/10 bg-amber-50/60 px-4 py-3 outline-none transition focus:border-amber-700"
                   />
                 </label>
 
@@ -231,7 +207,7 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
                   <select
                     name="status"
                     defaultValue="understood"
-                    className="rounded-2xl border border-amber-950/10 bg-amber-50/60 px-4 py-3 outline-none transition focus:border-amber-700"
+                    className="rounded-2xl border border-emerald-950/10 bg-amber-50/60 px-4 py-3 outline-none transition focus:border-amber-700"
                   >
                     {ideaStatuses.map((status) => (
                       <option key={status.value} value={status.value}>
@@ -252,24 +228,24 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
           </div>
 
           <div className="grid gap-6">
-            <div className="rounded-[1.75rem] border border-amber-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(84,64,34,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
+            <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,58,42,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
               <p className="text-xs uppercase tracking-[0.18em] text-amber-800/70">
                 Library snapshot
               </p>
               <div className="mt-4 grid gap-4 sm:grid-cols-3">
-                <div className="rounded-[1.5rem] border border-amber-950/10 bg-white p-4">
+                <div className="rounded-[1.5rem] border border-emerald-950/10 bg-white p-4">
                   <p className="text-xs uppercase tracking-[0.18em] text-amber-800/70">Sources</p>
                   <p className="mt-3 font-[family:var(--font-display)] text-4xl leading-none text-stone-900">
                     {books.length}
                   </p>
                 </div>
-                <div className="rounded-[1.5rem] border border-amber-950/10 bg-white p-4">
+                <div className="rounded-[1.5rem] border border-emerald-950/10 bg-white p-4">
                   <p className="text-xs uppercase tracking-[0.18em] text-amber-800/70">Ideas</p>
                   <p className="mt-3 font-[family:var(--font-display)] text-4xl leading-none text-stone-900">
                     {ideas.length}
                   </p>
                 </div>
-                <div className="rounded-[1.5rem] border border-amber-950/10 bg-white p-4">
+                <div className="rounded-[1.5rem] border border-emerald-950/10 bg-white p-4">
                   <p className="text-xs uppercase tracking-[0.18em] text-amber-800/70">Applied+</p>
                   <p className="mt-3 font-[family:var(--font-display)] text-4xl leading-none text-stone-900">
                     {ideas.filter((idea) => idea.status === "applied" || idea.status === "internalized").length}
@@ -278,7 +254,7 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
               </div>
             </div>
 
-            <div className="rounded-[1.75rem] border border-amber-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(84,64,34,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
+            <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,58,42,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
               <p className="text-xs uppercase tracking-[0.18em] text-amber-800/70">
                 Ideas in progress
               </p>
@@ -296,7 +272,7 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
                   ideas.map((idea) => (
                     <article
                       key={idea.id}
-                      className="rounded-[1.5rem] border border-amber-950/10 bg-white p-4 shadow-[0_14px_30px_rgba(84,64,34,0.06)]"
+                      className="rounded-[1.5rem] border border-emerald-950/10 bg-white p-4 shadow-[0_14px_30px_rgba(31,58,42,0.06)]"
                     >
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                         <div>
@@ -319,7 +295,7 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
                         <select
                           name="status"
                           defaultValue={idea.status}
-                          className="rounded-full border border-amber-950/10 bg-white px-4 py-2 text-sm text-stone-800 outline-none transition focus:border-amber-700"
+                          className="rounded-full border border-emerald-950/10 bg-white px-4 py-2 text-sm text-stone-800 outline-none transition focus:border-amber-700"
                         >
                           {ideaStatuses.map((status) => (
                             <option key={status.value} value={status.value}>

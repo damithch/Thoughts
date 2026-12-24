@@ -1,7 +1,5 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 
-import { logoutAction } from "@/app/actions";
 import SubmitButton from "@/app/components/submit-button";
 import { Toast } from "@/app/components/toast";
 import {
@@ -30,8 +28,6 @@ const toastMessages: Record<string, string> = {
 const card =
   "rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_60px_rgba(31,58,42,0.08)] backdrop-blur sm:p-6";
 const eyebrow = "text-xs uppercase tracking-[0.2em] text-emerald-800/70";
-const pill =
-  "rounded-full border border-emerald-950/10 px-4 py-3 text-center text-emerald-950 transition-colors hover:bg-white";
 
 function formatDay(value: Date | string) {
   return new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Asia/Colombo" });
@@ -95,19 +91,6 @@ export default async function SessionPage({ searchParams }: SessionPageProps) {
                 through Claude, and tick them off once you have talked about them.
               </p>
             </div>
-            <nav aria-label="Other sections" className="flex flex-col gap-3 text-sm sm:flex-row sm:flex-wrap">
-              <Link href="/dashboard" className={pill}>
-                Journal
-              </Link>
-              <Link href="/dashboard/attention" className={pill}>
-                Attention
-              </Link>
-              <form action={logoutAction}>
-                <button type="submit" className="w-full rounded-full bg-emerald-950 px-4 py-3 text-emerald-50 transition-colors hover:bg-emerald-800">
-                  Logout
-                </button>
-              </form>
-            </nav>
           </div>
         </header>
 

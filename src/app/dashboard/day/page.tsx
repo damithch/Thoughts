@@ -96,10 +96,10 @@ export default async function DayPage({ searchParams }: DayPageProps) {
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 sm:gap-8">
 
         {/* Header + Navigation */}
-        <header className="rounded-[2rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,58,42,0.12)] backdrop-blur sm:rounded-[2.5rem] sm:p-6 md:p-8">
+        <header>
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="text-xs uppercase tracking-[0.22em] text-emerald-800/70 sm:text-sm sm:tracking-[0.28em]">
+              <p className="text-sm font-semibold text-emerald-700">
                 Day View
               </p>
               <h1 className="mt-3 font-[family:var(--font-display)] text-3xl leading-none sm:text-4xl md:text-5xl">
@@ -437,7 +437,7 @@ export default async function DayPage({ searchParams }: DayPageProps) {
 
         {/* Worry Postponement */}
         {hasWorryData ? (
-          <section className="rounded-[1.75rem] border border-amber-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(84,72,48,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6">
+          <section className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(84,72,48,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6">
             <div className="mb-4">
               <p className="text-xs uppercase tracking-[0.18em] text-amber-800/70">Worry Postponement</p>
               {worryData.module ? (

@@ -1,7 +1,5 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 
-import { logoutAction } from "@/app/actions";
 import { getCurrentUser } from "@/lib/auth";
 import { getCurrentColomboDate } from "@/lib/time";
 import { ActivationWorksheetClient } from "@/app/dashboard/activation/worksheet-client";
@@ -30,49 +28,21 @@ export default async function ActivationPage() {
   return (
     <main className="min-h-screen overflow-hidden page-gradient px-4 py-6 text-stone-900 sm:px-6 sm:py-10">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 sm:gap-8">
-        <header className="rounded-[2rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,58,42,0.12)] backdrop-blur sm:rounded-[2.5rem] sm:p-6 md:p-8">
+        <header>
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
             <div>
-              <p className="text-xs uppercase tracking-[0.22em] text-emerald-800/70 sm:text-sm sm:tracking-[0.28em]">
+              <p className="text-sm font-semibold text-emerald-700">
                 Behavioural Activation
               </p>
-              <h1 className="mt-3 font-[family:var(--font-display)] text-4xl leading-none sm:text-5xl md:text-6xl">
+              <h1 className="mt-1 font-[family:var(--font-display)] text-3xl font-bold leading-tight text-stone-900 sm:text-4xl">
                 Worksheet
               </h1>
-              <p className="mt-4 max-w-3xl text-sm leading-7 text-stone-700">
+              <p className="mt-2 max-w-3xl text-sm leading-6 text-stone-600">
                 Track activities alongside before-and-after ratings for depression,
                 pleasure, and achievement, then save the sheet directly to your journal.
               </p>
             </div>
 
-            <div className="flex flex-col gap-3 text-sm sm:flex-row sm:flex-wrap">
-              <Link
-                href="/dashboard"
-                className="rounded-full border border-emerald-950/10 px-4 py-3 text-center text-emerald-950 transition-colors hover:bg-white"
-              >
-                Journal Dashboard
-              </Link>
-              <Link
-                href="/dashboard/tasks"
-                className="rounded-full border border-emerald-950/10 px-4 py-3 text-center text-emerald-950 transition-colors hover:bg-white"
-              >
-                Tasks
-              </Link>
-              <Link
-                href="/dashboard/worry-postponement"
-                className="rounded-full border border-teal-950/10 px-4 py-3 text-center text-teal-950 transition-colors hover:bg-teal-50"
-              >
-                Worry Postponement
-              </Link>
-              <form action={logoutAction}>
-                <button
-                  type="submit"
-                  className="w-full rounded-full bg-emerald-950 px-4 py-3 text-emerald-50 transition-colors hover:bg-emerald-800"
-                >
-                  Logout
-                </button>
-              </form>
-            </div>
           </div>
         </header>
 

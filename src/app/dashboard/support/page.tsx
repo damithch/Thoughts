@@ -1,7 +1,5 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 
-import { logoutAction } from "@/app/actions";
 import { Toast } from "@/app/components/toast";
 import { Breather } from "@/app/dashboard/support/_components/breather";
 import { BasicsCheck, StepsList } from "@/app/dashboard/support/_components/support-checklists";
@@ -46,7 +44,7 @@ export default async function SupportPage({ searchParams }: SupportPageProps) {
             <div>
               <p className={eyebrow}>Support</p>
               <h1 className="mt-3 font-[family:var(--font-display)] text-4xl leading-none sm:text-5xl">{title}</h1>
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-stone-700">{body}</p>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-600">{body}</p>
               {status.active ? (
                 <form action={dismissSupportAction} className="mt-4">
                   <input type="hidden" name="back" value="/dashboard" />
@@ -56,19 +54,6 @@ export default async function SupportPage({ searchParams }: SupportPageProps) {
                 </form>
               ) : null}
             </div>
-            <nav aria-label="Other sections" className="flex flex-col gap-3 text-sm sm:flex-row sm:flex-wrap">
-              <Link href="/dashboard" className="rounded-full border border-emerald-950/10 px-4 py-3 text-center text-emerald-950 transition-colors hover:bg-white">
-                Journal
-              </Link>
-              <Link href="/dashboard/tasks" className="rounded-full border border-emerald-950/10 px-4 py-3 text-center text-emerald-950 transition-colors hover:bg-white">
-                Tasks
-              </Link>
-              <form action={logoutAction}>
-                <button type="submit" className="w-full rounded-full bg-emerald-950 px-4 py-3 text-emerald-50 transition-colors hover:bg-emerald-800">
-                  Logout
-                </button>
-              </form>
-            </nav>
           </div>
         </header>
 

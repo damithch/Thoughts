@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 
-import { deleteConversationSummaryAction, logoutAction } from "@/app/actions";
+import { deleteConversationSummaryAction } from "@/app/actions";
 import { Toast } from "@/app/components/toast";
 import { getCurrentUser } from "@/lib/auth";
 import { getConversationSummariesByUser } from "@/lib/db";
@@ -42,38 +41,16 @@ export default async function ConversationsPage({ searchParams }: ConversationsP
               <p className="text-xs uppercase tracking-[0.22em] text-cyan-900/70 sm:text-sm sm:tracking-[0.28em]">
                 Claude Conversation Log
               </p>
-              <h1 className="mt-3 font-[family:var(--font-display)] text-4xl leading-none sm:text-5xl md:text-6xl">
+              <h1 className="mt-1 font-[family:var(--font-display)] text-3xl font-bold leading-tight text-stone-900 sm:text-4xl">
                 Assistant summaries
               </h1>
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-stone-700">
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-600">
                 This page is separate from your thought archive. It stores structured summaries
                 pushed from Claude, including topics, insights, action items, and optional mood
                 context.
               </p>
             </div>
 
-            <div className="flex flex-col gap-3 text-sm sm:flex-row sm:flex-wrap">
-              <Link
-                href="/dashboard"
-                className="rounded-full border border-emerald-950/10 px-4 py-3 text-center text-emerald-950 transition-colors hover:bg-white"
-              >
-                Journal Dashboard
-              </Link>
-              <Link
-                href="/dashboard/tasks"
-                className="rounded-full border border-emerald-950/10 px-4 py-3 text-center text-emerald-950 transition-colors hover:bg-white"
-              >
-                Tasks
-              </Link>
-              <form action={logoutAction}>
-                <button
-                  type="submit"
-                  className="w-full rounded-full bg-emerald-950 px-4 py-3 text-emerald-50 transition-colors hover:bg-emerald-800"
-                >
-                  Logout
-                </button>
-              </form>
-            </div>
           </div>
         </header>
 

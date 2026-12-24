@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 
-import { updateUserSettingsAction, logoutAction } from "@/app/actions";
+import { updateUserSettingsAction } from "@/app/actions";
 import { Toast } from "@/app/components/toast";
 import RangeSlider from "@/app/components/range-slider";
 import SyncStatus from "@/app/components/sync-status";
@@ -65,22 +64,6 @@ export default async function SettingsPage({
               </p>
             </div>
 
-            <div className="flex flex-col gap-3 text-sm sm:flex-row sm:flex-wrap">
-              <Link
-                href="/dashboard"
-                className="rounded-full border border-emerald-950/10 px-4 py-3 text-center text-emerald-950 transition-colors hover:bg-white"
-              >
-                ← Dashboard
-              </Link>
-              <form action={logoutAction}>
-                <button
-                  type="submit"
-                  className="w-full rounded-full border border-red-950/10 px-4 py-3 text-center text-red-950 transition-colors hover:bg-red-50"
-                >
-                  Sign Out
-                </button>
-              </form>
-            </div>
           </div>
         </header>
 
@@ -419,7 +402,7 @@ export default async function SettingsPage({
           </section>
 
           {/* 5. Model Selection */}
-          <section className="mb-6 rounded-[1.75rem] border border-amber-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(84,68,48,0.08)] sm:p-6">
+          <section className="mb-6 rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(84,68,48,0.08)] sm:p-6">
             <div className="mb-5 flex items-center gap-3">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-lg">⚡</span>
               <div>

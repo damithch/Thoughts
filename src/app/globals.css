@@ -617,3 +617,33 @@ body {
 .app-shell main {
   background-color: var(--background);
 }
+
+/* Garden checkboxes: round, sprout green when ticked. */
+.app-shell input[type="checkbox"].accent-emerald-700 {
+  appearance: none;
+  border: 2px solid #B7C4BA;
+  border-radius: 9999px;
+  background: var(--tn-white);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+}
+
+.app-shell input[type="checkbox"].accent-emerald-700:checked {
+  background: #57B374;
+  border-color: #57B374;
+}
+
+.app-shell input[type="checkbox"].accent-emerald-700:checked::after {
+  content: "";
+  width: 0.55em;
+  height: 0.3em;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+.app-shell input[type="checkbox"].accent-emerald-700:focus-visible {
+  outline: 3px solid #F2786B;
+  outline-offset: 2px;
+}

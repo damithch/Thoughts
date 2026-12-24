@@ -228,69 +228,125 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
     <>
       {toastMessage ? <Toast message={toastMessage} tone={params?.type} /> : null}
       <div className="flex w-full flex-col gap-6 sm:gap-8">
-        <header className="rounded-[2rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,58,42,0.12)] backdrop-blur sm:rounded-[2.5rem] sm:p-6 md:p-8">
-          <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-            <div>
-              <p className="text-xs uppercase tracking-[0.22em] text-emerald-800/70 sm:text-sm sm:tracking-[0.28em]">
-                {isToday ? "Today" : activeDate < today ? "Past day" : "Upcoming day"}
-              </p>
-              <h1 className="mt-3 font-[family:var(--font-display)] text-4xl leading-none sm:text-5xl md:text-6xl">
-                {formatColomboDateLabel(activeDate)}
-              </h1>
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-stone-700">
-                Use this view to run the day: set an intention, keep only a few active priorities,
-                and close the loop with a short note before tomorrow.
-              </p>
-            </div>
-
+        <header className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold text-emerald-700">
+              {isToday ? "Today" : activeDate < today ? "Past day" : "Upcoming day"} · {formatColomboDateLabel(activeDate)}
+            </p>
+            <h1 className="mt-1 font-[family:var(--font-display)] text-3xl font-bold leading-tight text-stone-900 sm:text-4xl">
+              Tend the day
+            </h1>
+            <p className="mt-1 text-sm text-stone-600">
+              {totalCount === 0
+                ? "No seeds planted for this day yet."
+                : `${completedCount} of ${totalCount} grown${inProgressTasks.length ? `, ${inProgressTasks.length} in progress` : ""}${overdueCount ? `, ${overdueCount} unfinished from earlier days` : ""}.`}
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <Link href={`/dashboard/tasks?date=${previousDate}`} aria-label="Previous day" className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-950/10 bg-white text-stone-800 hover:bg-emerald-50">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M15 5l-7 7 7 7" /></svg>
+            </Link>
+            {isToday ? null : (
+              <Link href="/dashboard/tasks" className="flex h-11 items-center rounded-full border border-emerald-950/10 bg-white px-4 text-sm font-semibold text-stone-800 hover:bg-emerald-50">
+                Today
+              </Link>
+            )}
+            <Link href={`/dashboard/tasks?date=${nextDate}`} aria-label="Next day" className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-950/10 bg-white text-stone-800 hover:bg-emerald-50">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M9 5l7 7-7 7" /></svg>
+            </Link>
           </div>
         </header>
 
-        <section className="grid gap-4 md:grid-cols-4">
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,58,42,0.10)] backdrop-blur">
-            <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
-              Progress
-            </p>
-            <p className="mt-3 font-[family:var(--font-display)] text-4xl leading-none text-stone-900">
-              {completedCount}/{totalCount}
-            </p>
-            <p className="mt-3 text-sm leading-7 text-stone-700">
-              Tasks finished today.
-            </p>
+        <section className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <section className="grid min-w-0 content-start gap-6 rounded-[1.25rem] border border-emerald-950/10 bg-white p-5 sm:p-6">
+          <TaskSection id="now" eyebrow="Now" title={`In progress (${inProgressTasks.length})`}>
+            <TaskList tasks={inProgressTasks} today={today} emptyText="Nothing active. Start one task when you want the day to narrow down." />
+          </TaskSection>
+          <TaskSection id="later" eyebrow="Later" title={`To do (${todoTasks.length})`}>
+            <TaskList tasks={todoTasks} today={today} emptyText="Nothing queued for this day." />
+          </TaskSection>
+          <TaskSection
+            id="closed"
+            eyebrow="Closed loop"
+            title={`Done and skipped (${doneTasks.length + skippedTasks.length})`}
+          >
+            <TaskList
+              tasks={[...doneTasks, ...skippedTasks]}
+              emptyText="Completed and skipped tasks will collect here."
+            />
+          </TaskSection>
+        </section>
+        <div className="grid min-w-0 content-start gap-6">
+          <TaskQuickAddForm defaultDate={activeDate} today={getCurrentColomboDate()} />
+
+          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,58,42,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
+            <div className="flex flex-col gap-4">
+              <div>
+                <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
+                  Day controls
+                </p>
+                <h2 className="mt-2 font-[family:var(--font-display)] text-2xl leading-none text-stone-900 sm:text-3xl">
+                  Keep the day moving
+                </h2>
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <form action={rolloverTasksAction} className="flex-1">
+                  <input type="hidden" name="date" value={activeDate} />
+                  <button
+                    type="submit"
+                    className="w-full rounded-full border border-emerald-950/10 bg-white px-5 py-3 text-sm uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white"
+                  >
+                    Move unfinished to tomorrow
+                  </button>
+                </form>
+                {isToday ? null : (
+                  <form action={applyRecurringTasksAction} className="flex-1">
+                    <input type="hidden" name="date" value={activeDate} />
+                    <button
+                      type="submit"
+                      className="w-full rounded-full border border-emerald-950/10 bg-white px-5 py-3 text-sm uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white"
+                    >
+                      Add routines to this day
+                    </button>
+                  </form>
+                )}
+              </div>
+              <p className="text-xs leading-6 text-stone-600">
+                Routines are added to today automatically. Unfinished routines stay on their own
+                day instead of being carried forward, because they come back anyway.
+              </p>
+            </div>
+
+            <div className="mt-6 rounded-[1.6rem] border border-emerald-950/10 bg-linear-to-b from-emerald-50/95 to-emerald-100/80 p-4 sm:p-5">
+              <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                <div className="max-w-xl">
+                  <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
+                    Export snapshot
+                  </p>
+                  <p className="mt-2 text-sm leading-7 text-stone-700">
+                    Download the final task list, progress totals, day note, and thought summary
+                    in one payload.
+                  </p>
+                </div>
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <a
+                    href={`/api/reports/daily?date=${activeDate}&format=json`}
+                    className="inline-flex min-h-12 items-center justify-center rounded-full border border-emerald-200 bg-white px-5 py-3 text-center text-sm uppercase tracking-[0.16em] text-emerald-900 transition hover:-translate-y-0.5 hover:bg-emerald-50"
+                  >
+                    Export JSON
+                  </a>
+                  <a
+                    href={`/api/reports/daily?date=${activeDate}&format=csv`}
+                    className="inline-flex min-h-12 items-center justify-center rounded-full border border-stone-200 bg-stone-50 px-5 py-3 text-center text-sm uppercase tracking-[0.16em] text-stone-700 transition hover:-translate-y-0.5 hover:bg-white"
+                  >
+                    Export CSV
+                  </a>
+                </div>
+              </div>
+            </div>
+
           </div>
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,58,42,0.10)] backdrop-blur">
-            <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
-              Day close mood
-            </p>
-            <p className="mt-3 font-[family:var(--font-display)] text-4xl leading-none text-stone-900">
-              {dayRecord?.end_of_day_mood ?? "-"}
-            </p>
-            <p className="mt-3 text-sm leading-7 text-stone-700">
-              End-of-day rating saved for this date.
-            </p>
-          </div>
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,58,42,0.10)] backdrop-blur">
-            <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
-              In motion
-            </p>
-            <p className="mt-3 font-[family:var(--font-display)] text-4xl leading-none text-stone-900">
-              {inProgressTasks.length}
-            </p>
-            <p className="mt-3 text-sm leading-7 text-stone-700">
-              Tasks currently in progress.
-            </p>
-          </div>
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_20px_50px_rgba(31,58,42,0.10)] backdrop-blur">
-            <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
-              Unfinished earlier
-            </p>
-            <p className="mt-3 font-[family:var(--font-display)] text-4xl leading-none text-stone-900">
-              {overdueCount}
-            </p>
-            <p className="mt-3 text-sm leading-7 text-stone-700">
-              One-off tasks left open on earlier days.
-            </p>
-          </div>
+        </div>
         </section>
 
         <section className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
@@ -593,137 +649,6 @@ export default async function TasksTodayPage({ searchParams }: TodayPageProps) {
           </div>
         </section>
 
-        <section className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-          <TaskQuickAddForm defaultDate={activeDate} today={getCurrentColomboDate()} />
-
-          <div className="rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,58,42,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
-            <div className="flex flex-col gap-4">
-              <div>
-                <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
-                  Day controls
-                </p>
-                <h2 className="mt-2 font-[family:var(--font-display)] text-2xl leading-none text-stone-900 sm:text-3xl">
-                  Keep the day moving
-                </h2>
-              </div>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <form action={rolloverTasksAction} className="flex-1">
-                  <input type="hidden" name="date" value={activeDate} />
-                  <button
-                    type="submit"
-                    className="w-full rounded-full border border-emerald-950/10 bg-white px-5 py-3 text-sm uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white"
-                  >
-                    Move unfinished to tomorrow
-                  </button>
-                </form>
-                {isToday ? null : (
-                  <form action={applyRecurringTasksAction} className="flex-1">
-                    <input type="hidden" name="date" value={activeDate} />
-                    <button
-                      type="submit"
-                      className="w-full rounded-full border border-emerald-950/10 bg-white px-5 py-3 text-sm uppercase tracking-[0.16em] text-emerald-950 transition hover:bg-white"
-                    >
-                      Add routines to this day
-                    </button>
-                  </form>
-                )}
-              </div>
-              <p className="text-xs leading-6 text-stone-600">
-                Routines are added to today automatically. Unfinished routines stay on their own
-                day instead of being carried forward, because they come back anyway.
-              </p>
-            </div>
-
-            <div className="mt-6 rounded-[1.6rem] border border-emerald-950/10 bg-linear-to-b from-emerald-50/95 to-emerald-100/80 p-4 sm:p-5">
-              <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                <div className="max-w-xl">
-                  <p className="text-xs uppercase tracking-[0.18em] text-emerald-800/70">
-                    Export snapshot
-                  </p>
-                  <p className="mt-2 text-sm leading-7 text-stone-700">
-                    Download the final task list, progress totals, day note, and thought summary
-                    in one payload.
-                  </p>
-                </div>
-                <div className="flex flex-col gap-3 sm:flex-row">
-                  <a
-                    href={`/api/reports/daily?date=${activeDate}&format=json`}
-                    className="inline-flex min-h-12 items-center justify-center rounded-full border border-emerald-200 bg-white px-5 py-3 text-center text-sm uppercase tracking-[0.16em] text-emerald-900 transition hover:-translate-y-0.5 hover:bg-emerald-50"
-                  >
-                    Export JSON
-                  </a>
-                  <a
-                    href={`/api/reports/daily?date=${activeDate}&format=csv`}
-                    className="inline-flex min-h-12 items-center justify-center rounded-full border border-stone-200 bg-stone-50 px-5 py-3 text-center text-sm uppercase tracking-[0.16em] text-stone-700 transition hover:-translate-y-0.5 hover:bg-white"
-                  >
-                    Export CSV
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-6 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-[1.5rem] border border-emerald-950/10 bg-white p-4 shadow-[0_12px_26px_rgba(31,58,42,0.06)]">
-                <p className="text-[11px] uppercase tracking-[0.18em] text-emerald-800/70">
-                  To do
-                </p>
-                <div className="mt-3 flex items-end justify-between gap-3">
-                  <p className="font-[family:var(--font-display)] text-4xl leading-none text-stone-900">
-                    {todoTasks.length}
-                  </p>
-                  <span className="rounded-full bg-stone-100 px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-stone-600">
-                    queued
-                  </span>
-                </div>
-              </div>
-              <div className="rounded-[1.5rem] border border-emerald-900/10 bg-emerald-50/85 p-4 shadow-[0_12px_26px_rgba(31,58,42,0.06)]">
-                <p className="text-[11px] uppercase tracking-[0.18em] text-emerald-800/70">
-                  Done
-                </p>
-                <div className="mt-3 flex items-end justify-between gap-3">
-                  <p className="font-[family:var(--font-display)] text-4xl leading-none text-emerald-950">
-                    {doneTasks.length}
-                  </p>
-                  <span className="rounded-full bg-white px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-emerald-700">
-                    closed
-                  </span>
-                </div>
-              </div>
-              <div className="rounded-[1.5rem] border border-stone-900/10 bg-stone-100/80 p-4 shadow-[0_12px_26px_rgba(31,58,42,0.05)]">
-                <p className="text-[11px] uppercase tracking-[0.18em] text-stone-500">
-                  Skipped
-                </p>
-                <div className="mt-3 flex items-end justify-between gap-3">
-                  <p className="font-[family:var(--font-display)] text-4xl leading-none text-stone-800">
-                    {skippedTasks.length}
-                  </p>
-                  <span className="rounded-full bg-white px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-stone-500">
-                    paused
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="grid gap-6 rounded-[1.75rem] border border-emerald-950/10 bg-white p-5 shadow-[0_26px_80px_rgba(31,58,42,0.10)] backdrop-blur sm:rounded-[2rem] sm:p-6 md:p-8">
-          <TaskSection id="now" eyebrow="Now" title={`In progress (${inProgressTasks.length})`}>
-            <TaskList tasks={inProgressTasks} today={today} emptyText="Nothing active. Start one task when you want the day to narrow down." />
-          </TaskSection>
-          <TaskSection id="later" eyebrow="Later" title={`To do (${todoTasks.length})`}>
-            <TaskList tasks={todoTasks} today={today} emptyText="Nothing queued for this day." />
-          </TaskSection>
-          <TaskSection
-            id="closed"
-            eyebrow="Closed loop"
-            title={`Done and skipped (${doneTasks.length + skippedTasks.length})`}
-          >
-            <TaskList
-              tasks={[...doneTasks, ...skippedTasks]}
-              emptyText="Completed and skipped tasks will collect here."
-            />
-          </TaskSection>
-        </section>
       </div>
     </>
   );
