@@ -824,3 +824,7 @@ body {
   linear-gradient(#7A5236, #7A5236) left bottom / 100% 18px no-repeat,
   var(--tn-garden-sky, #DCEBF3); }
 .auth-card::after { content: "ThoughtNest"; position: absolute; left: 24px; top: 22px; font-family: var(--font-display); font-weight: 700; font-size: 18px; color: #1F3A2A; }
+/* Public front page hero: a taller garden band. */
+.garden-header.landing-hero { padding: 32px 28px 110px; border-radius: 28px; }
+.garden-header.landing-hero::after { height: 92px; }
+@media (max-width: 640px) { .garden-header.landing-hero { padding: 24px 18px 100px; } }
