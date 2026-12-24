@@ -69,14 +69,18 @@ export default function JournalScreen() {
               {visibility === "hidden" ? "No hidden thoughts." : "No thoughts yet. Tap + to capture your first card."}
             </Text>
           }
-          renderItem={({ item }) => (
+          renderItem={({ item, index }) => (
             <Pressable
               onPress={() => router.push({ pathname: "/thought/[id]", params: { id: String(item.id) } })}
               style={({ pressed }) => [styles.card, pressed && { opacity: 0.8 }]}
             >
               <View style={styles.cardTop}>
-                <Text style={styles.category}>{emotionsLabel(item)}</Text>
-                <Text style={styles.mood}>Mood {item.mood}/10</Text>
+                <View style={[styles.petal, { backgroundColor: PETALS[index % PETALS.length] }]} accessibilityLabel={`Mood ${item.mood} out of 10`}>
+                  <Text style={styles.petalText}>{item.mood}</Text>
+                </View>
+                <Text style={styles.category} numberOfLines={1}>
+                  {emotionsLabel(item)}
+                </Text>
               </View>
               <Text style={styles.title}>{item.title}</Text>
               <Text style={styles.summary} numberOfLines={3}>
@@ -105,6 +109,9 @@ export default function JournalScreen() {
     </View>
   );
 }
+
+// Each journal entry is a flower in the garden; the petal shows its mood.
+const PETALS = [colors.coral, "#9B7BD8", "#F29E4C", colors.sprout];
 
 const styles = StyleSheet.create({
   header: { paddingHorizontal: 16, paddingTop: 12, gap: 10 },
@@ -142,9 +149,10 @@ const styles = StyleSheet.create({
     padding: 18,
     gap: 8,
   },
-  cardTop: { flexDirection: "row", justifyContent: "space-between" },
-  category: { fontSize: 11, letterSpacing: 1.6, textTransform: "uppercase", color: colors.label },
-  mood: { fontSize: 12, color: colors.inkSoft },
+  cardTop: { flexDirection: "row", alignItems: "center", gap: 10 },
+  petal: { width: 30, height: 30, borderRadius: 15, alignItems: "center", justifyContent: "center" },
+  petalText: { color: "#FFFFFF", fontWeight: "700", fontSize: 13 },
+  category: { flex: 1, fontSize: 13, fontWeight: "600", color: colors.label },
   title: { fontFamily: fonts.display, fontSize: 21, color: colors.ink },
   summary: { fontSize: 14, lineHeight: 21, color: colors.inkSoft },
   linked: { fontSize: 13, color: colors.accent },

@@ -599,3 +599,21 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .garden-grow { animation: none; }
 }
+
+/* Garden sidebar: deep forest band, light text (same in both modes). */
+.garden-sidebar {
+  background: #1F3A2A;
+  color: #F2FBF4;
+}
+
+/* Garden look: labels in sentence case, no spaced-out capitals. */
+.uppercase[class*="tracking-"] {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-weight: 600;
+}
+
+/* Cards: a little rounder and on warm paper. */
+.app-shell main {
+  background-color: var(--background);
+}

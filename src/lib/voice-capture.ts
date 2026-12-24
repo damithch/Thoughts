@@ -58,7 +58,8 @@ export type VoiceCaptureContext = {
 };
 
 // Formats Gemini accepts as inline audio. The app records AAC (ADTS).
-export const VOICE_AUDIO_MIME_TYPES = ["audio/aac", "audio/wav", "audio/mp3", "audio/mpeg", "audio/ogg", "audio/flac"];
+// audio/webm (Chrome, Edge, Firefox) and audio/mp4 (Safari) come from the web dashboard's recorder.
+export const VOICE_AUDIO_MIME_TYPES = ["audio/aac", "audio/wav", "audio/mp3", "audio/mpeg", "audio/ogg", "audio/flac", "audio/webm", "audio/mp4"];
 
 export function buildVoiceCaptureInstruction(context: VoiceCaptureContext, source: "transcript" | "audio" = "transcript") {
   const list = (items: string[]) => (items.length > 0 ? items.join(", ") : "(none yet)");

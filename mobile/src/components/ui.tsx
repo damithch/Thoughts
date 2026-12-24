@@ -492,9 +492,8 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   eyebrow: {
-    fontSize: 11,
-    letterSpacing: 1.8,
-    textTransform: "uppercase",
+    fontSize: 12,
+    fontWeight: "600",
     color: colors.label,
   },
   heading: {
@@ -534,10 +533,8 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: colors.actionText,
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: "600",
-    letterSpacing: 1.2,
-    textTransform: "uppercase",
   },
   choiceRow: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   choice: {
@@ -569,7 +566,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 4,
   },
-  tagText: { fontSize: 11, letterSpacing: 1, textTransform: "uppercase", color: colors.action },
+  tagText: { fontSize: 12, color: colors.action },
   centered: { flex: 1, alignItems: "center", justifyContent: "center", padding: 24, gap: 12 },
   cardTitle: { fontFamily: fonts.display, fontSize: 22, color: colors.ink, marginTop: 4 },
   muted: { color: colors.inkSoft, fontSize: 14, lineHeight: 20 },

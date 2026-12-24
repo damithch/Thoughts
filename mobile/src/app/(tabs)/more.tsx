@@ -1,11 +1,43 @@
 import Constants from "expo-constants";
 import { router } from "expo-router";
-import { Alert, Linking, ScrollView, StyleSheet, Text, View } from "react-native";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import type { ComponentProps } from "react";
+import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { Button, Card, Eyebrow, NavRow } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 import { cancelAllReminders, unregisterPush } from "@/lib/notifications";
 import { colors, fonts } from "@/lib/theme";
+
+// Tools as tiles, two to a row (garden design).
+function Tile({
+  icon,
+  title,
+  subtitle,
+  href,
+}: {
+  icon: ComponentProps<typeof Ionicons>["name"];
+  title: string;
+  subtitle: string;
+  href: string;
+}) {
+  return (
+    <Pressable
+      onPress={() => router.push(href as never)}
+      style={({ pressed }) => [styles.tile, pressed && { opacity: 0.8 }]}
+      accessibilityRole="button"
+      accessibilityLabel={title}
+    >
+      <Ionicons name={icon} size={24} color={colors.accent} />
+      <Text style={styles.tileTitle} numberOfLines={2}>
+        {title}
+      </Text>
+      <Text style={styles.tileSub} numberOfLines={3}>
+        {subtitle}
+      </Text>
+    </Pressable>
+  );
+}
 
 export default function MoreScreen() {
   const { user, serverUrl, signOut, request } = useAuth();
@@ -13,50 +45,22 @@ export default function MoreScreen() {
   return (
     <ScrollView contentContainerStyle={styles.content}>
       <Eyebrow>Reflect & grow</Eyebrow>
-      <View style={styles.group}>
-        <NavRow
-          icon="library-outline"
-          title="Insight library"
-          subtitle="Books, articles and ideas you're applying"
-          onPress={() => router.push("/insights")}
-        />
-        <NavRow icon="search-outline" title="Ask your journal" subtitle="AI answers from your own entries" onPress={() => router.push("/ask")} />
-        <NavRow icon="chatbubbles-outline" title="Conversation logs" subtitle="Summaries pushed from Claude" onPress={() => router.push("/conversations")} />
-        <NavRow icon="boat-outline" title="Anchor notes" subtitle="What stayed true, day by day" onPress={() => router.push("/anchors")} />
+
+      <View style={styles.tiles}>
+        <Tile icon="library-outline" title="Insight library" subtitle="Books, articles and ideas you're applying" href="/insights" />
+        <Tile icon="search-outline" title="Ask your journal" subtitle="AI answers from your own entries" href="/ask" />
+        <Tile icon="chatbubbles-outline" title="Conversation logs" subtitle="Summaries pushed from Claude" href="/conversations" />
+        <Tile icon="boat-outline" title="Anchor notes" subtitle="What stayed true, day by day" href="/anchors" />
       </View>
 
       <Eyebrow>Wellbeing tools</Eyebrow>
-      <View style={styles.group}>
-        <NavRow
-          icon="heart-outline"
-          title="Support & breathing"
-          subtitle="Your plan for hard moments, and guided breathing"
-          onPress={() => router.push("/support")}
-        />
-        <NavRow
-          icon="clipboard-outline"
-          title="For my next session"
-          subtitle="Things to bring up with your therapist"
-          onPress={() => router.push("/session")}
-        />
-        <NavRow
-          icon="cloud-outline"
-          title="Worry postponement"
-          subtitle="Test a worry belief over a week"
-          onPress={() => router.push("/worry")}
-        />
-        <NavRow
-          icon="eye-outline"
-          title="Attention training"
-          subtitle="Everyday task focusing and short meditations"
-          onPress={() => router.push("/attention")}
-        />
-        <NavRow
-          icon="walk-outline"
-          title="Behavioural activation"
-          subtitle="Rate activities before and after"
-          onPress={() => router.push("/activation")}
-        />
+
+      <View style={styles.tiles}>
+        <Tile icon="heart-outline" title="Support & breathing" subtitle="Your plan for hard moments, and guided breathing" href="/support" />
+        <Tile icon="clipboard-outline" title="For my next session" subtitle="Things to bring up with your therapist" href="/session" />
+        <Tile icon="cloud-outline" title="Worry postponement" subtitle="Test a worry belief over a week" href="/worry" />
+        <Tile icon="eye-outline" title="Attention training" subtitle="Everyday task focusing and short meditations" href="/attention" />
+        <Tile icon="walk-outline" title="Behavioural activation" subtitle="Rate activities before and after" href="/activation" />
       </View>
 
       <Eyebrow>Data</Eyebrow>
@@ -102,6 +106,20 @@ export default function MoreScreen() {
 const styles = StyleSheet.create({
   content: { padding: 16, gap: 12, paddingBottom: 40 },
   group: { gap: 8, marginBottom: 8 },
+  tiles: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginBottom: 8 },
+  tile: {
+    width: "48%",
+    flexGrow: 1,
+    backgroundColor: colors.card,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: 14,
+    gap: 6,
+    minHeight: 118,
+  },
+  tileTitle: { fontSize: 15, fontWeight: "600", color: colors.ink },
+  tileSub: { fontSize: 12, lineHeight: 17, color: colors.inkSoft },
   name: { fontFamily: fonts.display, fontSize: 26, color: colors.ink },
   detail: { fontSize: 14, lineHeight: 21, color: colors.inkSoft },
   version: { textAlign: "center", fontSize: 12, color: colors.inkFaint },

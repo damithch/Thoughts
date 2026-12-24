@@ -7,7 +7,8 @@ type NavItem = { href: string; label: string; icon: string };
 
 // Stroke icons (24px viewBox), drawn with currentColor.
 const NAV: NavItem[] = [
-  { href: "/dashboard", label: "Today", icon: "M12 3v2M12 19v2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M3 12h2M19 12h2M5.6 18.4L7 17M17 7l1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z" },
+  { href: "/dashboard", label: "Today", icon: "M12 21V11M12 11c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z" },
+  { href: "/dashboard/voice", label: "Speak a thought", icon: "M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3" },
   { href: "/dashboard/tasks", label: "Tasks", icon: "M4 12l5 5L20 6" },
   { href: "/dashboard/worry-postponement", label: "Worry time", icon: "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" },
   { href: "/dashboard/activation", label: "Activation", icon: "M13 2L4 14h7l-1 8 9-12h-7z" },
@@ -37,24 +38,26 @@ export function AppSidebar({
   const pathname = usePathname() ?? "/dashboard";
 
   return (
-    <aside className="shrink-0 border-b border-emerald-950/10 bg-white backdrop-blur lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:flex-col lg:border-b-0 lg:border-r lg:bg-transparent">
+    <aside className="garden-sidebar shrink-0 lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:flex-col">
       <div className="flex items-center justify-between gap-3 px-4 pt-4 lg:px-6 lg:pt-7">
         <Link href="/dashboard" className="flex items-center gap-3">
           <span
             aria-hidden="true"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-950 font-[family:var(--font-display)] text-lg text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10"
           >
-            T
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#57B374" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 21V11M12 11c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z" />
+            </svg>
           </span>
           <span className="flex flex-col">
-            <span className="font-[family:var(--font-display)] text-xl leading-tight text-stone-900">Thoughts</span>
-            <span className="text-[11px] uppercase tracking-[0.16em] text-stone-500">{userName}</span>
+            <span className="font-[family:var(--font-display)] text-xl font-bold leading-tight text-[#F2FBF4]">ThoughtNest</span>
+            <span className="text-xs text-[#C9DDD0]">{userName}</span>
           </span>
         </Link>
         <form action={logoutAction} className="lg:hidden">
           <button
             type="submit"
-            className="rounded-full border border-emerald-950/10 px-4 py-2 text-xs uppercase tracking-[0.14em] text-stone-700 transition hover:bg-white"
+            className="rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-[#F2FBF4] transition hover:bg-white/10"
           >
             Log out
           </button>
@@ -72,8 +75,8 @@ export function AppSidebar({
                   aria-current={active ? "page" : undefined}
                   className={`flex h-11 items-center gap-3 whitespace-nowrap rounded-2xl px-3 text-[15px] transition ${
                     active
-                      ? "bg-emerald-100 font-semibold text-emerald-950"
-                      : "text-stone-600 hover:bg-white hover:text-stone-900"
+                      ? "bg-white/15 font-semibold text-[#F2FBF4]"
+                      : "text-[#C9DDD0] hover:bg-white/10 hover:text-[#F2FBF4]"
                   }`}
                 >
                   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
@@ -88,17 +91,17 @@ export function AppSidebar({
       </nav>
 
       <div className="hidden flex-col gap-3 px-4 pb-6 lg:flex">
-        <div className="rounded-2xl bg-emerald-50 p-4">
-          <p className="text-[11px] uppercase tracking-[0.16em] text-stone-500">Streak</p>
-          <p className="mt-1 font-[family:var(--font-display)] text-2xl text-stone-900">
+        <div className="rounded-2xl bg-white/10 p-4">
+          <p className="text-xs font-semibold text-[#9FD9AE]">Anchor streak</p>
+          <p className="mt-1 font-[family:var(--font-display)] text-2xl font-bold text-[#F2FBF4]">
             {streak === 1 ? "1 day" : `${streak} days`}
           </p>
-          <p className="mt-1 text-xs leading-5 text-stone-600">Days in a row you dropped a daily anchor.</p>
+          <p className="mt-1 text-xs leading-5 text-[#C9DDD0]">Days in a row your anchor grew a tree.</p>
         </div>
         <form action={logoutAction}>
           <button
             type="submit"
-            className="h-11 w-full rounded-full border border-emerald-950/10 text-xs uppercase tracking-[0.16em] text-stone-700 transition hover:bg-white"
+            className="h-11 w-full rounded-full border border-white/20 text-sm font-semibold text-[#F2FBF4] transition hover:bg-white/10"
           >
             Log out
           </button>

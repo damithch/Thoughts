@@ -974,6 +974,9 @@ test("voice audio: validates format, size and length of the upload", () => {
   assert.equal(ok.value.mimeType, "audio/aac");
   assert.equal(validateVoiceAudio(null).ok, false);
   assert.match(validateVoiceAudio({ audio, mimeType: "audio/x-m4a", durationMs: 5000 }).error, /format/);
+  // The web dashboard records audio/webm (Chrome, Edge, Firefox) or audio/mp4 (Safari).
+  assert.equal(validateVoiceAudio({ audio, mimeType: "audio/webm", durationMs: 5000 }).ok, true);
+  assert.equal(validateVoiceAudio({ audio, mimeType: "audio/mp4", durationMs: 5000 }).ok, true);
   assert.match(validateVoiceAudio({ audio: "not base64!!", mimeType: "audio/aac", durationMs: 5000 }).error, /encoded/);
   assert.match(validateVoiceAudio({ audio, mimeType: "audio/aac", durationMs: 400 }).error, /too short/);
   assert.match(validateVoiceAudio({ audio, mimeType: "audio/aac", durationMs: 11 * 60_000 }).error, /under 10 minutes/);
