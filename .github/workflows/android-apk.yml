@@ -1,7 +1,9 @@
 name: Android APK
 
-# Builds the mobile app (mobile/) into an installable APK. Download it from the run's
-# "Artifacts" section on the Actions page.
+# Builds the mobile app (mobile/) into an installable APK. Every build is kept in the run's
+# "Artifacts" section on the Actions page. Builds of master are also published as a GitHub
+# Release, so this link always downloads the newest one straight to a phone:
+# https://github.com/damithch/thoughts/releases/latest/download/thoughtnest.apk
 on:
   push:
     paths:
@@ -13,6 +15,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write
 
     defaults:
       run:
@@ -71,3 +75,21 @@ jobs:
           path: mobile/thoughts-*.apk
           if-no-files-found: error
           retention-days: 30
+
+      # Publish master builds as a release. The asset keeps one fixed name, so
+      # releases/latest/download/thoughtnest.apk always points at the newest build.
+      - name: Publish release
+        if: github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./app.json').expo.version")
+          VERSION_CODE=$(node -p "require('./app.json').expo.android.versionCode")
+          TAG="v${VERSION}-build.${GITHUB_RUN_NUMBER}"
+          cp android/app/build/outputs/apk/release/app-release.apk thoughtnest.apk
+          gh release create "$TAG" thoughtnest.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "ThoughtNest ${VERSION} (build ${GITHUB_RUN_NUMBER})" \
+            --notes "Android APK, version ${VERSION} (versionCode ${VERSION_CODE}), built from ${GITHUB_SHA::7}." \
+            --latest
